@@ -47,6 +47,8 @@ alter table public.wolasi_school
   add column if not exists authority text not null default 'Pemerintah Daerah',
   add column if not exists show_welcome boolean not null default true;
 alter table public.wolasi_gallery add column if not exists is_illustration boolean not null default true;
+alter table public.wolasi_gallery add column if not exists edited_file text
+  check (edited_file ~ '^unggah-[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}$' and edited_file <> image);
 create index if not exists wolasi_school_logo on public.wolasi_school(logo);
 create index if not exists wolasi_school_principal_image on public.wolasi_school(principal_image);
 

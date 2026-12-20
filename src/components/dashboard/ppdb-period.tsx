@@ -15,6 +15,7 @@ import {
 import { sendAdmission, type ResponseData } from '../ppdb/request'
 import { Busy, Feedback } from './common'
 import { flash } from './request'
+import { DeletePeriod, periodLocked } from './delete-period'
 
 export function PeriodForm({ initial, locked }: { initial?: Period; locked: boolean }) {
   const router = useRouter()
@@ -36,7 +37,9 @@ export function PeriodForm({ initial, locked }: { initial?: Period; locked: bool
         }
       : defaultsForPeriod(Number(dateToday().slice(0, 4)) + (Number(dateToday().slice(5, 7)) > 8 ? 1 : 0)),
   )
-  const [busy, setBusy] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const busy = saving || deleting
   const [result, setResult] = useState<ResponseData>()
   const [dirty, setDirty] = useState(false)
   function change(values: Partial<PeriodDraft>) {
@@ -60,7 +63,7 @@ export function PeriodForm({ initial, locked }: { initial?: Period; locked: bool
       !confirm('Aktifkan periode ini untuk menerima pendaftaran sesuai jadwal yang dipilih?')
     )
       return
-    setBusy(true)
+    setSaving(true)
     const result = await sendAdmission('panitia', {
       action: 'period',
       id: initial?.id,
@@ -69,7 +72,7 @@ export function PeriodForm({ initial, locked }: { initial?: Period; locked: bool
     })
     if (!result.ok) {
       setResult(result)
-      setBusy(false)
+      setSaving(false)
       return
     }
     setDirty(false)
@@ -282,11 +285,30 @@ export function PeriodForm({ initial, locked }: { initial?: Period; locked: bool
           <small>Jika tanggal pengumuman kosong, hasil langsung terlihat saat keputusan disimpan.</small>
           <Feedback outcome={result} />
           <button className="dash-btn dash-primary" type="submit" disabled={busy}>
-            {busy ? <Busy /> : <Save size={17} />}Simpan periode
+            {saving ? <Busy /> : <Save size={17} />}Simpan periode
           </button>
           <Link className="dash-btn" href="/dashboard/ppdb" prefetch={false}>
             Batal
           </Link>
+          {initial && (
+            <div className="period-removal">
+              <DeletePeriod
+                period={initial}
+                locked={locked}
+                busy={busy}
+                deleting={deleting}
+                setDeleting={setDeleting}
+                onResult={(response) => {
+                  if (!response.ok) return setResult(response)
+                  setDirty(false)
+                  flash(response.message)
+                  router.replace('/dashboard/ppdb')
+                  router.refresh()
+                }}
+              />
+              {locked && <small className="period-lock">{periodLocked}</small>}
+            </div>
+          )}
         </aside>
       </form>
     </div>

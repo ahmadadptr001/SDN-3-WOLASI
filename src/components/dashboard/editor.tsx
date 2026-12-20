@@ -19,6 +19,7 @@ import {
 import { send, flash, type Outcome } from './request'
 import { Feedback, Busy, Password } from './common'
 import { PictureField } from './pictures'
+import { PhotoField } from './photo-field'
 import { ClassStats, Repeating } from './field-lists'
 import { EditorAside } from './preview'
 
@@ -29,7 +30,9 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
   const [result, setResult] = useState<Outcome>()
   const [pictures, setPictures] = useState(images)
   const [file, setFile] = useState<File | null>(null)
-  const [dirty, setDirty] = useState(false)
+  const [photoPreview, setPhotoPreview] = useState('')
+  const [changed, setDirty] = useState(false)
+  const dirty = changed || Boolean(file)
   const [slugEdited, setSlugEdited] = useState(Boolean(data.slug))
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -40,6 +43,24 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
   const parent =
     definition.automatic && section !== 'halaman' && section !== 'ppdb' ? '/dashboard' : basePath(section)
   const preview = definition.preview
+  useEffect(() => {
+    if (photoPreview) return () => URL.revokeObjectURL(photoPreview)
+  }, [photoPreview])
+  function setPhoto(next: File | null) {
+    setPhotoPreview(next ? URL.createObjectURL(next) : '')
+    setFile(next)
+    if (section === 'galeri' && !id && !values.title && next) {
+      change(
+        'title',
+        next.name
+          .replace(/\.[^.]+$/, '')
+          .replace(/[-_]+/g, ' ')
+          .trim()
+          .slice(0, 160),
+      )
+    }
+    setResult(undefined)
+  }
   useEffect(() => {
     if (!dirty) return
     const leave = (event: BeforeUnloadEvent) => {
@@ -96,6 +117,10 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (pending) return
+    if (section === 'galeri' && !id && !file) {
+      showIssue('Pilih gambar untuk ditambahkan ke pustaka.', 'image')
+      return
+    }
     const payload: Row = {}
     for (const f of definition.fields) {
       if (f.fixed) continue
@@ -128,7 +153,7 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
     if (file) {
       form = new FormData()
       form.set('data', JSON.stringify(body))
-      form.set('pdf', file)
+      form.set(section === 'karya' ? 'pdf' : 'image', file)
     }
     setSaving(true)
     const outcome = await send('/api/dashboard/' + section, form || body)
@@ -231,6 +256,7 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
           hint={hint}
           optional={optional}
           multiple={kind === 'slides'}
+          portrait={section === 'guru' ? { preview: photoPreview, onFile: setPhoto } : undefined}
           pictures={pictures}
           selected={Array.isArray(value) ? (value as string[]) : text ? [text] : []}
           onBusy={setUploading}
@@ -374,13 +400,19 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
       <div className={'dash-editor' + (wide ? ' no-preview' : '')}>
         <form className="dash-panel" onSubmit={submit} data-unsaved={dirty}>
           <fieldset disabled={saving}>
-            {section === 'galeri' && (
-              <p className="dash-info">
-                Gambar yang ditampilkan di Galeri bisa dilihat semua pengunjung. Untuk mengganti gambar
-                konten, pilih gambar lain melalui editor konten tersebut.
-              </p>
-            )}
             <div className="dash-fields">
+              {section === 'galeri' && (
+                <div className="dash-field span-2" id="field-image">
+                  <div className="dash-label">Gambar</div>
+                  <PhotoField
+                    image={id || ''}
+                    title={readable(values.title)}
+                    preview={photoPreview}
+                    onFile={setPhoto}
+                  />
+                  {id && <small>Perubahan gambar berlaku di semua halaman yang menggunakannya.</small>}
+                </div>
+              )}
               {definition.fields.map((field) => (
                 <div key={field.name} className={field.full ? 'span-2' : ''}>
                   {render(field)}
@@ -418,7 +450,15 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
             </div>
           </div>
         </form>
-        {!wide && <EditorAside section={section} values={values} notice={definition.notice} id={id} />}
+        {!wide && (
+          <EditorAside
+            section={section}
+            values={values}
+            photoPreview={photoPreview}
+            notice={definition.notice}
+            id={id}
+          />
+        )}
       </div>
     </>
   )

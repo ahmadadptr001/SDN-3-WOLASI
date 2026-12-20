@@ -107,6 +107,8 @@ Satu situs publik untuk orang tua, calon murid, warga sekolah, dan masyarakat De
 
 - Ringkasan memakai ikon tren naik, turun, atau tetap berdasarkan penambahan dan penghapusan dalam tujuh hari kalender WITA. Masuk Pengelola tersedia di kaki halaman publik.
 - Editor Beranda menyediakan pilihan foto dari pustaka dan unggahan, pengurutan, penggantian, penghapusan, pengaturan jeda dan pratinjau. Satu foto tetap diam. Pergantian berhenti saat tidak terlihat, saat fokus keyboard berada di dalam pembuka atau ketika pengguna mengurangi gerak.
+- Guru dan staf dapat diberi foto melalui seret-lepas, pemilih berkas atau pustaka. Editor foto menampilkan bingkai persegi seperti direktori publik, mendukung geser, zoom, putar, atur ulang, dan batal. Simpan potongan sebagai media khusus profil agar sumber yang dipakai halaman lain tetap utuh.
+- Galeri dan media mendukung pengeditan gambar lama, penggantian berkas dan pemilihan rasio asli, 1:1, 4:5, 4:3, atau 16:9. Terapkan versi baru pada semua halaman yang merujuk media itu setelah disimpan. Sediakan gambar awal sebagai sumber untuk mengedit ulang. Pisahkan ilustrasi galeri dari sampul dan media konten lainnya.
 - Rute memakai titik pilihan sekolah [−4.1743, 122.512](https://www.google.com/maps?q=-4.1743,122.512). Bagian yang tidak terhubung ke jaringan jalan diberi garis putus-putus dan dikecualikan dari perhitungan. Aplikasi tidak menyimpan lokasi. Bersihkan rute saat pengguna membatalkan atau meninggalkan halaman.
 
 ## 8. Penerimaan murid kelas I secara online
@@ -129,6 +131,7 @@ Satu situs publik untuk orang tua, calon murid, warga sekolah, dan masyarakat De
 ### Panitia penerimaan
 
 - Admin dan operator membuat periode, mengatur jadwal WITA, jalur, berkas per jalur, kuota, dan arahan daftar ulang. Hanya satu periode aktif. Syarat yang sudah digunakan tidak berubah di tengah pengajuan. Tidak ada jadwal ataupun kuota rekaan.
+- Admin dan operator dapat menghapus periode kosong setelah mengonfirmasi nama dan tahun ajarannya. Tampilkan peringatan tambahan bila periode aktif. Tolak penghapusan jika versi berubah atau masih ada data pendaftar dalam status apa pun, termasuk draf. Catat penghapusan di aktivitas dashboard.
 - Daftar peserta dapat dicari menurut nama dan nomor, serta disaring menurut periode, jalur, dan status. Detail menampilkan data calon murid dan wali, usia per 1 Juli, lampiran privat, keputusan dan riwayat tindakan.
 - Petugas menandai setiap berkas sah atau meminta perbaikan disertai alasan. Semua berkas wajib harus sah sebelum verifikasi akhir. Pengajuan terverifikasi dapat diputuskan berdasarkan hasil sekolah. Hitung kuota saat menyimpan keputusan agar dua petugas tidak menerima melebihi daya tampung.
 - Simpan hash PIN, batasi percobaan, pisahkan dokumen pendaftaran dari media publik, validasi isi berkas di server, dan periksa otorisasi di setiap permintaan. Gunakan persetujuan orang tua atau wali sesuai [UU 27/2022 Pasal 25](https://peraturan.go.id/files/Salinan%2BUU%2BNomor%2B27%2BTahun%2B2022.pdf#page=13). Batasi penyimpanan sesuai kebijakan arsip sekolah.

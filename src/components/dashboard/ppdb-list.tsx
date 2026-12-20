@@ -32,6 +32,7 @@ import { dateText } from '@/lib/format'
 import { sendAdmission, type ResponseData } from '../ppdb/request'
 import { Busy, Feedback } from './common'
 import { RecoveryQueue } from './ppdb-recovery'
+import { DeletePeriod, periodLocked } from './delete-period'
 
 export function AdmissionList({
   periods,
@@ -46,15 +47,18 @@ export function AdmissionList({
 }) {
   const router = useRouter()
   const active = periods.find((p) => p.enabled)
-  const [current, setCurrent] = useState(
+  const [chosen, setCurrent] = useState(
     periods.find((p) => p.id === selected)?.id ?? active?.id ?? periods[0]?.id,
   )
-  const period = periods.find((p) => p.id === current)
+  const period = periods.find((p) => p.id === chosen) ?? active ?? periods[0]
+  const current = period?.id
   const [query, setQuery] = useState('')
   const [state, setState] = useState('')
   const [track, setTrack] = useState('')
   const [page, setPage] = useState(0)
-  const [busy, setBusy] = useState(false)
+  const [toggling, setToggling] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const busy = toggling || deleting
   const [result, setResult] = useState<ResponseData>()
   const all = items.filter((a) => a.period_id === current)
   const count = (...states: Status[]) => all.filter((a) => states.includes(a.status)).length
@@ -86,7 +90,7 @@ export function AdmissionList({
       )
     )
       return
-    setBusy(true)
+    setToggling(true)
     const reply = await sendAdmission('panitia', {
       action: 'enable',
       id: p.id,
@@ -95,7 +99,7 @@ export function AdmissionList({
     })
     setResult(reply)
     if (reply.ok) router.refresh()
-    setBusy(false)
+    setToggling(false)
   }
   return (
     <div className="admissions">
@@ -115,6 +119,7 @@ export function AdmissionList({
           </Link>
         </div>
       </div>
+      {!period && <Feedback outcome={result} />}
       {!period ? (
         <section className="dash-panel admission-start">
           <div className="admission-spot">
@@ -140,6 +145,7 @@ export function AdmissionList({
             <div className="admission-period-head">
               <select
                 aria-label="Periode pendaftaran"
+                disabled={busy}
                 value={current}
                 onChange={(e) => {
                   setCurrent(e.target.value)
@@ -162,19 +168,37 @@ export function AdmissionList({
               </span>
               <div className="dash-actions">
                 <button type="button" className="dash-btn" disabled={busy} onClick={() => toggle(period)}>
-                  {busy && <Busy />}
+                  {toggling && <Busy />}
                   {period.enabled ? 'Nonaktifkan' : 'Aktifkan'}
                 </button>
                 <Link className="dash-btn" prefetch={false} href={'/dashboard/ppdb/periode/' + period.id}>
                   <Settings2 size={16} />
                   Atur periode
                 </Link>
+                <DeletePeriod
+                  key={period.id}
+                  period={period}
+                  locked={all.length > 0}
+                  busy={busy}
+                  deleting={deleting}
+                  setDeleting={setDeleting}
+                  onResult={(response) => {
+                    setResult(response)
+                    if (!response.ok) return
+                    clear()
+                    const next = periods.filter((p) => p.id !== period.id)
+                    setCurrent((next.find((p) => p.enabled) ?? next[0])?.id)
+                    if (selected) router.replace('/dashboard/ppdb', { scroll: false })
+                    router.refresh()
+                  }}
+                />
               </div>
             </div>
             <p>
               {dateText(period.opens_on)} – {dateText(period.closes_on)} WITA · Perbaikan hingga{' '}
               {dateText(period.correct_until)}
             </p>
+            {all.length > 0 && <small className="period-lock">{periodLocked}</small>}
             <Feedback outcome={result} />
             <div className="admission-counts">
               {[

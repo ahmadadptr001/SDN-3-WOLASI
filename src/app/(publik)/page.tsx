@@ -1,6 +1,7 @@
 import { pageContent } from '@/lib/pages'
 import Link from '@/components/site-link'
 import Image from '@/components/site-image'
+import { library } from '@/data/content.json'
 import { ChevronRight, GraduationCap, School, UsersRound, Images, Newspaper } from 'lucide-react'
 import { getSite } from '@/lib/supabase'
 import { dateText, photo } from '@/lib/format'
@@ -20,8 +21,9 @@ const shortcuts = [
 export default async function Home() {
   const { school, posts, facilities, team, pages, gallery } = await getSite()
   const home = pageContent(pages, 'beranda')
+  const media = [...gallery, ...library]
   const slides = home.slides.map((image) => {
-    const photo = gallery.find((g) => g.image === image)
+    const photo = media.find((g) => g.image === image)
     return { image, alt: photo ? (photo.is_illustration ? 'Ilustrasi AI. ' : '') + photo.alt : '' }
   })
   const latest = posts[0]
@@ -87,7 +89,7 @@ export default async function Home() {
           <div className="brief-visual">
             <Image
               src={photo(home.image)}
-              alt={gallery.find((g) => g.image === home.image)?.alt || ''}
+              alt={media.find((g) => g.image === home.image)?.alt || ''}
               fill
               loading="lazy"
               fetchPriority="low"

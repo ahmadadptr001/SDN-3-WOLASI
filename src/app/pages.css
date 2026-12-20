@@ -399,7 +399,14 @@
   align-items: center;
 }
 .staff-list article img {
+  flex: none;
+  width: 96px;
+  height: 96px;
   border-radius: 8px;
+}
+.staff-list article > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .staff-list article p {
   margin-top: 5px;

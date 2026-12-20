@@ -1585,6 +1585,19 @@
   max-width: 178px;
   object-position: center 27%;
 }
+.dash-preview[data-section='guru'] img {
+  aspect-ratio: 1;
+  max-width: 180px;
+}
+.dash-rows .dash-row-link img.dash-teacher-thumb {
+  height: 62px;
+  width: 62px;
+}
+.dash-preview[data-section='galeri'] img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  max-height: 360px;
+}
 .dash-preview.portrait h2,
 .dash-preview.portrait small {
   text-align: center;
@@ -1701,24 +1714,6 @@
   gap: 10px;
   min-width: 0;
   justify-items: start;
-}
-.dash-upload-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  padding: 65px 24px;
-  text-align: center;
-}
-.dash-upload-panel > svg {
-  color: var(--accent);
-}
-.dash-upload-panel p {
-  max-width: 440px;
-}
-.dash-upload-panel .dash-upload {
-  margin-top: 6px;
-  justify-items: center;
 }
 .dash-picker {
   width: 820px;

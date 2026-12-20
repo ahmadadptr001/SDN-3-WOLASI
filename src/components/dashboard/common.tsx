@@ -68,6 +68,7 @@ export function Confirmation({
   onConfirm,
   disabled = false,
   positive = false,
+  className = 'dash-trigger',
 }: {
   trigger: ReactNode
   title: string
@@ -76,13 +77,14 @@ export function Confirmation({
   onConfirm: () => void
   disabled?: boolean
   positive?: boolean
+  className?: string
 }) {
   const popup = useRef<HTMLDialogElement>(null)
   const id = useId()
   return (
     <>
       <button
-        className="dash-trigger"
+        className={className}
         type="button"
         aria-label={title}
         title={title}

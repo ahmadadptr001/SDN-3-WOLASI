@@ -37,6 +37,7 @@ test('PPDB privat, masa buka, verifikasi, koreksi, kuota, daftar ulang dan pengh
       ]) {
         await assert.rejects(db.query('select * from public.wolasi_' + name), /permission denied/)
       }
+      await assert.rejects(db.query('delete from public.wolasi_ppdb_periods'), /permission denied/)
       await assert.rejects(db.query("select public.wolasi_ppdb_allow('abc',2)"), /permission denied/)
       await assert.rejects(
         db.query("select public.wolasi_ppdb_change(null,null,'submit',null,null,'{}')"),
@@ -73,6 +74,21 @@ test('PPDB privat, masa buka, verifikasi, koreksi, kuota, daftar ulang dan pengh
         "+2,array['domisili','afirmasi'],$2)",
       [period, JSON.stringify(files)],
     )
+    const emptyPeriod = randomUUID()
+    await db.query(
+      `insert into public.wolasi_ppdb_periods(id,year,name,capacity,opens_on,closes_on,correct_until,tracks,requirements)
+       select $1,year,'Periode kosong',capacity,opens_on,closes_on,correct_until,tracks,requirements
+       from public.wolasi_ppdb_periods where id=$2`,
+      [emptyPeriod, period],
+    )
+    const removePeriod = (id, revision) =>
+      db.query('delete from public.wolasi_ppdb_periods where id=$1 and revision=$2 returning id', [
+        id,
+        revision,
+      ])
+    assert.equal((await removePeriod(emptyPeriod, 2)).rows.length, 0)
+    assert.deepEqual((await removePeriod(emptyPeriod, 1)).rows, [{ id: emptyPeriod }])
+    assert.equal((await removePeriod(emptyPeriod, 1)).rows.length, 0)
     async function create(name, track = 'domisili', version = null) {
       const id = randomUUID(),
         session = token()
@@ -90,6 +106,8 @@ test('PPDB privat, masa buka, verifikasi, koreksi, kuota, daftar ulang dan pengh
     await db.exec('update public.wolasi_ppdb_periods set enabled=true')
     await assert.rejects(create('Beda jadwal', 'domisili', 1), /conflict/)
     const one = await create('Calon satu', 'afirmasi')
+    await assert.rejects(removePeriod(period, 2), (error) => ['23001', '23503'].includes(error.code))
+    assert.equal(await scalar('select count(*)::int from public.wolasi_applications'), 1)
     const two = await create('Calon dua')
     await assert.rejects(create('calon SATU'), /unique constraint/)
     await assert.rejects(create('jalur lain', 'mutasi'), /invalid/)

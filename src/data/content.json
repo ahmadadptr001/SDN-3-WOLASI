@@ -112,6 +112,99 @@
   ],
   "gallery": [
     {
+      "image": "galeri-kebun",
+      "title": "Menanam bersama",
+      "category": "Lingkungan",
+      "alt": "Dua murid menanam bibit cabai di pot kecil di halaman sekolah.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-lukis",
+      "title": "Warna-warni sawah",
+      "category": "Kegiatan",
+      "alt": "Seorang murid melukis hamparan sawah dan pegunungan dengan cat air.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-pramuka",
+      "title": "Simpul pertama",
+      "category": "Kegiatan",
+      "alt": "Tiga anggota pramuka berlatih mengikat tongkat bambu dengan tali.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-musik",
+      "title": "Seirama dengan angklung",
+      "category": "Kegiatan",
+      "alt": "Murid-murid memainkan angklung mengikuti aba-aba guru di kelas.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-baca",
+      "title": "Sudut baca kelas",
+      "category": "Fasilitas",
+      "alt": "Buku bergambar, bantal, dan tikar anyaman tersusun di sudut baca dekat jendela.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-olahraga",
+      "title": "Reli di halaman sekolah",
+      "category": "Kegiatan",
+      "alt": "Dua murid bermain bulu tangkis di halaman sekolah.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-sains",
+      "title": "Mengamati kecambah",
+      "category": "Kegiatan",
+      "alt": "Seorang murid mengamati daun kecambah dengan kaca pembesar.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-cuci-tangan",
+      "title": "Tempat cuci tangan",
+      "category": "Fasilitas",
+      "alt": "Deretan keran dan sabun cuci tangan di samping taman sekolah.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-batik",
+      "title": "Belajar batik jumputan",
+      "category": "Kegiatan",
+      "alt": "Murid membuka kain jumputan bermotif lingkaran biru dan kuning.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-cerita",
+      "title": "Saatnya mendongeng",
+      "category": "Kegiatan",
+      "alt": "Guru bercerita kepada murid sambil memainkan boneka tangan.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-koridor",
+      "title": "Cahaya pagi di selasar",
+      "category": "Fasilitas",
+      "alt": "Sinar matahari membentuk bayangan tiang di sepanjang selasar kelas.",
+      "is_illustration": true
+    },
+    {
+      "image": "galeri-taman",
+      "title": "Tamu kecil di taman",
+      "category": "Lingkungan",
+      "alt": "Seekor kupu-kupu hinggap di bunga sepatu merah di taman sekolah.",
+      "is_illustration": true
+    }
+  ],
+  "library": [
+    {
+      "image": "galeri-sampul",
+      "title": "Pameran kecil di sekolah",
+      "category": "Lingkungan",
+      "alt": "Seorang murid melihat deretan gambar berwarna yang dipajang di selasar sekolah.",
+      "is_illustration": true
+    },
+    {
       "image": "upacara",
       "title": "Menghormati Merah Putih",
       "category": "Kegiatan",

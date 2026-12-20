@@ -1,5 +1,5 @@
 import Link from '@/components/site-link'
-import Image from '@/components/site-image'
+import Image from './media-sources'
 import {
   Building2,
   CalendarDays,

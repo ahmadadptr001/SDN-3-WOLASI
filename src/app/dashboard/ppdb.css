@@ -118,6 +118,31 @@
 .admission-period-head .dash-actions {
   margin-left: auto;
 }
+.admissions .admission-delete {
+  color: var(--crimson);
+  border-color: #f1ced3;
+}
+.admissions .admission-delete:hover:not(:disabled) {
+  background: var(--soft);
+}
+.admissions .admission-delete:disabled {
+  color: var(--muted);
+  border-color: var(--border);
+  cursor: not-allowed;
+}
+.period-removal {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+}
+.admissions .period-lock {
+  display: block;
+  font-size: 13px;
+}
+.admissions .dash-confirm p {
+  overflow-wrap: anywhere;
+}
 .admissions .admission-period-head > select {
   width: min(420px, 100%);
   font-size: 16px;

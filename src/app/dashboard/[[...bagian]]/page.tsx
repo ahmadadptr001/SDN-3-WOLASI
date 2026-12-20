@@ -25,7 +25,7 @@ import {
 import { DashboardShell } from '@/components/dashboard/shell'
 import { ContentList } from '@/components/dashboard/list'
 import { ContentEditor } from '@/components/dashboard/editor'
-import { NewPhoto } from '@/components/dashboard/pictures'
+import { MediaProvider } from '@/components/dashboard/media-sources'
 import { PageIndex } from '@/components/dashboard/page-index'
 import { Message } from '@/components/dashboard/message'
 import { MyAccount } from '@/components/dashboard/account'
@@ -37,7 +37,8 @@ import { AdmissionList } from '@/components/dashboard/ppdb-list'
 import { PeriodForm } from '@/components/dashboard/ppdb-period'
 import { admissionDetails, adminAdmissions, admissionSummary, periodById, dbIssue } from '@/lib/ppdb/database'
 import { InputError } from '@/lib/dashboard/validation'
-import { getSite } from '@/lib/supabase'
+import { editedFiles, getSite } from '@/lib/supabase'
+import { photo } from '@/lib/format'
 import { pageContent } from '@/lib/pages'
 import { welcomeContent } from '@/lib/welcome'
 import '../dashboard.css'
@@ -74,40 +75,43 @@ async function DashboardContent({
   searchParams: Props['searchParams']
 }) {
   const [, mode, id] = bagian
-  const [school, unread, admissions, query] = await Promise.all([
+  const [school, unread, admissions, query, edits] = await Promise.all([
     schoolData(viewer.db),
     viewer.member.change_password ? 0 : openMessages(viewer.db),
     viewer.member.change_password
       ? { pending: 0, recoveries: 0, active: false }
       : admissionSummary(viewer.db),
     searchParams,
+    viewer.member.change_password ? new Map<string, string>() : editedFiles(viewer.db),
   ])
   const name = readable(school.name)
   return (
-    <DashboardShell
-      pendingAdmissions={admissions.pending}
-      pendingRecoveries={admissions.recoveries}
-      section={section}
-      detail={!!mode}
-      member={viewer.member}
-      unread={unread}
-      logo={readable(school.logo) || null}
-      name={name}
-      key={bagian.join('/')}
-    >
-      <Suspense fallback={<LoadingSignal />}>
-        <SectionBody
-          selected={query.periode}
-          admissions={admissions}
-          section={section}
-          mode={mode}
-          id={id}
-          school={school}
-          unread={unread}
-          viewer={viewer}
-        />
-      </Suspense>
-    </DashboardShell>
+    <MediaProvider files={Object.fromEntries(Array.from(edits, ([id, file]) => [photo(id), photo(file)]))}>
+      <DashboardShell
+        pendingAdmissions={admissions.pending}
+        pendingRecoveries={admissions.recoveries}
+        section={section}
+        detail={!!mode}
+        member={viewer.member}
+        unread={unread}
+        logo={readable(school.logo) || null}
+        name={name}
+        key={bagian.join('/')}
+      >
+        <Suspense fallback={<LoadingSignal />}>
+          <SectionBody
+            selected={query.periode}
+            admissions={admissions}
+            section={section}
+            mode={mode}
+            id={id}
+            school={school}
+            unread={unread}
+            viewer={viewer}
+          />
+        </Suspense>
+      </DashboardShell>
+    </MediaProvider>
   )
 }
 type SectionProps = {
@@ -138,7 +142,7 @@ async function SectionBody({
   if (section === 'ppdb') {
     if (!mode) {
       const summary = await adminAdmissions(db)
-      return <AdmissionList key={selected ?? 'default'} {...summary} selected={selected} />
+      return <AdmissionList {...summary} selected={selected} />
     }
     if (mode === 'pendaftar' && id && z.uuid().safeParse(id).success) {
       const details = await admissionDetails(db, id, true).catch(checkMissing)
@@ -197,7 +201,6 @@ async function SectionBody({
       return <ContentList section={section} items={await listEntries(viewer, section)} account={member} />
     const adding = mode === 'baru' && !id
     if (!adding && (mode !== 'edit' || !id || !/^[a-z0-9-]{1,120}$/.test(id))) notFound()
-    if (adding && section === 'galeri') return <NewPhoto />
     if (adding && section === 'pesan') notFound()
     if (section === 'pengguna' && id === member.id) redirect('/dashboard/akun')
     const item = adding ? initialRow(section) : await oneRow(db, section, id!)

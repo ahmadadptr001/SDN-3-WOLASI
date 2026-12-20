@@ -7,7 +7,7 @@ import { modify } from '@/lib/dashboard/mutations'
 export async function POST(request: Request, { params }: { params: Promise<{ section: string }> }) {
   const { section } = await params
   if (!isSection(section)) return reply(404, 'Bagian tidak ditemukan.')
-  const blocked = guard(request, section === 'karya')
+  const blocked = guard(request, ['karya', 'guru', 'galeri'].includes(section))
   if (blocked) return blocked
   try {
     const viewer = await identify(true)
@@ -19,10 +19,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ sec
     let file: File | undefined
     if (request.headers.get('content-type')?.startsWith('multipart/form-data')) {
       const form = await request.formData().catch(() => null)
-      const content = form?.get('data'),
-        attachment = form?.get('pdf')
+      const content = form?.get('data')
+      const attachment = form?.get(section === 'karya' ? 'pdf' : 'image')
       if (typeof content !== 'string' || content.length > 250000 || !(attachment instanceof File))
-        return reply(400, 'Formulir atau PDF tidak sesuai.')
+        return reply(400, 'Formulir atau berkas tidak sesuai.')
       try {
         payload = JSON.parse(content)
       } catch {
@@ -31,7 +31,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ sec
       file = attachment
     } else payload = await request.json().catch(() => null)
     const action = actionSchema.safeParse(payload)
-    if (!action.success) return reply(400, 'Periksa kembali isian formulir.')
+    if (!action.success || (file && action.data.action !== 'save'))
+      return reply(400, 'Periksa kembali isian formulir.')
     const result = await modify(viewer, section, action.data, file)
     if (!['pengguna', 'pesan'].includes(section)) {
       revalidateTag('wolasi-content', { expire: 0 })

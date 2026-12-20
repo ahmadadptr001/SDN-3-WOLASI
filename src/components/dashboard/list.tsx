@@ -1,6 +1,6 @@
 'use client'
 import Link from '@/components/site-link'
-import Image from '@/components/site-image'
+import Image from './media-sources'
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import {
@@ -261,6 +261,7 @@ export function ContentList({ section, items, account }: Props) {
                       {item.image ? (
                         <Image
                           src={photo(item.image)}
+                          className={section === 'guru' ? 'dash-teacher-thumb' : undefined}
                           loading={index < 4 ? 'eager' : 'lazy'}
                           alt=""
                           width={gallery ? 420 : 78}

@@ -13,7 +13,7 @@ import {
   collectionEditor,
 } from './definitions'
 import { dbError, InputError, statistics, valuesFor, type Action } from './validation'
-import { removeUpload, savePDF, validateRemoval, verifyPageImages } from './storage'
+import { removeUpload, savePDF, savePhoto, savePhotoFile, validateRemoval, verifyPageImages } from './storage'
 
 const conflict = () =>
   new InputError('Ada perubahan dari pengelola lain. Muat ulang data sebelum menyimpan kembali.', 409)
@@ -165,7 +165,10 @@ export async function modify(viewer: Identity, section: Section, action: Action,
         .select('revision')
         .maybeSingle(),
     )
-    if (section === 'galeri') await removeUpload(db, action.id)
+    if (section === 'galeri') {
+      await removeUpload(db, action.id)
+      if (prev.edited_file) await removeUpload(db, String(prev.edited_file))
+    }
     if (section === 'karya' && prev.attachment) await removeUpload(db, String(prev.attachment))
     await record(viewer, section, 'Menghapus', label)
     return {}
@@ -194,7 +197,9 @@ export async function modify(viewer: Identity, section: Section, action: Action,
     await record(viewer, section, verb, label)
     return { id: action.id, revision: updated.revision }
   }
-  if (section === 'pesan' || (section === 'galeri' && !prev)) throw badAction()
+  if (section === 'pesan') throw badAction()
+  if (section === 'galeri' && !prev && !file)
+    throw new InputError('Pilih gambar terlebih dahulu.', 400, 'image')
   const data = valuesFor(collectionEditor(section, !prev).fields, action.values)
   if (section === 'akreditasi') {
     if (data.issued_on && data.valid_until && data.issued_on > data.valid_until)
@@ -203,6 +208,15 @@ export async function modify(viewer: Identity, section: Section, action: Action,
   }
   if (section === 'fasilitas' && !prev) data.icon = 'class'
   let upload: string | undefined
+  if (section === 'galeri' && file) {
+    upload = await savePhotoFile(db, file)
+    data[prev ? 'edited_file' : 'image'] = upload
+  }
+  if (section === 'guru' && file) {
+    const portrait = await savePhoto(db, file, String(data.name))
+    upload = String(portrait.image)
+    data.image = upload
+  }
   if (section === 'karya') {
     if (data.attachment && data.attachment !== prev?.attachment)
       throw new InputError('Unggah PDF terlebih dahulu.')
@@ -215,8 +229,24 @@ export async function modify(viewer: Identity, section: Section, action: Action,
     ? db.from(table).update(data).eq(key, action.id!).eq('revision', action.revision!)
     : db.from(table).insert(data)
   const result = await query.select('*').maybeSingle()
-  if ((result.error || !result.data) && upload) await removeUpload(db, upload)
+  // On a transport failure the database may already have committed the change.
+  const rejected = result.error ? Boolean(result.error.code) : !result.data
+  if (rejected && upload) {
+    if (section === 'guru') {
+      // Only discard our new, unused draft. Never remove a shared image on conflict.
+      const discarded = await db
+        .from('wolasi_gallery')
+        .delete()
+        .eq('image', upload)
+        .eq('revision', 1)
+        .eq('published', false)
+        .select('image')
+        .maybeSingle()
+      if (discarded.data) await removeUpload(db, upload)
+    } else await removeUpload(db, upload)
+  }
   const saved = ensure(result)
+  if (section === 'galeri' && upload && prev?.edited_file) await removeUpload(db, String(prev.edited_file))
   if (section === 'karya' && prev?.attachment && prev.attachment !== data.attachment)
     await removeUpload(db, String(prev.attachment))
   await record(

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from '@/components/site-link'
-import Image from '@/components/site-image'
+import Image from './media-sources'
 import { ElasticDrawer, type DrawerControl } from '@/components/elastic-drawer'
 import {
   Bell,

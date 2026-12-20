@@ -195,6 +195,7 @@ export function initialRow(section: Collection): Row {
     pengguna: { role: 'operator', active: true },
     akreditasi: { year: new Date().getFullYear(), rating: 'B' },
     guru: { position: 10 },
+    galeri: { position: 100, category: 'Sekolah', is_illustration: false },
     fasilitas: { position: 10 },
   }
   return { published: false, ...defaults[section] }

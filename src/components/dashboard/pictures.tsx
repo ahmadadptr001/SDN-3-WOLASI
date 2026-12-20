@@ -1,27 +1,15 @@
 'use client'
 import { useRef, useState, type ChangeEvent } from 'react'
-import {
-  ArrowDown,
-  ArrowUp,
-  Check,
-  ChevronLeft,
-  ImagePlus,
-  Images,
-  Search,
-  Trash2,
-  Upload,
-  X,
-} from 'lucide-react'
-import Link from '@/components/site-link'
-import { useRouter } from 'next/navigation'
-import Image from '@/components/site-image'
+import { ArrowDown, ArrowUp, Check, Images, Search, Trash2, Upload, X } from 'lucide-react'
+import Image from './media-sources'
+import { PhotoField } from './photo-field'
 import type { Picture } from '@/lib/dashboard/catalog'
 import { photo } from '@/lib/format'
 import { send, type Outcome } from './request'
 import { Busy, Feedback } from './common'
 
-type UploadProps = { success: (picture: Picture) => void; onBusy?: (busy: boolean) => void; large?: boolean }
-function UploadImage({ success, onBusy, large }: UploadProps) {
+type UploadProps = { success: (picture: Picture) => void; onBusy: (busy: boolean) => void }
+function UploadImage({ success, onBusy }: UploadProps) {
   const upload = useRef<HTMLInputElement>(null)
   const [waiting, setWaiting] = useState(false)
   const [result, setResult] = useState<Outcome>()
@@ -34,12 +22,12 @@ function UploadImage({ success, onBusy, large }: UploadProps) {
       return
     }
     setWaiting(true)
-    onBusy?.(true)
+    onBusy(true)
     setResult(undefined)
     const form = new FormData()
     form.set('image', file)
     const response = await send('/api/dashboard/upload', form)
-    onBusy?.(false)
+    onBusy(false)
     setWaiting(false)
     if (!response.ok || !response.picture) {
       setResult(response)
@@ -57,51 +45,20 @@ function UploadImage({ success, onBusy, large }: UploadProps) {
         ref={upload}
         onChange={process}
       />
-      <button
-        type="button"
-        className={'dash-btn' + (large ? ' dash-primary' : '')}
-        onClick={() => upload.current?.click()}
-        disabled={waiting}
-      >
+      <button type="button" className="dash-btn" onClick={() => upload.current?.click()} disabled={waiting}>
         {waiting ? <Busy /> : <Upload size={16} />}
-        {waiting ? 'Mengunggah…' : large ? 'Pilih gambar dari perangkat' : 'Unggah gambar'}
+        {waiting ? 'Mengunggah…' : 'Unggah gambar'}
       </button>
       <Feedback outcome={result} />
     </div>
   )
 }
-export function NewPhoto() {
-  const router = useRouter()
-  return (
-    <div className="dash-document">
-      <Link href="/dashboard/galeri" className="dash-return" prefetch={false}>
-        <ChevronLeft size={16} />
-        Galeri dan media
-      </Link>
-      <div className="dash-head">
-        <div>
-          <h1>Unggah gambar</h1>
-          <p>Tambahkan gambar ke pustaka, lalu lengkapi judul dan keterangannya.</p>
-        </div>
-      </div>
-      <div className="dash-panel dash-upload-panel">
-        <ImagePlus size={36} />
-        <h2>Pilih gambar baru</h2>
-        <p>
-          JPG, PNG, atau WebP, maksimal 4 MB. Gambar tersimpan di pustaka sampai Anda memilih untuk
-          menampilkannya di situs.
-        </p>
-        <UploadImage large success={(item) => router.replace('/dashboard/galeri/edit/' + item.image)} />
-      </div>
-    </div>
-  )
-}
-
 type Props = {
   name: string
   label: string
   hint?: string
   optional?: boolean
+  portrait?: { preview: string; onFile: (file: File | null) => void }
   multiple: boolean
   selected: string[]
   pictures: Picture[]
@@ -115,6 +72,7 @@ export function PictureField({
   hint,
   optional,
   multiple,
+  portrait,
   selected,
   pictures,
   onChange,
@@ -132,6 +90,7 @@ export function PictureField({
     modal.current?.showModal()
   }
   function select(id: string, index = target) {
+    if (portrait) portrait.onFile(null)
     const next = [...selected]
     if (index === -1 && multiple) next.push(id)
     else next[Math.max(index, 0)] = id
@@ -153,81 +112,102 @@ export function PictureField({
         {optional && <span> (opsional)</span>}
       </div>
       {hint && <small>{hint}</small>}
-      <div className="dash-pictures">
-        {selected.map((id, i) => {
-          const item = pictures.find((p) => p.image === id)
-          return (
-            <div key={id} className={'dash-picture ' + (multiple ? 'slide' : name)}>
-              <button
-                type="button"
-                className="picture-thumb"
-                onClick={() => choose(i)}
-                aria-label={'Ubah ' + (item?.title || label)}
-              >
-                <Image src={photo(id)} alt={item?.alt || label} width={300} height={186} />
-              </button>
-              <div className="picture-name">
-                {multiple && <small>Foto {i + 1}</small>}
-                <strong>{item?.title || label}</strong>
-                <button type="button" onClick={() => choose(i)} className="dash-inline">
-                  Ganti gambar
-                </button>
-              </div>
-              <div className="picture-actions">
-                {multiple && (
-                  <>
-                    <button
-                      type="button"
-                      className="dash-icon"
-                      aria-label={'Naikkan foto ' + (i + 1)}
-                      disabled={i === 0}
-                      onClick={() => move(i, -1)}
-                    >
-                      <ArrowUp size={16} />
-                    </button>
-                    <button
-                      type="button"
-                      className="dash-icon"
-                      aria-label={'Turunkan foto ' + (i + 1)}
-                      disabled={i === selected.length - 1}
-                      onClick={() => move(i, 1)}
-                    >
-                      <ArrowDown size={16} />
-                    </button>
-                  </>
-                )}
-                {(optional || (multiple && selected.length > 1)) && (
+      {portrait ? (
+        <PhotoField
+          key={selected[0] || 'new'}
+          image={selected[0] || ''}
+          title={
+            portrait.preview
+              ? 'Foto profil baru'
+              : pictures.find((p) => p.image === selected[0])?.title || label
+          }
+          preview={portrait.preview}
+          onFile={portrait.onFile}
+          onLibrary={() => choose(0)}
+          onRemove={() => {
+            portrait.onFile(null)
+            onChange([])
+          }}
+        />
+      ) : (
+        <>
+          <div className="dash-pictures">
+            {selected.map((id, i) => {
+              const item = pictures.find((p) => p.image === id)
+              return (
+                <div key={id} className={'dash-picture ' + (multiple ? 'slide' : name)}>
                   <button
                     type="button"
-                    className="dash-icon"
-                    aria-label={'Lepas ' + (item?.title || label)}
-                    onClick={() => onChange(selected.filter((file) => file !== id))}
+                    className="picture-thumb"
+                    onClick={() => choose(i)}
+                    aria-label={'Ubah ' + (item?.title || label)}
                   >
-                    <Trash2 size={16} />
+                    <Image src={photo(id)} alt={item?.alt || label} width={300} height={186} />
                   </button>
-                )}
-              </div>
+                  <div className="picture-name">
+                    {multiple && <small>Foto {i + 1}</small>}
+                    <strong>{item?.title || label}</strong>
+                    <button type="button" onClick={() => choose(i)} className="dash-inline">
+                      Ganti gambar
+                    </button>
+                  </div>
+                  <div className="picture-actions">
+                    {multiple && (
+                      <>
+                        <button
+                          type="button"
+                          className="dash-icon"
+                          aria-label={'Naikkan foto ' + (i + 1)}
+                          disabled={i === 0}
+                          onClick={() => move(i, -1)}
+                        >
+                          <ArrowUp size={16} />
+                        </button>
+                        <button
+                          type="button"
+                          className="dash-icon"
+                          aria-label={'Turunkan foto ' + (i + 1)}
+                          disabled={i === selected.length - 1}
+                          onClick={() => move(i, 1)}
+                        >
+                          <ArrowDown size={16} />
+                        </button>
+                      </>
+                    )}
+                    {(optional || (multiple && selected.length > 1)) && (
+                      <button
+                        type="button"
+                        className="dash-icon"
+                        aria-label={'Lepas ' + (item?.title || label)}
+                        onClick={() => onChange(selected.filter((file) => file !== id))}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+          {(!multiple || selected.length < 6) && (
+            <div className="dash-pick-actions">
+              {(multiple || !selected.length) && (
+                <button type="button" className="dash-btn" onClick={() => choose(-1)}>
+                  <Images size={16} />
+                  {multiple ? 'Tambah dari pustaka' : 'Pilih dari pustaka'}
+                </button>
+              )}
+              <UploadImage
+                success={(picture) => {
+                  onUpload(picture)
+                  select(picture.image, -1)
+                }}
+                onBusy={onBusy}
+              />
+              <small>JPG, PNG, WebP · Maks. 4 MB</small>
             </div>
-          )
-        })}
-      </div>
-      {(!multiple || selected.length < 6) && (
-        <div className="dash-pick-actions">
-          {(multiple || !selected.length) && (
-            <button type="button" className="dash-btn" onClick={() => choose(-1)}>
-              <Images size={16} />
-              {multiple ? 'Tambah dari pustaka' : 'Pilih dari pustaka'}
-            </button>
           )}
-          <UploadImage
-            success={(picture) => {
-              onUpload(picture)
-              select(picture.image, -1)
-            }}
-            onBusy={onBusy}
-          />
-          <small>JPG, PNG, WebP · Maks. 4 MB</small>
-        </div>
+        </>
       )}
       <dialog
         className="dash-picker"

@@ -1,6 +1,6 @@
 import Link from '@/components/site-link'
 import { ChevronRight, Info } from 'lucide-react'
-import Image from '@/components/site-image'
+import Image from './media-sources'
 import { paths, type Row, type Section, readable } from '@/lib/dashboard/catalog'
 import { photo } from '@/lib/format'
 import { welcomeContent } from '@/lib/welcome'
@@ -47,11 +47,13 @@ function HeroPreview({ slides, seconds }: { slides: string[]; seconds: number })
 export function EditorAside({
   section,
   values,
+  photoPreview,
   notice,
   id,
 }: {
   section: Section
   values: Row
+  photoPreview: string
   notice?: string
   id?: string
 }) {
@@ -70,7 +72,7 @@ export function EditorAside({
   const slides = page === 'beranda' ? (values.slides as string[]) : null
   const img = welcome?.picture || readable(values.image || values.logo)
   const preview = Boolean(
-    welcome || img || ['berita', 'karya', 'fasilitas', 'guru', 'beranda'].includes(section),
+    welcome || img || ['berita', 'karya', 'fasilitas', 'guru', 'beranda', 'galeri'].includes(section),
   )
   const label = welcome?.name || readable(values.title || values.name || values.greeting) || ''
   const text =
@@ -79,12 +81,14 @@ export function EditorAside({
   return (
     <aside className="dash-editor-side">
       {preview && (
-        <div className={'dash-panel dash-preview' + (welcome ? ' portrait' : '')}>
+        <div className={'dash-panel dash-preview' + (welcome ? ' portrait' : '')} data-section={section}>
           <span>Pratinjau</span>
           {slides ? (
             <HeroPreview slides={slides} seconds={Number(values.interval)} key={slides.join(':')} />
           ) : (
-            img && <Image alt="" src={photo(img)} loading="eager" width={480} height={320} />
+            (photoPreview || img) && (
+              <Image alt="" src={photoPreview || photo(img)} loading="eager" width={480} height={320} />
+            )
           )}
           {label ? (
             <h2>{label}</h2>

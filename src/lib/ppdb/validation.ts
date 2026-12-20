@@ -114,6 +114,7 @@ const note = sentence(600, 0)
 export const staffActions = z.discriminatedUnion('action', [
   z.strictObject({ action: z.literal('period'), id: id.optional(), revision: version.optional(), period }),
   z.strictObject({ action: z.literal('enable'), ...ref, enabled: z.boolean() }),
+  z.strictObject({ action: z.literal('delete_period'), ...ref, confirmed: z.literal(true) }),
   z.strictObject({
     action: z.literal('review'),
     ...ref,

@@ -104,6 +104,8 @@ Buka **SQL Editor → New query**. Salin isi satu berkas, tekan **Run**, lalu tu
 | 3 | [revisions.sql](supabase/revisions.sql) | Pemeriksaan versi agar dua penyunting tidak saling menimpa perubahan. |
 | 4 | [ppdb.sql](supabase/ppdb.sql) | Periode, pendaftar, berkas privat, verifikasi, dan pemulihan PIN. |
 
+Untuk memperbarui instalasi dashboard lama, jalankan kembali [dashboard.sql](supabase/dashboard.sql) agar pustaka memiliki kolom `edited_file`. Kolom ini menyimpan rujukan ke versi terbaru gambar. Tautan yang sudah digunakan di konten tetap berlaku.
+
 ### B. Siapkan penyimpanan privat
 
 ```sh
@@ -158,7 +160,9 @@ Masuk lewat **Masuk Pengelola** di kaki halaman. Gunakan [menu akun](docs/menu-a
 
 - **[Beranda](http://localhost:3000/dashboard/beranda)** mengatur judul, urutan satu hingga enam foto, jeda 2–30 detik, dan pratinjau. Satu foto tetap diam. Pengaturan pengurangan gerak perangkat menghentikan pergantian otomatis.
 - **[Sambutan](http://localhost:3000/dashboard/sambutan)** mengatur nama, foto, naskah, dan visibilitas sambutan kepala sekolah.
-- **[Galeri dan media](http://localhost:3000/dashboard/galeri)** mengelola unggahan, teks alternatif, kategori, dan urutan gambar. **[Karya](http://localhost:3000/dashboard/karya)** memuat karya murid atau guru beserta deskripsi, tautan, atau dokumen.
+- **[Guru dan staf](http://localhost:3000/dashboard/guru)** menerima satu foto JPG, PNG, atau WebP hingga 4 MB. Seret foto ke formulir, pilih dari perangkat, atau tekan **Edit foto** pada foto yang sudah ada. Geser, perbesar atau putar foto di bingkai persegi. Tekan **Gunakan foto** lalu **Simpan perubahan**. Potongan profil disimpan terpisah dari media sumber.
+- **[Galeri dan media](http://localhost:3000/dashboard/galeri)** mengelola unggahan, teks alternatif, kategori, dan urutan gambar. Buka item lalu tekan **Edit gambar** untuk memotongnya. Pilihan rasio mencakup ukuran asli, 1:1, 4:5, 4:3, dan 16:9. Setelah disimpan, gambar berubah di semua halaman yang memakainya. **Edit dari gambar awal** membuka kembali sumber pertama. Lihat [daftar ilustrasi contoh dan prompt](docs/ilustrasi-galeri.md).
+- **[Karya](http://localhost:3000/dashboard/karya)** memuat karya murid atau guru beserta deskripsi, tautan, atau dokumen.
 - **Kotak Pesan** digunakan untuk pertanyaan. Arahkan wali ke formulir resmi saat perlu mengunggah berkas pribadi.
 
 </details>
@@ -172,6 +176,8 @@ Masuk lewat **Masuk Pengelola** di kaki halaman. Gunakan [menu akun](docs/menu-a
 3. **Wali mengirim berkas.** Siapkan bukti kelahiran, kartu keluarga, dan dokumen sesuai jalur. Unggah JPG, PNG, WebP, atau PDF statis hingga 20 halaman. Batas tiap berkas 4 MiB. Tekan **Kirim pendaftaran** dan cetak bukti.
 4. **Panitia memeriksa dokumen.** Bila ada catatan, wali dapat mengganti dan mengirim ulang berkas sebelum batas perbaikan. Panitia menetapkan hasil diterima, cadangan, atau tidak diterima. Sistem memeriksa kuota dan mengikuti tanggal pengumuman bila diisi.
 5. **Wali memeriksa hasil.** Jika diterima, ikuti petunjuk daftar ulang. Panitia mengonfirmasi setelah memeriksa dokumen asli.
+
+**Menghapus periode yang salah dibuat** dapat dilakukan admin dan operator dari daftar periode atau **Atur periode**. Pilih **Hapus periode**, periksa tahun ajaran dan nama periode, lalu konfirmasi. Periode aktif yang dihapus langsung berhenti menerima pendaftaran. Jika ada data pendaftar, termasuk draf atau arsip, gunakan **Nonaktifkan** untuk menghentikan pendaftaran baru tanpa menghapus data keluarga.
 
 <details>
 <summary><strong>Lupa PIN atau kehilangan nomor pendaftaran</strong></summary>

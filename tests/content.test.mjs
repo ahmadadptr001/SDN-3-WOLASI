@@ -9,6 +9,22 @@ const data = JSON.parse(await readFile('src/data/content.json', 'utf8'))
 const portfolio = JSON.parse(await readFile('src/data/karya.json', 'utf8'))
 const pages = JSON.parse(await readFile('src/data/pages.json', 'utf8'))
 
+test('Sampul dan ilustrasi galeri berbeda dari media halaman lain', async () => {
+  const gallery = [pages.galeri.image, ...data.gallery.map((item) => item.image)]
+  const elsewhere = [
+    ...data.facilities,
+    ...data.posts,
+    ...portfolio.works,
+    ...Object.entries(pages)
+      .filter(([slug]) => slug !== 'galeri')
+      .map(([, page]) => page),
+  ].flatMap((item) => [item.image, item.banner, ...(item.slides || [])])
+  assert.ok(data.gallery.every((item) => item.is_illustration && item.alt && item.title))
+  assert.ok(gallery.every((id) => !elsewhere.includes(id)))
+  const files = await Promise.all(gallery.map((id) => readFile('public/images/' + id + '.webp')))
+  files.forEach((file, i) => assert.ok(files.slice(0, i).every((other) => !file.equals(other))))
+})
+
 test('Angka semester konsisten dan media tersedia', () => {
   const sum = (numbers) => numbers.reduce((a, b) => a + b, 0)
   assert.equal(sum(data.school.students), 146)
@@ -18,11 +34,16 @@ test('Angka semester konsisten dan media tersedia', () => {
   for (const entry of Object.values(pages)) {
     for (const id of [entry.image, entry.banner, ...(entry.slides || [])].filter(Boolean))
       assert.ok(
-        [...data.gallery, ...portfolio.gallery].some((g) => g.image === id),
+        [...data.library, ...data.gallery, ...portfolio.gallery].some((g) => g.image === id),
         id,
       )
   }
-  for (const group of [data.posts, data.gallery, data.facilities, portfolio.gallery, portfolio.works]) {
+  for (const group of [
+    data.posts,
+    [...data.library, ...data.gallery, ...portfolio.gallery],
+    data.facilities,
+    portfolio.works,
+  ]) {
     assert.equal(new Set(group.map((i) => i.slug || i.image)).size, group.length)
     for (const item of group) assert.ok(existsSync('public/images/' + item.image + '.webp'), item.image)
   }
@@ -79,7 +100,7 @@ test('Instalasi berulang, isolasi draf dan izin kotak masuk', async () => {
         const visible = site[key].map((row) =>
           Object.fromEntries(
             Object.entries(row).filter(
-              ([key]) => !['position', 'published', 'revision', 'school_npsn'].includes(key),
+              ([key]) => !['position', 'published', 'revision', 'school_npsn', 'edited_file'].includes(key),
             ),
           ),
         )
@@ -123,6 +144,21 @@ test('Instalasi berulang, isolasi draf dan izin kotak masuk', async () => {
       ])
     await assert.rejects(ask(), /permission denied/)
     await db.exec('reset role; set role service_role')
+    const original = await db.query("select slug from public.wolasi_facilities where image='kelas'")
+    assert.ok(original.rows.length)
+    await db.exec(
+      "update public.wolasi_gallery set edited_file='unggah-22222222-2222-4222-8222-222222222222' where image='kelas'",
+    )
+    assert.deepEqual(
+      (await db.query("select slug from public.wolasi_facilities where image='kelas'")).rows,
+      original.rows,
+    )
+    await assert.rejects(
+      db.exec(
+        "update public.wolasi_gallery set edited_file='dok-22222222-2222-4222-8222-222222222222' where image='kelas'",
+      ),
+      /check constraint/,
+    )
     const edit = stats.replace('save_statistics(', 'edit_statistics(1,')
     assert.equal((await db.query(edit)).rows[0].wolasi_edit_statistics, 2)
     await assert.rejects(db.query(edit), /Versi data/)

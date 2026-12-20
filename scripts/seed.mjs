@@ -13,7 +13,10 @@ const recordsByTable = {
     group_count: groups[i],
   })),
   accreditations: content.accreditations,
-  gallery: content.gallery.map((row, i) => ({ ...row, position: i + 1, published: true })),
+  gallery: [
+    ...content.gallery.map((row, i) => ({ ...row, position: i + 1, published: true })),
+    ...content.library.map((row, i) => ({ ...row, position: 51 + i, published: false })),
+  ],
   facilities: content.facilities.map((row, i) => ({ ...row, position: i + 1, published: true })),
   posts: content.posts.map((row) => ({ ...row, published: true })),
 }

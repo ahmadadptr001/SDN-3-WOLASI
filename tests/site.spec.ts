@@ -568,7 +568,7 @@ test('akses privat, status publik, dan penolakan mutasi lintas situs', async ({ 
     expect(res.headers()['location']).toMatch(/\/login$/)
     expect(res.headers()['cache-control']).toContain('no-store')
   }
-  for (const part of ['fasilitas', 'karya', 'sambutan', 'pengguna', 'upload', 'galeri', 'pesan']) {
+  for (const part of ['fasilitas', 'karya', 'sambutan', 'guru', 'pengguna', 'upload', 'galeri', 'pesan']) {
     const res = await request.post('/api/dashboard/' + part, {
       headers: { origin: baseURL! },
       data: { action: 'save' },
@@ -881,6 +881,11 @@ test('PPDB memisahkan akses orang tua dan panitia serta membatasi PIN 8 angka', 
     data: { action: 'approve_recovery', confirmed: true, id },
   })
   expect(admin.status()).toBe(401)
+  const periodDelete = await request.post('/api/ppdb/panitia', {
+    headers: { origin },
+    data: { action: 'delete_period', id, revision: 1, confirmed: true },
+  })
+  expect(periodDelete.status()).toBe(401)
   const getFile = await request.get('/api/ppdb/berkas/' + id)
   expect(getFile.status()).toBe(401)
   expect(getFile.headers()['cache-control']).toContain('no-store')

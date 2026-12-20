@@ -7,6 +7,14 @@ import { photo } from '@/lib/format'
 import { useSwipe } from './use-swipe'
 import type { Photo } from '@/lib/schema'
 
+const portraitSamples = new Set([
+  'galeri-kebun',
+  'galeri-sains',
+  'galeri-koridor',
+  'galeri-baca',
+  'galeri-taman',
+])
+
 export function Dialog({
   title,
   onClose,
@@ -81,12 +89,12 @@ export function Gallery({ gallery }: { gallery: Photo[] }) {
             <Image
               src={photo(p.image)}
               alt={p.alt}
-              width={820}
-              height={560}
+              width={portraitSamples.has(p.image) ? 933 : 1400}
+              height={portraitSamples.has(p.image) ? 1400 : 933}
               sizes={
-                ['upacara', 'sekolah', 'bergabung'].includes(p.image)
-                  ? '(max-width: 570px) 540px, (max-width:920px) 91vw, 62vw'
-                  : '(max-width:570px) 310px, (max-width:920px) 55vw, 39vw'
+                visible.length === 1
+                  ? '(max-width: 570px) 91vw, 550px'
+                  : '(max-width: 920px) 46vw, (max-width: 1480px) 29vw, 414px'
               }
             />
             <Expand className="gallery-expand" aria-hidden size={18} />

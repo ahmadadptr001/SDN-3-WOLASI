@@ -5,6 +5,7 @@ import { admissionFailure, changeApplication, dbIssue, conflict, admissionDetail
 import { issueText, staffActions } from '@/lib/ppdb/validation'
 import { decideRecovery } from '@/lib/ppdb/recovery'
 import { clearDocuments } from '@/lib/ppdb/storage'
+import { periodTitle } from '@/lib/ppdb/model'
 
 export async function POST(request: Request) {
   const blocked = requestGuard(request)
@@ -15,6 +16,28 @@ export async function POST(request: Request) {
     const parsed = staffActions.safeParse(await request.json().catch(() => null))
     if (!parsed.success) return reply(400, issueText(parsed.error))
     const input = parsed.data
+    if (input.action === 'delete_period') {
+      // The restrictive foreign key also protects drafts submitted during confirmation.
+      const result = await db
+        .from('wolasi_ppdb_periods')
+        .delete()
+        .eq('id', input.id)
+        .eq('revision', input.revision)
+        .select('name,year')
+        .maybeSingle()
+      if (result.error?.code === '23001' || result.error?.code === '23503')
+        return reply(
+          409,
+          'Periode sudah memiliki data pendaftar. Nonaktifkan untuk menutup pendaftaran baru.',
+        )
+      dbIssue(result.error)
+      if (!result.data) throw conflict()
+      const label = periodTitle(result.data)
+      await record(viewer, 'ppdb', 'Menghapus', 'periode ' + label)
+      revalidatePath('/ppdb', 'layout')
+      revalidatePath('/dashboard/ppdb', 'layout')
+      return reply(200, 'Periode ' + label + ' telah dihapus.')
+    }
     if (input.action === 'enable' || input.action === 'period') {
       const values = input.action === 'period' ? input.period : { enabled: input.enabled }
       if (Boolean(input.id) !== Boolean(input.revision))

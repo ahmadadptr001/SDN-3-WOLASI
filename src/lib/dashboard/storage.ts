@@ -20,13 +20,11 @@ async function saveFile(db: Database, bytes: Buffer, document: boolean) {
   if (bytes.length > maxSize)
     throw new InputError('Hasil berkas melebihi 4 MB. Kecilkan ukurannya lalu coba lagi.', 413)
   const id = (document ? 'dok-' : 'unggah-') + randomUUID()
-  const { error } = await db.storage
-    .from(bucket)
-    .upload(storagePath(id), bytes, {
-      contentType: document ? 'application/pdf' : 'image/webp',
-      upsert: false,
-      cacheControl: '0',
-    })
+  const { error } = await db.storage.from(bucket).upload(storagePath(id), bytes, {
+    contentType: document ? 'application/pdf' : 'image/webp',
+    upsert: false,
+    cacheControl: '0',
+  })
   if (error)
     throw new InputError('Unggahan belum tersimpan. Periksa koneksi ke penyimpanan dan coba lagi.', 503)
   return id
@@ -45,7 +43,7 @@ export async function savePDF(db: Database, file: File) {
     throw new InputError('Pilih dokumen PDF yang valid.')
   return saveFile(db, bytes, true)
 }
-export async function savePhoto(db: Database, file: File) {
+export async function savePhotoFile(db: Database, file: File, teacher = false) {
   const bytes = await readUpload(file)
   if (!['image/png', 'image/webp', 'image/jpeg'].includes(file.type))
     throw new InputError('Pilih gambar JPG, PNG, atau WebP.')
@@ -54,15 +52,19 @@ export async function savePhoto(db: Database, file: File) {
     const photo = sharp(bytes, { limitInputPixels: 35000000, failOn: 'error' })
     const metadata = await photo.metadata()
     if (!['png', 'jpeg', 'webp'].includes(metadata.format) || (metadata.pages ?? 1) > 1) throw Error()
+    const size = teacher ? Math.min(960, metadata.width, metadata.height) : 2200
     encoded = await photo
       .rotate()
-      .resize({ width: 2200, height: 2200, fit: 'inside', withoutEnlargement: true })
+      .resize({ width: size, height: size, fit: teacher ? 'cover' : 'inside', withoutEnlargement: true })
       .webp({ quality: 84, effort: 4 })
       .toBuffer()
   } catch {
     throw new InputError('Gambar gagal dibaca. Gunakan JPG, PNG, atau WebP diam di bawah 35 megapiksel.')
   }
-  const image = await saveFile(db, encoded, false)
+  return saveFile(db, encoded, false)
+}
+export async function savePhoto(db: Database, file: File, teacherName?: string) {
+  const image = await savePhotoFile(db, file, !!teacherName)
   const title =
     file.name
       .split(/[\\/]/)
@@ -76,9 +78,9 @@ export async function savePhoto(db: Database, file: File) {
     .from('wolasi_gallery')
     .insert({
       image,
-      title,
-      category: 'Sekolah',
-      alt: title,
+      title: teacherName ? 'Foto ' + teacherName : title,
+      category: teacherName ? 'Guru dan staf' : 'Sekolah',
+      alt: teacherName ? 'Potret ' + teacherName : title,
       position: 100,
       is_illustration: false,
       published: false,
