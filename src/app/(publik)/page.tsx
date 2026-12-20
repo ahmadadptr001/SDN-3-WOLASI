@@ -1,5 +1,5 @@
 import { pageContent } from '@/lib/pages'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import Image from '@/components/site-image'
 import { ChevronRight, GraduationCap, School, UsersRound, Images, Newspaper } from 'lucide-react'
 import { getSite } from '@/lib/supabase'

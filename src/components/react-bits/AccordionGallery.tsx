@@ -4,7 +4,7 @@
 'use client'
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import Image from '@/components/site-image'
 import { ChevronRight } from 'lucide-react'
 import './AccordionGallery.css'

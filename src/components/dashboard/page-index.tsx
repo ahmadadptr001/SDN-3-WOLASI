@@ -1,5 +1,5 @@
 import { ChevronRight } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { pageTitles, type PageKey } from '@/lib/pages'
 import { description, pagePath } from '@/lib/dashboard/catalog'
 const details: Record<PageKey, string> = {

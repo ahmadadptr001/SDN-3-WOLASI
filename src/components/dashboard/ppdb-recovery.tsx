@@ -10,7 +10,7 @@ import {
   type FormEvent,
 } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { Check, ChevronDown, Copy, ExternalLink, KeyRound, Mail, RefreshCw, X } from 'lucide-react'
 import { dateText } from '@/lib/format'
 import { periodTitle, type Period, type Recovery } from '@/lib/ppdb/model'

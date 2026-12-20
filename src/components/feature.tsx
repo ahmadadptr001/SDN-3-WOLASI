@@ -1,7 +1,7 @@
 'use client'
 
 import Image from '@/components/site-image'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { useSlideshow } from './use-slideshow'
 import { Compass } from 'lucide-react'
 import { photo } from '@/lib/format'

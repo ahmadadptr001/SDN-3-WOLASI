@@ -1,5 +1,5 @@
 import { publicMetadata } from '@/lib/metadata'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { More, Reference } from '@/components/shared'
 import { pageContent } from '@/lib/pages'
 import { getSite } from '@/lib/supabase'

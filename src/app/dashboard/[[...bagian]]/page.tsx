@@ -30,7 +30,7 @@ import { PageIndex } from '@/components/dashboard/page-index'
 import { Message } from '@/components/dashboard/message'
 import { MyAccount } from '@/components/dashboard/account'
 import { Overview } from '@/components/dashboard/overview'
-import { Busy } from '@/components/dashboard/common'
+import { LoadingSignal } from '@/components/loading-signal'
 import { z } from 'zod'
 import { ApplicationReview } from '@/components/dashboard/ppdb-review'
 import { AdmissionList } from '@/components/dashboard/ppdb-list'
@@ -50,10 +50,30 @@ type Props = { params: Promise<{ bagian?: string[] }>; searchParams: Promise<{ p
 export default async function Dashboard({ params, searchParams }: Props) {
   const [viewer, { bagian = [] }] = await Promise.all([identify(), params])
   if (!viewer) redirect('/login')
-  const [section = 'ringkasan', mode, id] = bagian
+  const [section = 'ringkasan'] = bagian
   if (viewer.member.change_password && section !== 'akun') redirect('/dashboard/akun')
   if (section === 'pengguna' && viewer.member.role !== 'admin') redirect('/dashboard')
   if (!isSection(section) || bagian.length > 3) notFound()
+  // Kirim pengalihan akses sebelum mulai menampilkan konten secara bertahap.
+  return (
+    <Suspense fallback={<LoadingSignal />}>
+      <DashboardContent viewer={viewer} bagian={bagian} section={section} searchParams={searchParams} />
+    </Suspense>
+  )
+}
+
+async function DashboardContent({
+  viewer,
+  bagian,
+  section,
+  searchParams,
+}: {
+  viewer: Identity
+  bagian: string[]
+  section: Section
+  searchParams: Props['searchParams']
+}) {
+  const [, mode, id] = bagian
   const [school, unread, admissions, query] = await Promise.all([
     schoolData(viewer.db),
     viewer.member.change_password ? 0 : openMessages(viewer.db),
@@ -75,13 +95,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
       name={name}
       key={bagian.join('/')}
     >
-      <Suspense
-        fallback={
-          <div className="dash-loading" role="status">
-            <Busy /> Memuat data…
-          </div>
-        }
-      >
+      <Suspense fallback={<LoadingSignal />}>
         <SectionBody
           selected={query.periode}
           admissions={admissions}

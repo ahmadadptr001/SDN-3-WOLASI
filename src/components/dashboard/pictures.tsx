@@ -12,7 +12,7 @@ import {
   Upload,
   X,
 } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { useRouter } from 'next/navigation'
 import Image from '@/components/site-image'
 import type { Picture } from '@/lib/dashboard/catalog'

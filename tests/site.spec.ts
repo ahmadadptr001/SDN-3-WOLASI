@@ -454,17 +454,82 @@ test('nama dan potret contoh tidak digunakan bersama identitas resmi', () => {
   expect(changed.picture).toBeFalsy()
 })
 
-test('indikator muat tidak menghalangi akses dan hilang sesudah gambar siap', async ({ page }) => {
-  let complete!: () => void
-  const hold = new Promise<void>((resolve) => {
-    complete = resolve
+async function holdRequest(page: Page, matches: (url: URL) => boolean) {
+  let resume!: () => void
+  const pending = new Promise<void>((resolve) => {
+    resume = resolve
   })
-  await page.route(
+  await page.route(matches, async (route) => {
+    await pending
+    await route.continue()
+  })
+  return resume
+}
+
+test('loading tetap di tengah layar ketika sidebar menutup sampai halaman PPDB siap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const showPage = await holdRequest(page, (url) => url.pathname === '/ppdb')
+  const screen = page.locator('body > #page-loading')
+  await page.goto('/cari')
+  await expect(screen).toBeHidden()
+  const showImage = await holdRequest(
+    page,
+    (url) => url.pathname === '/_next/image' || url.pathname.startsWith('/media/'),
+  )
+  try {
+    await page.getByRole('button', { name: 'Buka menu' }).click()
+    const drawer = page.locator('#mobile-menu')
+    await expect(drawer).toHaveAttribute('data-state', 'opened')
+    await drawer.getByRole('link', { name: 'Info PPDB' }).click()
+    await expect(screen).toBeVisible()
+    await expect(screen).toHaveCSS('position', 'fixed')
+    await expect(screen).toHaveCSS('opacity', '1')
+    const content = screen.locator('.page-loading-content')
+    const before = await content.boundingBox()
+    await expect(drawer).not.toHaveAttribute('open')
+    expect(await content.boundingBox()).toEqual(before)
+    expect(await screen.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 })
+    expect(before!.x + before!.width / 2).toBeCloseTo(195, 0)
+    expect(before!.y + before!.height / 2).toBeCloseTo(422, 0)
+    expect(await screen.evaluate((el) => el.contains(document.elementFromPoint(195, 422)))).toBe(true)
+    showPage()
+    await expect(page).toHaveURL('/ppdb')
+    await expect(page.locator('h1')).toContainText('Penerimaan')
+    await expect(page.locator('.page-image img')).toHaveJSProperty('complete', false)
+    await expect(screen).toHaveAttribute('data-finishing', '')
+    await expect(screen).toBeVisible()
+    expect(await content.boundingBox()).toEqual(before)
+  } finally {
+    showPage()
+    showImage()
+  }
+  await expect(screen).toBeHidden()
+  await expect(page.locator('[data-page-loading]')).toHaveCount(0)
+})
+
+test('loading tanpa gerakan saat membuka formulir dan hilang setelah render', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/ppdb')
+  const resume = await holdRequest(page, (url) => url.pathname === '/ppdb/daftar')
+  const screen = page.locator('#page-loading')
+  try {
+    await page.getByRole('link', { name: 'Daftar online', exact: true }).click()
+    await expect(screen).toBeVisible()
+    await expect(screen.locator('.page-loading-leaf')).toHaveCSS('animation-name', 'none')
+    await expect(screen).toHaveCSS('pointer-events', 'auto')
+  } finally {
+    resume()
+  }
+  await expect(page.getByRole('heading', { name: 'Daftar online', exact: true })).toBeVisible()
+  await expect(screen).toBeHidden()
+  await expect(screen).toHaveCSS('pointer-events', 'none')
+})
+
+test('indikator muat tidak menghalangi akses dan hilang sesudah gambar siap', async ({ page }) => {
+  const complete = await holdRequest(
+    page,
     (url) => url.pathname === '/_next/image' && url.searchParams.get('url') === '/images/bergabung.webp',
-    async (route) => {
-      await hold
-      await route.continue()
-    },
   )
   await page.goto('/', { waitUntil: 'domcontentloaded' })
   const bar = page.locator('.load-progress')
@@ -858,6 +923,8 @@ test('galeri masonry mengalir tanpa tumpang tindih pada dua dan tiga kolom', asy
     await page.setViewportSize({ width, height: 860 })
     await page.goto('/galeri')
     const gallery = page.locator('[data-layout=masonry]')
+    await expect(gallery).toBeVisible()
+    await expect(page.locator('#page-loading')).toBeHidden()
     await expect(gallery).toHaveCSS('column-count', width > 920 ? '3' : '2')
     const boxes = await gallery
       .locator('.gallery-card')

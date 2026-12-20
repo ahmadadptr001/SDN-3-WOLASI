@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ChevronLeft, ChevronRight, FileCheck2, LockKeyhole, ShieldCheck } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import {
   consentText,
   emptyFamily,

@@ -1,6 +1,6 @@
 import { publicMetadata } from '@/lib/metadata'
 import { pageContent } from '@/lib/pages'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { ChevronRight, Mail, MapPin, Navigation, Phone } from 'lucide-react'
 import { getSite, getSupabase } from '@/lib/supabase'
 import { SocialLinks } from '@/components/footer'

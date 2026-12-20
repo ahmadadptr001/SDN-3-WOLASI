@@ -1,6 +1,6 @@
 import { publicMetadata } from '@/lib/metadata'
 import { pageContent } from '@/lib/pages'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { Requirements } from '@/components/ppdb/requirements'
 import { activePeriod } from '@/lib/ppdb/database'
 import { availability, availabilityLabels, periodTitle } from '@/lib/ppdb/model'

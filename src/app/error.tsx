@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
     <div className="wrap empty-page">

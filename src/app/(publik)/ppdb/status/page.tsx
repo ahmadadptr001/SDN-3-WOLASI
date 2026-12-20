@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { ChevronLeft } from 'lucide-react'
 import { getSite } from '@/lib/supabase'
 import { StatusPortal } from '@/components/ppdb/portal'

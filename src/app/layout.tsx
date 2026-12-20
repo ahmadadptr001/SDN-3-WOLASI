@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { getSite } from '@/lib/supabase'
 import { pageContent } from '@/lib/pages'
+import { LoadingScreen } from '@/components/page-loading'
 import localFont from 'next/font/local'
 import './globals.css'
+import './loading.css'
 import './pages.css'
 import './drawer.css'
 
@@ -26,7 +28,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" data-scroll-behavior="smooth" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <LoadingScreen />
+        {children}
+      </body>
     </html>
   )
 }

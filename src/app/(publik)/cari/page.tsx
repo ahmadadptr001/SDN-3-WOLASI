@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { ChevronRight, Search } from 'lucide-react'
 import { search, searchIndex } from '@/lib/search'
 import { getSite } from '@/lib/supabase'

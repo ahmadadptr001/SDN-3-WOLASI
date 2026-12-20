@@ -30,6 +30,7 @@ Satu situs publik untuk orang tua, calon murid, warga sekolah, dan masyarakat De
 
 ### Gerak dan pemuatan
 
+- Saat perpindahan halaman perlu waktu, tampilkan satu indikator buku di tengah layar, di atas header, sidebar, dan konten. Pertahankan posisinya hingga halaman siap ditampilkan. Lewati animasi bila pengguna mengaktifkan pengurangan gerak. Halaman yang sudah siap langsung tampil.
 - Ikon kompas menandai aksi Jelajahi Sekolah. Ikon formulir menandai PPDB. Chevron dipakai untuk arah dan navigasi, sedangkan tautan eksternal memakai ikon buka jendela.
 - Stempel muncul perlahan satu kali. [Magnet dari React Bits](https://reactbits.dev/animations/magnet) menggerakkannya saat penunjuk mendekat. Gambar berhenti berganti saat layar berada di bagian lain, tab disembunyikan, fokus ada di dalam pembuka atau preferensi pengurangan gerak aktif. Geser sentuh tetap berfungsi. Bagian yang baru masuk layar memakai animasi singkat dengan pola [Fade Content](https://reactbits.dev/animations/fade-content).
 - Versi mandiri [Celebration Cursor](https://pro.reactbits.dev/docs/components/celebration-cursor) menggunakan Canvas 2D. Konfeti mengikuti mouse dan tersebar saat diklik. Batasi jumlah partikel, hentikan penggambaran saat kosong, pertahankan kursor bawaan, dan abaikan formulir. Tidak ada efek kursor untuk sentuhan, warna paksa, atau preferensi pengurangan gerak.

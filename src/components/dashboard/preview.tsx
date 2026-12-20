@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { ChevronRight, Info } from 'lucide-react'
 import Image from '@/components/site-image'
 import { paths, type Row, type Section, readable } from '@/lib/dashboard/catalog'

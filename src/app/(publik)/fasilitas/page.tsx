@@ -1,7 +1,7 @@
 import { publicMetadata } from '@/lib/metadata'
 import { pageContent } from '@/lib/pages'
 import Image from '@/components/site-image'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { ChevronRight } from 'lucide-react'
 import { getSite } from '@/lib/supabase'
 import { photo } from '@/lib/format'

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { useRouter } from 'next/navigation'
 import { ChevronLeft, ExternalLink, FileDown, FilePlus2, Save, X } from 'lucide-react'
 import {

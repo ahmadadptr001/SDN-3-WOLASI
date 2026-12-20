@@ -1,6 +1,6 @@
 import { ViewTransition } from 'react'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import Image from '@/components/site-image'
 import { ChevronLeft, ChevronRight, FileDown, ExternalLink } from 'lucide-react'
 import { getSite } from '@/lib/supabase'

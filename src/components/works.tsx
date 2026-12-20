@@ -1,6 +1,6 @@
 'use client'
 import { useState, ViewTransition } from 'react'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import Image from '@/components/site-image'
 import { ChevronRight, Search, X, Palette } from 'lucide-react'
 import { photo } from '@/lib/format'

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { Check, CheckCircle2, Copy, Mail, Send } from 'lucide-react'
 import { topics } from '@/lib/topics'
 

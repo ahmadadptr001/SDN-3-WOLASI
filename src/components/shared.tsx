@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import Image from '@/components/site-image'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { ExternalLink, ChevronRight } from 'lucide-react'
 import { AccreditationSeal } from './accreditation'
 import { sum, photo } from '@/lib/format'

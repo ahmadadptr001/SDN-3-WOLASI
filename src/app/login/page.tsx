@@ -1,10 +1,8 @@
-import Link from 'next/link'
-import { redirect } from 'next/navigation'
+import Link from '@/components/site-link'
 import { ChevronLeft } from 'lucide-react'
 import Image from '@/components/site-image'
 import { Brand } from '@/components/navigation'
 import { LoginForm } from '@/components/dashboard/login'
-import { identify } from '@/lib/dashboard/auth'
 import { getSite } from '@/lib/supabase'
 import { pageContent } from '@/lib/pages'
 import { photo } from '@/lib/format'
@@ -12,8 +10,7 @@ import '../dashboard/dashboard.css'
 export const metadata = { title: 'Masuk Pengelola', robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 export default async function Login() {
-  const [viewer, { school, pages }] = await Promise.all([identify().catch(() => null), getSite()])
-  if (viewer) redirect(viewer.member.change_password ? '/dashboard/akun' : '/dashboard')
+  const { school, pages } = await getSite()
   return (
     <main className="dash login-shell">
       <section className="login-left">

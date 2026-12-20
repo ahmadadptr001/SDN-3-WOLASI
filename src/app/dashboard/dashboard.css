@@ -1005,14 +1005,6 @@
 }
 
 /* Daftar pengelolaan */
-.dash-loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 80px 16px;
-  color: #596b84;
-}
 .dash-list-wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

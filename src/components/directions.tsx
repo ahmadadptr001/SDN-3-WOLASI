@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { SchoolMap } from './school-map'
 import { useRoute } from './use-route'
 import { formatDistance, significantGap } from '@/lib/route'

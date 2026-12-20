@@ -1,0 +1,100 @@
+[data-page-loading] {
+  display: none !important;
+}
+
+/* Satu lapisan langsung di body, di luar kolom dashboard dan transisi konten. */
+.page-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  padding: 24px 16px;
+  background: var(--paper);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-out, visibility 0s 150ms;
+}
+body:has([data-page-loading]) > .page-loading,
+.page-loading[data-finishing] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 120ms ease-out 120ms, visibility 0s 120ms;
+  view-transition-name: loading-screen;
+  --loading-motion: running;
+}
+/* Dialog modal berada di atas semua z-index, termasuk saat laci menu menutup. */
+body:has([data-page-loading]) dialog[open],
+body:has([data-page-loading]) dialog[open]::backdrop {
+  visibility: hidden;
+  transition: visibility 0s 120ms;
+}
+::view-transition-group(loading-screen) {
+  z-index: 2147483647;
+  animation: none;
+}
+::view-transition-old(loading-screen) {
+  display: none;
+}
+::view-transition-new(loading-screen) {
+  animation: none;
+}
+.page-loading-content {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.page-loading-content svg {
+  color: var(--accent);
+}
+.page-loading-track {
+  width: 116px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fae2e5;
+}
+.page-loading-track::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 42%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+@keyframes page-turn {
+  0%, 15% {
+    transform: rotateY(0deg);
+  }
+  85%, 100% {
+    transform: rotateY(-180deg);
+  }
+}
+@keyframes loading-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(240%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-loading-leaf {
+    transform-origin: 50% 50%;
+    animation: page-turn 1.25s ease-in-out infinite var(--loading-motion, paused);
+  }
+  .page-loading-track::before {
+    animation: loading-sweep 1.25s ease-in-out infinite var(--loading-motion, paused);
+  }
+}
+@media print {
+  .page-loading {
+    display: none;
+  }
+}

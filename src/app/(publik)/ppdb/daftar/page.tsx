@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { CalendarClock, FileSearch, ChevronLeft } from 'lucide-react'
 import { getSite } from '@/lib/supabase'
 import { activePeriod } from '@/lib/ppdb/database'

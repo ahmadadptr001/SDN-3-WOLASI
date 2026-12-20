@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { Check, CheckCircle2, KeyRound, MailCheck, Search, Send, X } from 'lucide-react'
 import { Notice, ProgressIcon } from './fields'
 import { PinInput, usePinCheck, pinHint } from './pin'

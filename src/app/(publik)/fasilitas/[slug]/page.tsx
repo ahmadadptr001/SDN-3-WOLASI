@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { ChevronRight } from 'lucide-react'
 import { getSite } from '@/lib/supabase'
 import { Eyebrow, PageBody, PageHead, Source, More } from '@/components/shared'

@@ -1,6 +1,6 @@
 import { publicMetadata } from '@/lib/metadata'
 import { pageContent } from '@/lib/pages'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { ChevronRight } from 'lucide-react'
 import { getSite } from '@/lib/supabase'
 import { grade, sum } from '@/lib/format'

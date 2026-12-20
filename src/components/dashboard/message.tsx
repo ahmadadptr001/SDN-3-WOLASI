@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { useRouter } from 'next/navigation'
 import { ChevronLeft, MailCheck, MailOpen, Reply } from 'lucide-react'
 import { type Row, readable } from '@/lib/dashboard/catalog'
