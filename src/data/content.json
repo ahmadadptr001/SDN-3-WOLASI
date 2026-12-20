@@ -1,0 +1,280 @@
+{
+  "school": {
+    "npsn": "40402013",
+    "name": "SD Negeri 3 Wolasi",
+    "tagline": "Belajar · Berkarya · Berprestasi",
+    "intro": "SD Negeri 3 Wolasi adalah sekolah dasar negeri di Desa Aoma, Konawe Selatan. Sejak 1977, sekolah ini menjadi tempat anak-anak Wolasi belajar dan tumbuh bersama.",
+    "address": "Jl. Poros Kendari–Punggaluku, RT 3/RW 3, Desa Aoma",
+    "region": "Kec. Wolasi, Kab. Konawe Selatan, Sulawesi Tenggara 93878",
+    "email": "sdn3wolasikonsel@gmail.com",
+    "phone": "0823-4652-5093",
+    "latitude": -4.1743,
+    "longitude": 122.512,
+    "accreditation": "B",
+    "accreditation_year": 2024,
+    "land_sqm": 7456,
+    "semester": "Gasal 2026/2027",
+    "students": [
+      30,
+      16,
+      26,
+      22,
+      29,
+      23
+    ],
+    "groups": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "teachers": 9,
+    "staff": 5,
+    "certified": 8,
+    "graduates": 9,
+    "classrooms": 6,
+    "schedule": "Pagi, 6 hari per minggu",
+    "curriculum": "Kurikulum Merdeka",
+    "admission_url": null,
+    "admission_note": null,
+    "principal_name": null,
+    "welcome_message": null,
+    "principal_image": null,
+    "logo": null,
+    "founding_year": 1977,
+    "school_type": "Sekolah dasar negeri",
+    "authority": "Pemerintah Daerah",
+    "show_welcome": true
+  },
+  "facilities": [
+    {
+      "slug": "perpustakaan",
+      "title": "Perpustakaan",
+      "image": "perpustakaan",
+      "metric": "1 ruang",
+      "intro": "Tempat mencari bacaan, menjelajahi cerita, dan belajar menggunakan buku sebagai sumber informasi.",
+      "body": [
+        "Di perpustakaan, anak dapat mulai dari topik yang mereka sukai. Membaca bergantian, menebak akhir cerita, lalu menceritakan kembali dengan kata-kata sendiri membantu anak memahami isi bacaan.",
+        "Data sarana sekolah mencatat satu ruang perpustakaan dalam kondisi baik. Hubungi sekolah untuk mengetahui jam layanan serta cara meminjam dan mengembalikan buku."
+      ],
+      "icon": "books"
+    },
+    {
+      "slug": "laboratorium-komputer",
+      "title": "Laboratorium Komputer",
+      "image": "laboratorium",
+      "metric": "1 ruang",
+      "intro": "Ruang untuk mengenal perangkat komputer dan mempraktikkan keterampilan digital dasar.",
+      "body": [
+        "Kegiatan yang bisa dilakukan di laboratorium antara lain mengenali bagian komputer, belajar mengetik, dan membuat dokumen sederhana dengan bimbingan guru.",
+        "Sekolah Kita mencatat satu ruang laboratorium komputer dalam kondisi baik. Ketersediaan perangkat dan jadwal praktik setiap kelas dapat ditanyakan langsung kepada guru."
+      ],
+      "icon": "monitor"
+    },
+    {
+      "slug": "ruang-kelas",
+      "title": "Ruang Kelas",
+      "image": "kelas",
+      "metric": "6 ruang",
+      "intro": "Ruang belajar bagi murid kelas I hingga VI untuk membaca, berhitung, berdiskusi, dan bekerja dalam kelompok.",
+      "body": [
+        "Sekolah Kita mencatat enam ruang kelas dalam kondisi baik. Pada semester gasal 2026/2027, murid terbagi dalam tujuh rombongan belajar. Kelas V memiliki dua rombongan belajar.",
+        "Kegiatan belajar berlangsung pada pagi hari selama enam hari dalam seminggu. Hubungi sekolah untuk memastikan ruangan dan jadwal kelas anak Anda."
+      ],
+      "icon": "class"
+    },
+    {
+      "slug": "lingkungan-sekolah",
+      "title": "Lingkungan Sekolah",
+      "image": "halaman",
+      "metric": "7.456 m²",
+      "intro": "Lingkungan belajar di Desa Aoma, di tepi jalur yang menghubungkan Kendari dengan Punggaluku.",
+      "body": [
+        "Luas lahan sekolah tercatat 7.456 meter persegi. Angka ini mencakup seluruh lahan beserta area bangunan. Ruang di luar kelas dapat dimanfaatkan untuk mengamati alam dan belajar bersama.",
+        "Sekolah terhubung ke jaringan listrik PLN. Untuk kunjungan pertama, gunakan titik lokasi di halaman kontak dan konfirmasikan waktu kedatangan terlebih dahulu."
+      ],
+      "icon": "tree"
+    },
+    {
+      "slug": "koneksi-internet",
+      "title": "Akses Internet",
+      "image": "belajar",
+      "metric": "Sarana digital",
+      "intro": "Panduan penggunaan jaringan dan perangkat untuk kegiatan belajar.",
+      "body": [
+        "Materi bacaan digital, peta, dan video pembelajaran dapat melengkapi penjelasan guru di kelas. Saat anak belajar menggunakan internet, pendampingan guru dan orang tua tetap penting.",
+        "Ketersediaan internet di sekolah perlu dikonfirmasi. Tanyakan kepada guru tentang akses jaringan dan izin membawa perangkat pribadi sebelum kegiatan berlangsung."
+      ],
+      "icon": "wifi"
+    }
+  ],
+  "gallery": [
+    {
+      "image": "upacara",
+      "title": "Menghormati Merah Putih",
+      "category": "Kegiatan",
+      "alt": "Murid berseragam merah putih memberi hormat menghadap bendera.",
+      "is_illustration": true
+    },
+    {
+      "image": "sekolah",
+      "title": "Suasana pagi di sekolah",
+      "category": "Lingkungan",
+      "alt": "Deretan kelas dan bendera Merah Putih di halaman sekolah.",
+      "is_illustration": true
+    },
+    {
+      "image": "belajar",
+      "title": "Belajar bersama guru",
+      "category": "Kegiatan",
+      "alt": "Seorang guru mendampingi dua murid mengerjakan latihan.",
+      "is_illustration": true
+    },
+    {
+      "image": "perpustakaan",
+      "title": "Waktu untuk membaca",
+      "category": "Fasilitas",
+      "alt": "Rak buku dan meja baca yang diterangi cahaya matahari.",
+      "is_illustration": true
+    },
+    {
+      "image": "kelas",
+      "title": "Ruang belajar",
+      "category": "Fasilitas",
+      "alt": "Meja dan kursi kayu yang menghadap papan tulis di kelas.",
+      "is_illustration": true
+    },
+    {
+      "image": "laboratorium",
+      "title": "Mengenal komputer",
+      "category": "Fasilitas",
+      "alt": "Ilustrasi ruang belajar komputer dan meja praktik.",
+      "is_illustration": true
+    },
+    {
+      "image": "literasi",
+      "title": "Bersama teman sekelas",
+      "category": "Kegiatan",
+      "alt": "Sekelompok murid berdiri bersama di halaman sekolah.",
+      "is_illustration": true
+    },
+    {
+      "image": "halaman",
+      "title": "Halaman sekolah",
+      "category": "Lingkungan",
+      "alt": "Pemandangan halaman dengan pepohonan dan tiang bendera.",
+      "is_illustration": true
+    },
+    {
+      "image": "bergabung",
+      "title": "Semangat hari pertama",
+      "category": "Kegiatan",
+      "alt": "Anak-anak berseragam sekolah berjalan bersama sambil tersenyum.",
+      "is_illustration": true
+    }
+  ],
+  "posts": [
+    {
+      "slug": "bimtek-literasi-numerasi",
+      "title": "SD Negeri 3 Wolasi Ikuti Bimtek Literasi dan Numerasi",
+      "category": "Berita",
+      "date": "2026-09-06",
+      "image": "literasi",
+      "excerpt": "Enam sekolah di Konawe Selatan bertemu untuk berbagi cara mengajar dan memanfaatkan teknologi di kelas.",
+      "body": [
+        "Pada Minggu, 6 September 2026, SMAN 8 Konawe Selatan menjadi tuan rumah bimbingan teknis literasi dan numerasi. SD Negeri 3 Wolasi termasuk dalam enam sekolah yang mengikuti kegiatan Gugus IV tersebut.",
+        "Dalam pembagian materi yang diberitakan media setempat, SD Negeri 3 Wolasi mendapat tiga jam pelajaran untuk mengenal cara mengoperasikan papan interaktif digital (PID). Materi lain dalam pertemuan ini mencakup pembuatan konten digital dan perencanaan pembelajaran interaktif.",
+        "Di ruang kelas, papan interaktif dapat dipakai untuk menandai bagian penting dari bacaan atau mengajak anak menyusun angka dan bentuk. Guru dan murid dapat mengamati proses penyelesaian soal bersama-sama."
+      ],
+      "sources": [
+        [
+          "Kilas Sultra",
+          "https://kilassultra.com/tingkatkan-mutu-pendidikan-enam-sekolah-gelar-bimtek-literasi-numerasi/"
+        ],
+        [
+          "Pena Faktual",
+          "https://penafaktual.com/sman-8-konsel-jadi-tuan-rumah-bimtek-literasi-numerasi-gugus-iv/"
+        ],
+        [
+          "Kemendikdasmen tentang PID",
+          "https://www.kemendikdasmen.go.id/siaran-pers/14714-penggunaan-ifp-lahirkan-inovasi-pembelajaran-di-ruang-kelas"
+        ]
+      ]
+    },
+    {
+      "slug": "persiapan-masuk-kelas-satu",
+      "title": "Panduan Orang Tua untuk Masuk Kelas I SD",
+      "category": "Pengumuman",
+      "date": "2025-02-28",
+      "image": "bergabung",
+      "excerpt": "Kenali ketentuan usia, dokumen dasar, dan cara menanyakan jadwal penerimaan murid baru.",
+      "body": [
+        "Sistem Penerimaan Murid Baru (SPMB) menjadi acuan nasional bagi keluarga yang akan mendaftarkan anak ke sekolah dasar. Tanggal pada arsip ini merujuk pada pengundangan peraturan nasional.",
+        "Untuk kelas I, usia dihitung pada 1 Juli tahun berjalan. Anak yang berusia tujuh tahun ke atas diprioritaskan. Anak berusia enam tahun sudah dapat mendaftar. Ada pengecualian dengan syarat khusus yang dijelaskan dalam Pasal 11.",
+        "Siapkan bukti usia dan dokumen sesuai jalur penerimaan. Tanyakan jadwal, wilayah penerimaan, dan kanal pendaftaran kepada sekolah terlebih dahulu. Hindari mengirimkan dokumen kependudukan anak ke formulir kontak."
+      ],
+      "sources": [
+        [
+          "Permendikdasmen No. 3 Tahun 2025",
+          "https://peraturan.bpk.go.id/Download/376799/Permendikdasmen-no-3-tahun-2025.pdf#page=6"
+        ],
+        [
+          "Sosialisasi SPMB 2026",
+          "https://obj.pauddasmen.id/pub-kom/Sosialisasi_SPMB_2026_307874832e.pdf"
+        ]
+      ]
+    },
+    {
+      "slug": "dari-sdn-2-aoma",
+      "title": "Dari SDN 2 Aoma Menjadi SD Negeri 3 Wolasi",
+      "category": "Arsip",
+      "date": "2012-11-27",
+      "image": "sekolah",
+      "excerpt": "Nama sekolah berubah pada 2012. Jejaknya di Desa Aoma dapat ditelusuri hingga tahun 1977.",
+      "body": [
+        "Di Desa Aoma, nama SDN 2 Aoma tercatat dalam daftar sekolah yang berdiri pada 1977. Nomor pokok sekolahnya, 40402013, masih menjadi identitas SD Negeri 3 Wolasi hingga kini.",
+        "Pada 27 November 2012, Bupati Konawe Selatan menetapkan peraturan tentang penataan nama sekolah di kabupaten tersebut. Untuk sekolah dasar negeri, penomoran mengikuti urutan tahun berdiri dalam setiap kecamatan.",
+        "Dalam lampiran Kecamatan Wolasi, SDN 2 Aoma mendapat nama SDN 3 Wolasi. Keterangan ini dapat membantu alumni yang menjumpai nama lama di arsip pendidikan mereka."
+      ],
+      "sources": [
+        [
+          "Perbup Konawe Selatan No. 10 Tahun 2012",
+          "https://peraturan.bpk.go.id/Download/9279/Perbup%20Konsel%20No.%2010%20Tahun%202012.pdf#page=15"
+        ],
+        [
+          "Referensi Kemendikdasmen",
+          "https://referensi.data.kemendikdasmen.go.id/satpen/detail/40402013"
+        ]
+      ]
+    }
+  ],
+  "team": [],
+  "accreditations": [
+    {
+      "year": 2024,
+      "decree": "104/BAN-PDM/SK/2024",
+      "rating": "B",
+      "score": null,
+      "issued_on": null,
+      "valid_until": null
+    },
+    {
+      "year": 2019,
+      "decree": "750/BAN-SM/SK/2019",
+      "rating": "B",
+      "score": 84,
+      "issued_on": "2019-09-09",
+      "valid_until": "2024-09-09"
+    },
+    {
+      "year": 2014,
+      "decree": "53/KEP/BAP-SM/SULTRA/2014",
+      "rating": "B",
+      "score": null,
+      "issued_on": "2014-12-07",
+      "valid_until": null
+    }
+  ]
+}

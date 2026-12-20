@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 182" width="1040" height="182" role="img" aria-labelledby="title desc">
+  <title id="title">Siapkan proyek di komputer</title>
+  <desc id="desc">Gunakan git clone untuk mengunduh kode, masuk ke folder SDN-3-WOLASI lalu jalankan npm ci untuk memasang dependensi sesuai package-lock.json.</desc>
+  <rect width="1040" height="182" rx="22" fill="#fff6ef"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152842">
+    <g stroke="#99624c" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M191 93H416M624 93H849" stroke-dasharray="3 10"/>
+      <path d="M406 83L416 93L406 103M839 83L849 93L839 103" stroke-linejoin="round"/>
+    </g>
+    <g text-anchor="middle" fill="#a83225" font-size="22" font-family="Consolas, monospace" font-weight="700">
+      <text x="302" y="71">git clone</text><text x="734" y="71">npm ci</text>
+    </g>
+    <g transform="translate(126 78)">
+      <rect x="-46" y="-46" width="92" height="92" rx="24" fill="#e14037"/>
+      <g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M-13-13V13M-13 10C-13-10 15 5 15-13"/>
+        <circle cx="-13" cy="-20" r="6"/><circle cx="-13" cy="20" r="6"/><circle cx="15" cy="-20" r="6"/>
+      </g>
+    </g>
+    <g transform="translate(520 77)" stroke-linejoin="round">
+      <path d="M-57-29Q-57-40-46-40H-14L-3-29H49Q58-29 58-19V32H-57Z" fill="#dd762b"/>
+      <rect x="-47" y="-19" width="93" height="55" rx="6" fill="#fff"/>
+      <path d="M-45 41Q-53 41-54 32L-62-4Q-62-11-54-11H54Q62-11 62-4L54 32Q53 41 45 41Z" fill="#ffbc4d"/>
+      <path d="M-14 19L-21 12L-14 5M14 19L21 12L14 5M4 2L-4 22" stroke="#8c4114" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </g>
+    <g transform="translate(913 76)">
+      <path d="M-46-22L0-46L46-22L0 3Z" fill="#76a3e3"/>
+      <path d="M-46-22L0 3V49L-46 24Z" fill="#386dc2"/>
+      <path d="M46-22L0 3V49L46 24Z" fill="#235097"/>
+      <path d="M-31-30L15-5V12L27 6V-12L-19-36Z" fill="#bbdaf8"/>
+      <path d="M-34 4L-16 14M-34 14L-23 20" stroke="#dae8ff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g font-size="22" text-anchor="middle" font-weight="700">
+      <text x="126" y="157">GitHub</text>
+      <text x="520" y="157">SDN-3-WOLASI</text>
+      <text x="913" y="157">node_modules</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,181 @@
+{
+  "beranda": {
+    "greeting": "Selamat datang di",
+    "button": "Jelajahi Sekolah",
+    "lead": "Sekolah dasar negeri di Desa Aoma, Kecamatan Wolasi, Kabupaten Konawe Selatan.",
+    "interval": 6,
+    "slides": [
+      "upacara",
+      "belajar",
+      "perpustakaan",
+      "bergabung"
+    ],
+    "image": "sekolah",
+    "banner": "bergabung",
+    "caption": "Panduan masuk kelas I"
+  },
+  "profil": {
+    "image": "sekolah",
+    "history": "Dari SDN 2 Aoma hingga sekarang",
+    "location": "Petunjuk arah ke Desa Aoma"
+  },
+  "sejarah": {
+    "heading": "Dari Aoma ke Wolasi",
+    "lead": "Pada 1977, sekolah ini berdiri dengan nama SDN 2 Aoma. Tiga puluh lima tahun kemudian, namanya berubah menjadi SDN 3 Wolasi.",
+    "image": "halaman",
+    "timeline": [
+      [
+        "1977",
+        "SDN 2 Aoma berdiri",
+        "Lampiran peraturan daerah mencatat pendirian sekolah di Desa Aoma pada tahun 1977. Nomor pendirian yang tercatat dalam data pendidikan adalah 62/III/23.1/1977."
+      ],
+      [
+        "27 November 2012",
+        "Penataan nama sekolah",
+        "Di Andoolo, Bupati Konawe Selatan menetapkan Peraturan Bupati Nomor 10 Tahun 2012. Penomoran sekolah dasar negeri mengikuti urutan tahun pendirian di tiap kecamatan.\n\nDalam daftar Kecamatan Wolasi, SDN 2 Aoma berubah nama menjadi SDN 3 Wolasi. Keduanya tercatat dengan NPSN 40402013."
+      ],
+      [
+        "Saat ini",
+        "SD Negeri 3 Wolasi",
+        "Sekolah melayani murid kelas I hingga VI di Jalan Poros Kendari–Punggaluku, Desa Aoma. Nama dan nomor sekolah dapat dicocokkan kembali melalui profil satuan pendidikan."
+      ]
+    ],
+    "note": "Lihat lampiran Kecamatan Wolasi, baris ketiga, untuk mencocokkan nama lama dan nama baru."
+  },
+  "akreditasi": {
+    "image": "sekolah",
+    "note": "Di portal Sekolah Kita, buka bagian Detail Sekolah lalu pilih Nilai Akreditasi. Untuk salinan sertifikat atau konfirmasi masa berlaku, hubungi sekolah."
+  },
+  "fasilitas": {
+    "image": "kelas",
+    "lead": "Lihat ruang belajar dan sarana yang digunakan murid di SD Negeri 3 Wolasi."
+  },
+  "guru": {
+    "image": "belajar",
+    "lead": "Kenali tim yang mendampingi proses belajar dan membantu layanan administrasi sekolah.",
+    "sections": [
+      [
+        "Guru kelas",
+        "Untuk membahas perkembangan belajar, kehadiran, atau tugas, mintalah sekolah menghubungkan Anda dengan guru kelas anak."
+      ],
+      [
+        "Tenaga kependidikan",
+        "Untuk keperluan surat keterangan, perubahan data, dan arsip pendidikan, pastikan dahulu dokumen apa yang perlu dibawa."
+      ],
+      [
+        "Informasi penerimaan",
+        "Orang tua calon murid dapat membaca panduan usia masuk kelas I dan menanyakan jadwal pendaftaran ke sekolah."
+      ]
+    ]
+  },
+  "galeri": {
+    "image": "literasi",
+    "lead": "Lihat suasana belajar, kegiatan, dan lingkungan sekolah. Gambar ilustrasi diberi keterangan saat dibuka."
+  },
+  "karya": {
+    "image": "karya-kolase",
+    "lead": "Cerita, seni, dan ide belajar dari ruang kelas. Lihat karya murid dan guru, lalu kenali proses di baliknya."
+  },
+  "berita": {
+    "image": "upacara",
+    "lead": "Ikuti kegiatan sekolah, temukan panduan untuk orang tua, dan baca kembali arsip dari Desa Aoma."
+  },
+  "kontak": {
+    "image": "sekolah",
+    "lead": "Temukan SD Negeri 3 Wolasi di Desa Aoma atau sampaikan pertanyaan Anda kepada pihak sekolah.",
+    "visit": "Untuk berkunjung, konfirmasikan waktu dengan sekolah terlebih dahulu.",
+    "social": []
+  },
+  "ppdb": {
+    "image": "bergabung",
+    "lead": "Panduan dan pendaftaran online kelas I untuk orang tua atau wali calon murid.",
+    "age": "Usia dihitung pada 1 Juli tahun berjalan. Anak berusia 7 tahun ke atas mendapat prioritas. Anak yang berusia 6 tahun juga dapat mendaftar.",
+    "documents": "Gunakan panduan nasional untuk persiapan awal. Daftar berkas akhir mengikuti petunjuk teknis pemerintah daerah pada tahun pendaftaran.",
+    "steps": [
+      "Periksa usia anak pada 1 Juli tahun pendaftaran.",
+      "Siapkan akta kelahiran atau surat keterangan lahir yang sah.",
+      "Cocokkan kartu keluarga dan dokumen pendukung dengan jalur yang dipilih.",
+      "Siapkan nomor telepon, email wali yang aktif, dan PIN pribadi tepat 8 angka."
+    ],
+    "questions": [
+      [
+        "Kapan pendaftaran sekolah dibuka?",
+        "Jadwal mengikuti ketentuan pemerintah daerah dan pengumuman sekolah untuk tahun ajaran yang dituju. Hubungi sekolah untuk memastikan tanggal pendaftaran, verifikasi, pengumuman hasil, dan daftar ulang."
+      ],
+      [
+        "Bisakah anak berusia di bawah enam tahun mendaftar?",
+        "Ada pengecualian hingga usia paling rendah 5 tahun 6 bulan pada 1 Juli bagi anak dengan kecerdasan atau bakat istimewa dan kesiapan psikis. Ketentuan rekomendasi tertulis diatur dalam Pasal 11. Konfirmasikan dokumen yang berlaku dengan sekolah."
+      ],
+      [
+        "Apakah anak harus bisa membaca dan berhitung?",
+        "Penerimaan kelas I SD tidak mensyaratkan tes membaca, menulis, berhitung, ataupun tes lain."
+      ],
+      [
+        "Apa saja jalur penerimaan untuk SD?",
+        "Panduan nasional mencakup jalur domisili, afirmasi, dan mutasi untuk SD. Pemerintah daerah menetapkan wilayah dan ketentuan pelaksanaan. Tanyakan jalur yang tersedia di sekolah sebelum menyiapkan berkas."
+      ],
+      [
+        "Di mana saya bisa mengunggah berkas?",
+        "Pilih Daftar online saat pendaftaran dibuka. Setelah menyimpan formulir, gunakan menu Cek status untuk melanjutkan unggahan atau mengirim perbaikan. Jangan mengirim dokumen melalui formulir kontak."
+      ],
+      [
+        "Bagaimana jika nomor pendaftaran atau PIN hilang?",
+        "Di halaman Cek status atau bagian unggah berkas, pilih Lupa PIN? Masukkan nomor pendaftaran dan email wali. Setelah admin atau operator menyetujui permintaan, gunakan tautan yang dikirim ke email dalam 30 menit untuk membuat PIN baru. Jika nomor hilang atau email belum terdaftar, hubungi sekolah untuk verifikasi identitas."
+      ]
+    ]
+  },
+  "kebijakan-privasi": {
+    "lead": "Anda dapat membaca profil, berita, dan informasi penerimaan murid tanpa membuat akun.",
+    "sections": [
+      [
+        "Informasi yang Anda kirim",
+        "Formulir kontak meminta nama, alamat surel, topik, isi pesan, dan persetujuan. Pengelola sekolah menggunakan informasi ini untuk menanggapi pertanyaan Anda. Waktu pengiriman dan status tindak lanjut membantu pengelola mengatur pesan.\n\nPesan yang berhasil dikirim disimpan di Supabase dengan akses terbatas. Isi kotak masuk tidak ditampilkan kepada pengunjung. Bila Anda memilih membuka aplikasi surel, pengiriman dilakukan melalui penyedia surel Anda."
+      ],
+      [
+        "Pendaftaran dan privasi anak",
+        "Orang tua atau wali memberikan persetujuan sebelum menyimpan draf pendaftaran. Panitia sekolah menggunakan identitas dasar calon murid, alamat domisili, telepon serta email wali, dan berkas persyaratan untuk verifikasi, seleksi, dan daftar ulang. Email digunakan untuk mengirim keputusan pemulihan PIN setelah pemeriksaan oleh admin atau operator. Jangan menulis NIK, nomor kartu keluarga, atau informasi kesehatan di kolom bebas. Gunakan unggahan khusus PPDB untuk dokumen yang disyaratkan.\n\nInformasi dan berkas disimpan secara privat di Supabase. Akses keluarga menggunakan nomor pendaftaran, PIN pribadi, dan kuki sesi selama 20 menit. PIN 8 angka disimpan dalam bentuk hash. Tautan pemulihan sekali pakai berlaku 30 menit dan dikirim ke email wali yang terdaftar. Sistem membatasi upaya masuk. Pengelola yang berwenang bisa memeriksa dokumen dan mencatat hasil pemeriksaan. Keluar setelah selesai di perangkat bersama.\n\nRetensi mengikuti ketentuan arsip sekolah. Hubungi panitia jika perlu memperbaiki data, menarik pengajuan, meminta penghapusan atau membahas persetujuan. Hindari mengirim data anak dan salinan dokumen melalui formulir kontak."
+      ],
+      [
+        "Aktivitas di situs",
+        "Daftar persiapan PPDB tersimpan sementara selama halaman terbuka. Kata kunci pencarian muncul di alamat halaman. Hindari mengetikkan data pribadi ke kolom pencarian. Penyedia hosting dapat mencatat informasi teknis permintaan untuk menjalankan layanan."
+      ],
+      [
+        "Peta dan petunjuk arah",
+        "Halaman petunjuk arah memuat peta dari OpenStreetMap. Peramban meminta bagian peta yang terlihat langsung dari penyedia tersebut. Setiap kali halaman dibuka, situs meminta lokasi perangkat. Peramban menampilkan permintaan izin jika diperlukan. Jika diizinkan, rute dihitung otomatis dari lokasi Anda. Anda juga bisa menolak atau membatalkan pencarian dan memilih titik awal di peta. Titik awal dibulatkan sampai empat angka desimal lalu diteruskan bersama titik sekolah dan moda perjalanan melalui server ke layanan rute Valhalla. Sekolah tidak menyimpan lokasi Anda. Pilih Hapus titik awal untuk membersihkan rute dari tampilan.\n\nSaat Anda membuka Google Maps, koordinat tujuan, moda perjalanan dan titik awal yang dipilih ikut diteruskan untuk menampilkan petunjuk arah.\n\nJika Anda membuka tautan ke layanan lain seperti Google Maps atau portal pendidikan, kebijakan privasi layanan tujuan berlaku."
+      ],
+      [
+        "Akun pengelola",
+        "Dashboard menggunakan kuki sesi Supabase untuk menjaga akses pengelola. Nama pengelola, tindakan, dan waktu perubahan dicatat agar sekolah dapat meninjau pembaruan konten."
+      ]
+    ]
+  },
+  "syarat-ketentuan": {
+    "lead": "Situs ini menyediakan informasi pendidikan tentang SD Negeri 3 Wolasi untuk keluarga, warga sekolah, dan masyarakat.",
+    "sections": [
+      [
+        "Ketepatan informasi",
+        "Perhatikan periode data pada setiap halaman. Jumlah murid dan guru dapat berubah. Untuk keperluan administrasi, konfirmasikan informasi kepada pihak sekolah atau periksa sumber yang tercantum."
+      ],
+      [
+        "Penerimaan murid baru",
+        "Pendaftaran online berlaku pada periode yang diaktifkan sekolah. Draf, pesan kontak, dan daftar persiapan belum menjadi pengajuan. Pastikan status sudah menunjukkan pengajuan terkirim. Keputusan penerimaan mengikuti hasil penetapan sekolah. Peserta yang diterima mengikuti daftar ulang sesuai jadwal."
+      ],
+      [
+        "Penggunaan gambar",
+        "Sebagian gambar suasana sekolah dibuat dengan bantuan AI sebagai ilustrasi. Penampilan murid, guru, dan bangunan dapat berbeda dari kondisi sebenarnya. Lambang Tut Wuri Handayani merupakan identitas pendidikan nasional.\n\nKarya bertanda “Contoh” dibuat khusus untuk pratinjau. Jangan gunakan ilustrasi sebagai bukti kondisi sarana atau dokumentasi kegiatan. Hormati hak pembuat karya dan privasi warga sekolah saat membagikan informasi."
+      ],
+      [
+        "Tautan dan sumber",
+        "Portal eksternal dikelola oleh penerbit masing-masing. Hubungi pengelola situs sekolah jika menemukan tautan rusak atau informasi yang perlu dikoreksi."
+      ]
+    ]
+  },
+  "sumber": {
+    "school": "https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/C05778C9-30F5-E011-B70B-D1C895BCBBED",
+    "reference": "https://referensi.data.kemendikdasmen.go.id/satpen/detail/40402013",
+    "history": "https://peraturan.bpk.go.id/Download/9279/Perbup%20Konsel%20No.%2010%20Tahun%202012.pdf#page=15",
+    "admission": "https://peraturan.bpk.go.id/Download/376799/Permendikdasmen-no-3-tahun-2025.pdf#page=6",
+    "faq": "https://obj.pauddasmen.id/pub-kom/Sosialisasi_SPMB_2026_307874832e.pdf",
+    "copy": "https://file.data.kemendikdasmen.go.id/sk/72644-736482-245476-95880528-804001235.pdf#page=9"
+  }
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 264" width="1040" height="264" role="img" aria-labelledby="title desc">
+  <title id="title">Jalur pendaftaran sampai daftar ulang</title>
+  <desc id="desc">Wali mengisi formulir lalu mengirim berkas. Panitia memeriksa dan dapat meminta perbaikan. Wali mengecek hasil dan mengikuti daftar ulang jika diterima.</desc>
+  <rect width="1040" height="264" rx="22" fill="#fff6f3"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152842">
+    <path d="M116 80H924" stroke="#e6bbb1" stroke-width="3"/>
+    <g stroke="#a85653" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M204 72L212 80L204 88M411 72L419 80L411 88M618 72L626 80L618 88M825 72L833 80L825 88"/>
+      <path d="M519 169V189Q519 208 500 208H329Q310 208 310 189V169" stroke-width="3" stroke-dasharray="5 7"/>
+      <path d="M302 179L310 169L318 179" stroke-width="3"/>
+    </g>
+    <g transform="translate(106 80)">
+      <circle r="44" fill="#ffdfdb"/>
+      <g stroke="#b51b39" fill="none" stroke-width="4" stroke-linecap="round">
+        <circle cy="-9" r="10"/><path d="M-18 19V14Q-18 4-7 4H7Q18 4 18 14V19Z"/>
+      </g>
+    </g>
+    <g transform="translate(313 80)">
+      <circle r="44" fill="#ffdfdb"/>
+      <path d="M-19 7V18H19V7M0 6V-20M-12-8L0-20L12-8" fill="none" stroke="#b51b39" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+    </g>
+    <g transform="translate(520 80)">
+      <circle r="44" fill="#f8e5bc"/>
+      <path d="M-17-20H8L17-11V20H-17ZM7-19V-10H16M-8 4L-2 10L9-2" stroke="#995304" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    </g>
+    <g transform="translate(727 80)">
+      <circle r="44" fill="#d9e9ff"/>
+      <g stroke="#265aa1" stroke-width="4" fill="none" stroke-linecap="round">
+        <circle cx="-4" cy="-4" r="15"/><path d="M7 7L19 19M-10-4L-6 0L2-8"/>
+      </g>
+    </g>
+    <g transform="translate(934 80)">
+      <circle r="44" fill="#d1f1e6"/>
+      <path d="M-21 16H21M-21-8L0-21L21-8M-16-5V15M16-5V15M-6 15V2H6V15" fill="none" stroke="#136751" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g font-weight="700" font-size="22" text-anchor="middle">
+      <text x="106" y="154">Isi formulir</text>
+      <text x="313" y="154">Kirim berkas</text>
+      <text x="520" y="154">Verifikasi</text>
+      <text x="727" y="154">Cek hasil</text>
+      <text x="934" y="154">Daftar ulang</text>
+      <text x="415" y="243" fill="#8c3233" font-weight="500" font-size="20">Perbaiki jika diminta</text>
+    </g>
+  </g>
+</svg>

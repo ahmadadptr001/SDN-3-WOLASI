@@ -1,0 +1,152 @@
+# PRD situs SD Negeri 3 Wolasi
+
+Versi 5 · Rencana 19 Desember 2026 · Revisi antarmuka 20 Desember 2026 · Bahasa Indonesia · Zona waktu WITA
+
+## 1. Rencana dan hasil yang dituju
+
+Satu situs publik untuk orang tua, calon murid, warga sekolah, dan masyarakat Desa Aoma. Pengunjung dapat mengecek identitas sekolah, melihat suasana belajar, mencari kabar, menghubungi sekolah, serta mendaftar, melengkapi berkas dan memantau hasil penerimaan murid dari ponsel.
+
+1. Identifikasi sekolah lewat NPSN, periksa data primer, riwayat, fasilitas, berita lokal, dan ketentuan penerimaan. Catat asal, periode, tingkat kepastian, dan informasi yang masih perlu dikonfirmasi.
+2. Petakan gambar acuan menjadi rute, komponen, interaksi, kebutuhan konten, dan kriteria penerimaan di dokumen ini. Siapkan aset yang dapat digunakan serta tandai ilustrasi.
+3. Bangun Next.js App Router dengan TypeScript, tata letak responsif, navigasi bersama, komponen aksesibel, dan konten berbahasa Indonesia.
+4. Siapkan Supabase Postgres, migrasi, data awal, kebijakan akses per baris, dan integrasi sisi server. Uji baca konten dan simpan pertanyaan. Sediakan salinan konten untuk pratinjau tanpa kredensial.
+5. Lengkapi semua tujuan tautan, halaman detail, pencarian, galeri, dan alur kontak. Periksa hasil desktop dan ponsel, navigasi keyboard, tautan, penanganan kegagalan, serta build produksi.
+6. Sertakan panduan menjalankan aplikasi dan memutakhirkan data. Penerbitan publik serta aktivasi pendaftaran resmi memerlukan keputusan pengelola sekolah.
+
+## 2. Pemetaan desain beranda
+
+[Acuan visual](docs/acuan.png) berasal dari gambar yang diberikan pemilik proyek. Gunakan hierarki acuan, warna merah, teks biru tinta, dan latar putih. Perbanyak ruang antarbagian, pakai Inter Variable yang dimuat lokal dan ikon yang konsisten. Hindari tema gelap dan efek kaca. Teks dan angka contoh diganti sesuai hasil verifikasi.
+
+| Bagian | Isi dan interaksi |
+| --- | --- |
+| Kepala halaman | Identitas pendidikan, nama dan slogan desain, Beranda, Profil dengan submenu, Fasilitas, Guru, Galeri, Karya, Berita, Kontak, pencarian, dan tombol merah PPDB. Di ponsel, pencarian berada di dalam menu geser dari kanan dengan animasi tepi elastis. Menu mendukung Escape, fokus keyboard dan gestur tutup. |
+| Pembuka | Sambutan tanpa garis dekoratif. Judul dua baris dengan Wolasi berwarna merah, gambar murid dan bendera, satu tombol Jelajahi Sekolah, satu sampai enam foto pilihan pengelola dengan jeda 2–30 detik, awalnya empat foto setiap enam detik, tanpa tombol karusel. Judul dan tujuan tombol utama tetap. Stempel putih di kanan bawah sedikit miring, dengan huruf B merah, label Akreditasi dan tahun penetapan. |
+| Pintasan | Lima ikon merah menuju profil, fasilitas, guru, galeri, serta berita dan pengumuman. Teks dan ikon dapat diklik, ada pemisah halus. |
+| Sambutan kepala sekolah | Surat singkat sebelum bagian Tentang Sekolah, disertai kartu foto, nama, jabatan, serta kontrol untuk membaca seluruh pesan. Penanda contoh tersedia di editor. Jika sakelar terbit dimatikan, data sambutan tidak dikirim ke publik. |
+| Profil singkat | Narasi dan tiga angka sekolah di kiri, periode data, tautan profil serta ilustrasi panorama sekolah di kanan. Tidak ada tombol atau pemutar video. |
+| Fasilitas | Judul serta tautan menuju daftar fasilitas, galeri akordeon berlabel untuk membuka foto lalu rincian fasilitas. Hindari klaim inventaris yang belum terverifikasi. |
+| Kabar dan penerimaan | Gambar dan tanggal berita, judul, cuplikan, tautan detail dan arsip. Banner bergambar murid menuju informasi SPMB dengan istilah PPDB yang dikenal pengguna. |
+| Kaki halaman | Identitas, alamat, surel, tautan pendidikan dan peta, hak cipta, kebijakan privasi dan syarat penggunaan. Akun media sosial hanya muncul setelah diverifikasi. |
+
+### Gerak dan pemuatan
+
+- Ikon kompas menandai aksi Jelajahi Sekolah. Ikon formulir menandai PPDB. Chevron dipakai untuk arah dan navigasi, sedangkan tautan eksternal memakai ikon buka jendela.
+- Stempel muncul perlahan satu kali. [Magnet dari React Bits](https://reactbits.dev/animations/magnet) menggerakkannya saat penunjuk mendekat. Gambar berhenti berganti saat layar berada di bagian lain, tab disembunyikan, fokus ada di dalam pembuka atau preferensi pengurangan gerak aktif. Geser sentuh tetap berfungsi. Bagian yang baru masuk layar memakai animasi singkat dengan pola [Fade Content](https://reactbits.dev/animations/fade-content).
+- Versi mandiri [Celebration Cursor](https://pro.reactbits.dev/docs/components/celebration-cursor) menggunakan Canvas 2D. Konfeti mengikuti mouse dan tersebar saat diklik. Batasi jumlah partikel, hentikan penggambaran saat kosong, pertahankan kursor bawaan, dan abaikan formulir. Tidak ada efek kursor untuk sentuhan, warna paksa, atau preferensi pengurangan gerak.
+- Tampilkan teks dan tombol segera. Prioritaskan gambar pembuka dan font lokal. Siapkan gambar lain setelah gambar pertama selesai. Jika pemuatan lambat, tampilkan indikator tipis yang tidak menghalangi interaksi. Simpan konten publik dalam cache dengan interval validasi ulang tiga menit. Pesan pengguna dikecualikan dari cache.
+
+## 3. Peta halaman dan tugas pengunjung
+
+| Rute | Hasil yang dapat dicapai |
+| --- | --- |
+| `/` | Mengenal sekolah dan mengakses semua bagian utama dalam satu klik. |
+| `/profil` | Membaca identitas, lokasi, angka sekolah, dan sumber data. |
+| `/profil/sejarah` | Menelusuri nama terdahulu, tahun berdiri, dan perubahan nama beserta dasar dokumennya. |
+| `/profil/akreditasi` | Memeriksa peringkat dan rujukan resmi tanpa klaim penghargaan rekaan. |
+| `/fasilitas`, `/fasilitas/[slug]` | Memilih sarana dan melihat rincian, fungsi, ilustrasi serta sumber. |
+| `/guru` | Mengenal tim dan peran pendidik, data agregat beserta periode, serta cara menghubungi sekolah. |
+| `/galeri` | Melihat tata letak masonry tiga kolom di desktop dan dua di ponsel, menyaring gambar per kategori, memperbesar, berpindah gambar dengan geser sentuh atau tombol panah, dan menutup tampilan dengan Escape. |
+| `/karya`, `/karya/[slug]` | Menemukan karya, menyaring kategori, melihat media, membuka keterangan, dan mengakses lampiran yang telah diterbitkan. |
+| `/berita`, `/berita/[slug]` | Mencari dan menyaring kabar, pengumuman, dan arsip. Baca artikel lengkap dengan tanggal dan rujukan. |
+| `/kontak` | Mendapatkan alamat, membuka petunjuk arah, menyalin alamat surel, dan mengirim pertanyaan melalui saluran yang tersedia. |
+| `/petunjuk-arah` | Halaman khusus tanpa header situs, dengan tautan kembali ke Kontak. Setiap kali halaman dibuka, minta lokasi perangkat dan otomatis gambar rute bila diizinkan. Pengguna yang menolak bisa memilih titik awal di peta. Popup pada garis hanya berisi waktu dan jarak. Panel memuat pilihan mobil, motor, jalan kaki, alamat dan Google Maps. |
+| `/ppdb` | Memahami SPMB kelas I, memilih jalur, melihat jadwal, daya tampung, mekanisme, syarat, tanya jawab, tombol Daftar online dan Cek status. |
+| `/ppdb/daftar` | Halaman khusus tanpa header situs di seluruh tahap pendaftaran, dengan tautan kembali ke informasi PPDB. Memilih jalur, mengisi identitas dan kontak wali, membuat PIN, menyimpan draf, mengunggah berkas dan mengirim pengajuan. |
+| `/ppdb/status` | Masuk dengan nomor dan PIN, memeriksa berkas, mengirim ulang, mencetak bukti, atau memulai pemulihan PIN. |
+| `/ppdb/pulihkan` | Mengganti PIN melalui tautan sekali pakai sesudah konfirmasi petugas. |
+| `/cari` | Menemukan halaman, fasilitas, dan kabar dengan kata kunci. Hasil kosong memberikan arah lanjutan. |
+| `/kebijakan-privasi`, `/syarat-ketentuan` | Mengecek penggunaan data, batasan informasi, dan saluran koreksi. |
+| Halaman tidak ditemukan | Tampilkan kembali ke beranda dan pencarian. Slug tidak dikenal mengembalikan 404. |
+
+## 4. Dasar informasi
+
+- [Referensi satuan pendidikan](https://referensi.data.kemendikdasmen.go.id/satpen/detail/40402013) mengidentifikasi **SD Negeri 3 Wolasi**, NPSN **40402013**, sekolah dasar negeri di bawah pemerintah daerah, Jl. Poros Kendari–Punggaluku, RT 3/RW 3, Desa Aoma, Kec. Wolasi, Kab. Konawe Selatan, Sulawesi Tenggara 93878. Akreditasi B, lahan 7.456 m², listrik PLN, surel sdn3wolasikonsel@gmail.com, dan titik referensi −4.1743, 122.5120.
+- [Perbup Konawe Selatan No. 10 Tahun 2012](https://file.data.kemendikdasmen.go.id/sk/72644-736482-245476-95880528-804001235.pdf#page=9) mencatat nama SDN 2 Aoma, 1977, menjadi SDN 3 Wolasi. Kolom tanggal operasional 1910 di referensi satuan tidak dipakai sebagai tahun berdiri.
+- [Profil Sekolah Kita](https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/C05778C9-30F5-E011-B70B-D1C895BCBBED) menjadi rujukan utama semester gasal 2026/2027. Ada 146 murid, 9 guru, 5 tenaga kependidikan, 7 rombongan belajar, 6 ruang kelas, 1 perpustakaan dan 1 laboratorium komputer. [Rekap peserta didik Kecamatan Wolasi](https://referensi.data.kemendikdasmen.go.id/residu/pesertadidik/wilayah/200518/3) menampilkan 143 pada cuplikan 13 Oktober 2026. Periode dan dasar pemilihan dijelaskan di catatan riset.
+- [Kilas Sultra, 6 September 2026](https://kilassultra.com/tingkatkan-mutu-pendidikan-enam-sekolah-gelar-bimtek-literasi-numerasi/) melaporkan kegiatan lintas sekolah di SMAN 8 Konawe Selatan. Pisahkan isi rancangan pembagian materi dan kegiatan yang terlaksana.
+- Rincian penelitian dan daftar informasi yang perlu dikonfirmasi disimpan di [catatan riset](docs/riset.md). Asal ilustrasi dijelaskan di galeri dan ketentuan penggunaan. Slogan dari contoh desain merupakan salinan editorial sementara.
+
+## 5. Arsitektur dan pengelolaan
+
+- Gunakan Next.js dengan komponen server untuk konten, komponen klien untuk interaksi, metadata per halaman, sitemap, dan robots. Gunakan font dan media lokal yang dioptimalkan.
+- Gunakan **Supabase online**. Pembacaan memakai `SUPABASE_BASE_URL` (Project URL HTTPS) dan `SUPABASE_API_KEY` (publishable atau anon). Sesuai instruksi lanjutan, `SUPABASE_SECRET_KEY` hanya dipakai pada server untuk kotak masuk serta operasi pengelolaan yang telah diotorisasi. Gunakan urutan migrasi SQL dalam README untuk proyek cloud. Akses pengelolaan sementara untuk memasang skema terpisah dari konfigurasi runtime.
+- Relasi `wolasi_school.npsn` ke data per kelas, riwayat akreditasi, tim, galeri, fasilitas, berita, dan kotak masuk. Gambar berita dan fasilitas serta foto anggota tim merujuk `wolasi_gallery.image`. Data kelas dan akreditasi per periode dapat diperbarui terpisah.
+- Supabase Postgres menyimpan profil, fasilitas, media, publikasi dan pertanyaan. Isi awal berasal dari berkas JSON yang juga bisa dibaca pengembang tanpa jaringan. Otoritas pembaruan ada pada Supabase saat tersambung. Konten draf disembunyikan dari publik. Pengelola mengubah data dan memproses pesan di dashboard sekolah yang terhubung ke Supabase online.
+- Pembaca anonim hanya mendapat data terbit. Pesan masuk melalui server dengan validasi, persetujuan, dan pembatasan pengiriman. Rahasia server tidak masuk ke bundel peramban. Tanpa konfigurasi, gunakan penyusunan surel yang transparan tanpa tanda kirim palsu.
+- Formulir kontak tidak menerima berkas pendaftaran. Gunakan layanan PPDB khusus untuk data anak dengan izin orang tua atau wali. Jangan meminta NIK, NISN, nomor KK atau data kesehatan dalam kolom teks.
+
+## 6. Kriteria penerimaan
+
+- Semua navigasi, pintasan, tombol, kontrol galeri, filter, pencarian, tautan kebijakan dan formulir punya tujuan dan hasil yang jelas.
+- Tidak ada luapan horizontal halaman pada 320, 360, 768, 1280 dan 1440 piksel. Ada fokus keyboard terlihat, label untuk kontrol ikon, teks alternatif, modal yang bisa ditutup, dan dukungan pengurangan gerak.
+- Tidak mengisi kekosongan data dengan angka, nama guru, kontak, jadwal, atau prestasi contoh. Bedakan panduan nasional dengan pengumuman setempat.
+- Uji alur data yang tersambung dan terputus, akses anonim, validasi serta pengiriman pesan. Pastikan lint, uji aplikasi, dan build produksi berhasil.
+
+
+## 7. Dashboard pengelola dan Karya
+
+### Tahapan pengerjaan
+
+1. Pisahkan tata letak situs publik dan pengelola. Pakai Supabase Auth, verifikasi identitas di server, lalu cek keanggotaan dan status akses pada setiap halaman dan operasi.
+2. Tambah data pengelola, isi halaman dan karya. Pertahankan data lama, fungsi publik, hak baca pengunjung, dan kebijakan keamanan. Gunakan Storage Supabase online untuk media.
+3. Hubungkan editor sekolah, statistik, akreditasi, beranda, sambutan dan potret, tim, fasilitas, berita, media, karya, penerimaan, kontak, halaman informasi, dan kotak pesan. Tampilkan hasil simpan, status terbit, dan pesan kesalahan yang dapat ditindaklanjuti.
+4. Tampilkan karya terbit di navigasi, indeks pencarian, daftar karya, detail, dan sitemap. Tandai materi contoh dengan jelas. Hindari data pribadi anak. Sediakan tautan sumber atau dokumen jika tersedia.
+5. Uji akses tanpa akun, hak tiap peran, penonaktifan akun, penyimpanan perubahan, penggantian media, publikasi, penghapusan data uji, kesegaran tampilan publik dan ukuran layar yang berbeda.
+
+### Akses dan tugas
+
+- `/login` menerima akun sekolah yang telah diberi akses. Tidak tersedia pendaftaran mandiri. Rahasia layanan dan kata sandi tidak boleh masuk ke berkas publik, log atau respons data.
+- `/dashboard` menampilkan ringkasan, tautan cepat, konten dan pesan yang memerlukan perhatian. Tata letak memakai navigasi samping yang dapat ditutup pada ponsel, tema terang, label yang jelas dan konfirmasi tindakan destruktif.
+- Admin mengelola akun dan seluruh konten. Operator mengelola seluruh konten. Keduanya dapat mengelola PPDB dan menanggapi pesan. Pengaturan akses akun dipisahkan dari pekerjaan editorial. Pemeriksaan izin dilakukan ketika halaman dibuka dan sebelum setiap perubahan data.
+- Editor harus mendukung daftar, pencarian, buat, ubah, hapus, dan penayangan sesuai jenis data. Penerbitan konten membersihkan cache publik. Data privat tidak boleh ikut terbaca melalui fungsi konten publik.
+- Nama, foto kepala sekolah, teks sambutan, daftar dan deskripsi fasilitas, konten Karya, foto, serta informasi lain dapat diperbarui tanpa membuka kode atau SQL Editor.
+- NPSN mengikat relasi sekolah, sehingga tidak menjadi isian bebas. Nama akun dan kata sandi asli tidak dicantumkan dalam dokumen.
+
+### Pengaturan tambahan
+
+- Ringkasan memakai ikon tren naik, turun, atau tetap berdasarkan penambahan dan penghapusan dalam tujuh hari kalender WITA. Masuk Pengelola tersedia di kaki halaman publik.
+- Editor Beranda menyediakan pilihan foto dari pustaka dan unggahan, pengurutan, penggantian, penghapusan, pengaturan jeda dan pratinjau. Satu foto tetap diam. Pergantian berhenti saat tidak terlihat, saat fokus keyboard berada di dalam pembuka atau ketika pengguna mengurangi gerak.
+- Rute memakai titik pilihan sekolah [−4.1743, 122.512](https://www.google.com/maps?q=-4.1743,122.512). Bagian yang tidak terhubung ke jaringan jalan diberi garis putus-putus dan dikecualikan dari perhitungan. Aplikasi tidak menyimpan lokasi. Bersihkan rute saat pengguna membatalkan atau meninggalkan halaman.
+
+## 8. Penerimaan murid kelas I secara online
+
+### Rencana pengerjaan
+
+1. Siapkan periode, jalur, daya tampung, persyaratan dokumen, pengajuan keluarga, riwayat verifikasi, dan penyimpanan privat di Supabase online. Awali tanpa periode terbuka.
+2. Sediakan panduan tahap demi tahap di halaman publik, formulir orang tua, bukti pendaftaran, cek status dan perbaikan.
+3. Hubungkan dashboard dengan antrean, verifikasi per berkas, catatan pengembalian, hasil seleksi dan konfirmasi daftar ulang.
+4. Uji siklus lengkap menggunakan materi sintetis. Uji akses tanpa izin, dua petugas bekerja bersamaan, kuota terakhir, kesalahan PIN, dokumen salah jenis, pembukaan dan penutupan sesuai WITA. Pengujian tidak boleh membuka periode sekolah untuk data nyata.
+
+### Mekanisme keluarga
+
+- Di `/ppdb` tampilkan jadwal yang telah diaktifkan dan jalur yang ditetapkan sekolah. Jika tidak ada periode, tampilkan panduan dan status belum dibuka. Cek status tetap tersedia untuk pengajuan sebelumnya.
+- Di `/ppdb/daftar`, orang tua memilih jalur, mengisi identitas dasar murid dan kontak wali, membuat PIN pribadi tepat 8 angka, meninjau data dan menyetujui pemrosesan. Nomor pendaftaran acak diberikan saat menyimpan draf. Nomor dan PIN menjadi akses privat tanpa peran dashboard tambahan.
+- Unggah satu per satu akta kelahiran atau surat kenal lahir, kartu keluarga, serta dokumen pendukung sesuai jalur. Sediakan pilihan PDF atau foto JPG, PNG, WebP sampai 4 MB per berkas. Pertahankan unggahan yang berhasil saat koneksi terputus. Bedakan draf dari pengajuan yang telah dikirim. Berikan bukti cetak setelah pengiriman.
+- Di `/ppdb/status`, masukkan nomor dan PIN. Tampilkan status tiap berkas, arahan perbaikan dan riwayat yang boleh dibaca keluarga. Izinkan pengiriman ulang sesuai batas waktu. Hindari publikasi identitas anak. Sediakan cara keluar dari perangkat bersama dan bantuan saat PIN hilang.
+- Hasil seleksi ditentukan sekolah. Petugas mencatat peserta diterima, cadangan atau tidak diterima. Daftar ulang dikonfirmasi petugas sesudah pemeriksaan dokumen asli. Rujukan nasional ada di [Permendikdasmen 3/2025](https://peraturan.go.id/files/Permendikdasmen-no-3-tahun-2025.pdf#page=21). Jalur dan jadwal harus sesuai petunjuk teknis setempat.
+
+### Panitia penerimaan
+
+- Admin dan operator membuat periode, mengatur jadwal WITA, jalur, berkas per jalur, kuota, dan arahan daftar ulang. Hanya satu periode aktif. Syarat yang sudah digunakan tidak berubah di tengah pengajuan. Tidak ada jadwal ataupun kuota rekaan.
+- Daftar peserta dapat dicari menurut nama dan nomor, serta disaring menurut periode, jalur, dan status. Detail menampilkan data calon murid dan wali, usia per 1 Juli, lampiran privat, keputusan dan riwayat tindakan.
+- Petugas menandai setiap berkas sah atau meminta perbaikan disertai alasan. Semua berkas wajib harus sah sebelum verifikasi akhir. Pengajuan terverifikasi dapat diputuskan berdasarkan hasil sekolah. Hitung kuota saat menyimpan keputusan agar dua petugas tidak menerima melebihi daya tampung.
+- Simpan hash PIN, batasi percobaan, pisahkan dokumen pendaftaran dari media publik, validasi isi berkas di server, dan periksa otorisasi di setiap permintaan. Gunakan persetujuan orang tua atau wali sesuai [UU 27/2022 Pasal 25](https://peraturan.go.id/files/Salinan%2BUU%2BNomor%2B27%2BTahun%2B2022.pdf#page=13). Batasi penyimpanan sesuai kebijakan arsip sekolah.
+
+### Pemulihan PIN
+
+Lihat [langkah pemeriksaan nomor](docs/cek-nomor.png) dan [formulir email pada ponsel](docs/nomor-terverifikasi.png). Nomor pada gambar berasal dari simulasi.
+
+1. Kolom PIN menerima tepat delapan angka 0–9, termasuk nol di awal. Pengetikan dan penempelan diperiksa di peramban. Server memeriksa panjang dan isi lagi. Saat membuat PIN, larang angka berurutan atau seluruhnya sama. Samakan kedua isian sebelum mengaktifkan tombol.
+2. Tombol Lupa PIN tersedia di Cek status dan halaman pengumpulan berkas. Periksa nomor ke Supabase dahulu. Jika nomor tidak terdaftar, tampilkan kesalahan dan hentikan proses. Bila belum ada email wali, arahkan keluarga ke panitia.
+3. Sesudah nomor ditemukan, izinkan pengisian email selama lima menit. Jika nomor diubah atau waktu habis, periksa ulang. Hanya kecocokan dengan email terdaftar yang membuat permintaan. Jangan tampilkan identitas anak atau alamat yang tersimpan saat memeriksa nomor.
+4. Tampilkan antrean di `/dashboard/ppdb#pemulihan-pin` dan hitungan permintaan pada lonceng. Admin atau operator memverifikasi identitas wali melalui kontak terdaftar. Untuk arsip lama, panitia bisa menambahkan alamat email yang kosong satu kali. Permintaan yang belum ditanggapi kedaluwarsa dalam 48 jam.
+5. Persetujuan menghasilkan tautan sekali pakai ke email wali. Jika layanan email belum aktif atau gagal, tampilkan draf dan instruksi pengiriman manual kepada petugas. Tautan berlaku 30 menit. Petugas bisa menolak, mencabut, atau mengirim ulang dengan membatalkan tautan lama. PIN disusun oleh keluarga. Riwayat tindakan tidak menyimpan PIN atau token.
+6. Setelah PIN diganti, cabut semua sesi dan tautan lama. Wali perlu masuk kembali. Dua petugas yang bertindak bersamaan hanya bisa menyimpan satu keputusan untuk ID permintaan yang sama.
+
+## 9. Acuan antarmuka pengelola
+
+Ikuti [contoh dashboard](docs/dashboard-acuan.png) dengan warna merah putih sekolah dan huruf Inter. Sidebar mengelompokkan menu utama, publikasi, sekolah, dan pengaturan. Sorot halaman aktif. Sediakan akses situs publik serta menu geser pada layar kecil.
+
+- Header memuat navigasi lokasi, kotak pesan, pemberitahuan dan [menu akun](docs/menu-akun.png). Menu akun memuat nama, peran, Akun saya, Ganti kata sandi, Lihat situs sekolah, dan Keluar. Menu menutup saat fokus berpindah atau Escape ditekan.
+- Ringkasan memuat spanduk sekolah, dua pintasan menulis, lima metrik dengan tren tujuh hari, publikasi terbaru, informasi sekolah dan dua aktivitas terakhir yang bisa diperluas. Perubahan mengikuti data yang tersimpan.
+- Pertahankan tampilan terang, jarak baca yang lega, ukuran sentuh memadai dan fokus keyboard yang terlihat. Pastikan isi dan menu tetap dapat diakses mulai lebar 320 piksel.

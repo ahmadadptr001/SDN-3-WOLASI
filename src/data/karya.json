@@ -1,0 +1,75 @@
+{
+  "gallery": [
+    {
+      "image": "karya-kolase",
+      "title": "Kolase sawah dan sekolah",
+      "alt": "Lapisan kertas hijau membentuk pematang sawah dan bukit di belakang sekolah beratap merah."
+    },
+    {
+      "image": "karya-puisi",
+      "title": "Ilustrasi Pagi di Aoma",
+      "alt": "Lukisan cat air burung kecil di dahan dan embun di ujung daun saat matahari terbit."
+    },
+    {
+      "image": "karya-pecahan",
+      "title": "Lingkaran pecahan",
+      "alt": "Lingkaran kertas berwarna dipotong menjadi dua, tiga dan empat bagian yang sama."
+    }
+  ],
+  "works": [
+    {
+      "slug": "belajar-pecahan-dengan-kertas",
+      "title": "Satu Lingkaran, Banyak Bagian",
+      "category": "Media belajar",
+      "creator": "Guru kelas",
+      "creator_type": "Guru",
+      "image": "karya-pecahan",
+      "excerpt": "Mengenal setengah, sepertiga, dan seperempat lewat permainan menyusun potongan kertas.",
+      "body": [
+        "Siapkan empat lingkaran dari kertas dengan ukuran yang sama. Sisihkan satu lingkaran utuh sebagai pembanding. Gunakan warna yang berbeda untuk setiap lingkaran agar potongannya mudah dikenali.",
+        "Bagi lingkaran kedua menjadi dua bagian yang sama besar, lingkaran ketiga menjadi tiga, dan yang terakhir menjadi empat. Guru dapat menandai garis pembagi sebelum mengajak anak menggunting.",
+        "Letakkan satu potong dari setiap warna di atas lingkaran utuh. Potongan mana yang paling besar? Coba tutup satu bagian setengah dengan potongan seperempat. Berapa potong yang dibutuhkan?"
+      ],
+      "date": null,
+      "url": null,
+      "attachment": null,
+      "is_example": true
+    },
+    {
+      "slug": "pagi-di-aoma",
+      "title": "Pagi di Aoma",
+      "category": "Puisi",
+      "creator": "Murid kelas V",
+      "creator_type": "Murid",
+      "image": "karya-puisi",
+      "excerpt": "Sepenggal puisi tentang suara yang menemani perjalanan ke sekolah.",
+      "body": [
+        "Burung kecil di ujung dahan,\\nsiapa yang membangunkanmu?\\nSaat aku mengikat tali sepatu,\\nkau sudah bernyanyi sejak tadi.",
+        "Ada embun di daun pisang,\\nada matahari di dalamnya.\\nKusapa pelan, ia pun jatuh,\\nmembawa langit ke tanah merah.",
+        "Di tikungan, kudengar bel.\\nTemanku melambaikan tangan.\\nBurung kecil, sampai nanti,\\nsekarang giliranku bernyanyi."
+      ],
+      "date": null,
+      "url": null,
+      "attachment": null,
+      "is_example": true
+    },
+    {
+      "slug": "sawah-di-balik-sekolah",
+      "title": "Sawah di Balik Sekolah",
+      "category": "Seni rupa",
+      "creator": "Kelompok seni kelas IV",
+      "creator_type": "Murid",
+      "image": "karya-kolase",
+      "excerpt": "Potongan kertas sisa disusun berlapis menjadi pemandangan bukit, sawah, dan sekolah.",
+      "body": [
+        "Kolase ini dimulai dari selembar kertas biru untuk langit. Sobekan kertas hijau tua menjadi bukit di kejauhan, lalu potongan yang lebih terang disusun berjajar menjadi petak-petak sawah.",
+        "Atap sekolah dibuat dari satu potong kertas merah yang dilipat. Ujung kertas dibiarkan sedikit terangkat agar bayangannya terlihat saat terkena cahaya.",
+        "Untuk mencobanya di rumah, kumpulkan potongan kertas bekas yang masih bersih. Susun dahulu tanpa lem. Geser letak pohon dan bangunan sampai menemukan susunan yang kamu sukai."
+      ],
+      "date": null,
+      "url": null,
+      "attachment": null,
+      "is_example": true
+    }
+  ]
+}

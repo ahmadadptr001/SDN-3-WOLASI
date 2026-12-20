@@ -1,0 +1,54 @@
+import { publicMetadata } from '@/lib/metadata'
+import { pageContent } from '@/lib/pages'
+import Image from '@/components/site-image'
+import Link from 'next/link'
+import { ChevronRight } from 'lucide-react'
+import { getSite } from '@/lib/supabase'
+import { photo } from '@/lib/format'
+import { PageBody, PageHead, Source, ContactCallout } from '@/components/shared'
+
+export function generateMetadata() {
+  return publicMetadata('fasilitas', 'Fasilitas Sekolah')
+}
+
+export default async function Facilities() {
+  const { facilities, school, pages } = await getSite()
+  const content = pageContent(pages, 'fasilitas')
+  return (
+    <>
+      <PageHead title="Fasilitas" accent="Sekolah" image={content.image} lead={content.lead} />
+      <PageBody>
+        <section>
+          <div className="row-heading">
+            <h2>Sarana belajar</h2>
+            <Source school={school} />
+          </div>
+          <div className="cards">
+            {facilities.map((f) => (
+              <Link href={'/fasilitas/' + f.slug} className="card" key={f.slug}>
+                <div className="card-image">
+                  <Image
+                    src={photo(f.image)}
+                    alt=""
+                    fill
+                    sizes="(max-width: 600px) 96vw, (max-width: 900px) 48vw, 32vw"
+                  />
+                </div>
+                <small>{f.metric}</small>
+                <h3>
+                  {f.title} <ChevronRight />
+                </h3>
+                <p>{f.intro}</p>
+              </Link>
+            ))}
+          </div>
+          {!facilities.length && <p>Hubungi sekolah untuk menanyakan sarana yang tersedia.</p>}
+        </section>
+        <ContactCallout
+          title="Rencanakan kunjungan"
+          body="Atur waktu dengan pihak sekolah untuk melihat fasilitas secara langsung."
+        />
+      </PageBody>
+    </>
+  )
+}

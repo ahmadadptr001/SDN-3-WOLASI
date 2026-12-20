@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 318" width="1040" height="318" role="img" aria-labelledby="title desc">
+  <title id="title">Dari Supabase ke .env.local</title>
+  <desc id="desc">Project URL masuk ke SUPABASE_BASE_URL, Publishable key ke SUPABASE_API_KEY, dan Secret key ke SUPABASE_SECRET_KEY. Rahasiakan kunci server.</desc>
+  <rect width="1040" height="318" rx="22" fill="#f4f8fb"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152842">
+    <rect x="22" y="20" width="416" height="278" rx="14" fill="#fff" stroke="#dde6eb"/>
+    <rect x="530" y="20" width="488" height="278" rx="14" fill="#fff" stroke="#dde6eb"/>
+    <g font-weight="700" font-size="22">
+      <path d="M67 38L44 65H64V81L86 53H67Z" fill="#128360" stroke="#128360" stroke-width="2" stroke-linejoin="round"/>
+      <text x="99" y="68">Supabase</text>
+      <path d="M563 44H582L592 54V78H563ZM582 44V54H592M571 62H584M571 69H580" stroke="#365577" stroke-width="3" stroke-linejoin="round" fill="none"/>
+      <text x="610" y="68" font-family="Consolas, monospace">.env.local</text>
+    </g>
+    <path d="M23 96H437M531 96H1017" stroke="#dce4ed" stroke-width="2"/>
+    <g font-size="23" font-weight="600">
+      <text x="51" y="141">Project URL</text>
+      <text x="51" y="205">Publishable key</text>
+      <text x="51" y="269" fill="#bc1432">Secret key</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="23" font-weight="700">
+      <text x="561" y="141">SUPABASE_BASE_URL</text>
+      <text x="561" y="205">SUPABASE_API_KEY</text>
+      <text x="561" y="269" fill="#bc1432">SUPABASE_SECRET_KEY</text>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+      <path d="M408 133H506M494 121L506 133L494 145" stroke="#2e65b1"/>
+      <path d="M408 197H506M494 185L506 197L494 209" stroke="#128360"/>
+      <path d="M408 261H506M494 249L506 261L494 273" stroke="#ce1b38"/>
+    </g>
+    <circle cx="406" cy="133" r="6" fill="#2e65b1"/><circle cx="406" cy="197" r="6" fill="#128360"/><circle cx="406" cy="261" r="6" fill="#ce1b38"/>
+    <g transform="translate(867 238)">
+      <rect width="128" height="40" rx="18" fill="#ffe8e7"/>
+      <path d="M20 19H34V30H20ZM23 19V15A4 4 0 0 1 31 15V19" stroke="#bc1432" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+      <text x="45" y="27" fill="#ae102e" font-size="18" font-weight="700">Server</text>
+    </g>
+  </g>
+</svg>

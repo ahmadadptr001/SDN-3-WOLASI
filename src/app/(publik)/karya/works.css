@@ -1,0 +1,232 @@
+.page-head-karya-kolase .page-image img {
+  object-position: center 47%;
+  filter: saturate(0.92);
+}
+.work-page {
+  padding-top: clamp(35px, 4.3vw, 74px);
+}
+.work-page .news-filters {
+  align-items: center;
+  margin-bottom: 36px;
+}
+.work-page .filter-input {
+  flex-shrink: 0;
+}
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px clamp(24px, 2.4vw, 40px);
+}
+.work-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.work-cover {
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  border-radius: 18px;
+  width: 100%;
+  position: relative;
+  background: #f5f7f9;
+}
+.work-cover img {
+  transition: transform 0.5s;
+}
+.work-cover span {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 8px;
+  padding: 6px 11px;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 3px 10px #10203512;
+}
+.work-label {
+  display: flex;
+  gap: 9px 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 14px;
+  color: var(--crimson);
+  font-weight: 700;
+}
+.work-label span,
+.work-label time {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.work-label :is(span, time):before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  display: block;
+  background: #a3adbb;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.work-card .work-label {
+  margin: 22px 0 12px;
+  font-size: 13px;
+}
+.work-card h2 {
+  font-size: clamp(22px, 1.7vw, 29px);
+  text-wrap: pretty;
+  transition: color 0.2s;
+}
+.work-card p {
+  margin: 10px 0 20px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.work-card .more {
+  margin-top: auto;
+}
+.work-card:hover h2,
+.work-related:hover strong {
+  color: var(--accent);
+}
+.work-card:hover .work-cover img {
+  transform: scale(1.035);
+}
+.works-empty svg,
+.work-next {
+  margin: 24px auto;
+  text-align: center;
+  color: var(--accent);
+}
+.work-view {
+  padding-block: clamp(34px, 4vw, 68px) 10px;
+  overflow-wrap: anywhere;
+}
+.work-split {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(36px, 5vw, 88px);
+  margin-top: 36px;
+}
+.work-split figure {
+  position: sticky;
+  top: 32px;
+}
+.work-split figure img {
+  border-radius: 18px;
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  object-fit: contain;
+  background: #f8f8fa;
+}
+.work-copy h1 {
+  font-size: clamp(36px, 3.3vw, 56px);
+  margin: 14px 0 16px;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+}
+.work-author {
+  font-weight: 710;
+  color: var(--text);
+  margin-bottom: 29px;
+}
+.work-copy p {
+  line-height: 1.85;
+  font-size: clamp(16px, 1.16vw, 19px);
+  white-space: pre-line;
+  margin-top: 20px;
+}
+.work-copy .work-notice {
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 12px 17px;
+  background: #fff7ea;
+  color: #724514;
+  border-left: 3px solid #efa33f;
+}
+.work-copy .work-lead {
+  font-weight: 650;
+  color: var(--ink);
+}
+.work-links {
+  margin-top: 34px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.work-related {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 70px;
+  border-block: 1px solid var(--line);
+  padding-block: 24px;
+}
+.work-related img {
+  border-radius: 10px;
+}
+.work-related span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+.work-related strong {
+  font-size: clamp(16px, 1.5vw, 22px);
+}
+.work-related svg {
+  margin-left: auto;
+  color: var(--accent);
+}
+@media (max-width: 960px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work-page .news-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .work-page .filter-input {
+    width: 100%;
+  }
+}
+@media (max-width: 890px) {
+  .work-split {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 23px;
+  }
+  .work-split figure {
+    position: static;
+  }
+  .work-view {
+    max-width: 640px;
+  }
+}
+@media (max-width: 630px) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+  }
+  .work-page .news-filters {
+    margin-bottom: 26px;
+  }
+  .work-related {
+    gap: 12px;
+  }
+  .work-related img {
+    width: 72px;
+    height: 62px;
+  }
+  .work-card .work-label {
+    margin: 18px 0 10px;
+  }
+  .work-card p {
+    margin-bottom: 14px;
+  }
+}

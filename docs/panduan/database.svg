@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 172" width="1040" height="172" role="img" aria-labelledby="title desc">
+  <title id="title">Urutan SQL Editor pada proyek kosong</title>
+  <desc id="desc">Mulai dari setup.sql, dilanjutkan dashboard.sql, revisions.sql, lalu ppdb.sql. Tunggu tiap skrip selesai sebelum melanjutkan.</desc>
+  <rect width="1040" height="172" rx="22" fill="#ebf7f3"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152842">
+    <path d="M130 49H910" stroke="#9dc9bc" stroke-width="3"/>
+    <path d="M253 40L263 49L253 58M513 40L523 49L513 58M773 40L783 49L773 58" stroke="#277463" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none"/>
+    <g font-size="23" font-weight="700" text-anchor="middle">
+      <g transform="translate(130 49)">
+        <circle r="24" fill="#136751"/>
+        <text y="8" fill="#fff">1</text>
+        <text y="57" font-family="Consolas, monospace">setup.sql</text>
+        <text y="90" font-size="20" font-weight="400" fill="#335e55">Data sekolah</text>
+      </g>
+      <g transform="translate(390 49)">
+        <circle r="24" fill="#136751"/>
+        <text y="8" fill="#fff">2</text>
+        <text y="57" font-family="Consolas, monospace">dashboard.sql</text>
+        <text y="90" font-size="20" font-weight="400" fill="#335e55">Akun dan konten</text>
+      </g>
+      <g transform="translate(650 49)">
+        <circle r="24" fill="#136751"/>
+        <text y="8" fill="#fff">3</text>
+        <text y="57" font-family="Consolas, monospace">revisions.sql</text>
+        <text y="90" font-size="20" font-weight="400" fill="#335e55">Pembaruan skema</text>
+      </g>
+      <g transform="translate(910 49)">
+        <circle r="24" fill="#136751"/>
+        <text y="8" fill="#fff">4</text>
+        <text y="57" font-family="Consolas, monospace">ppdb.sql</text>
+        <text y="90" font-size="20" font-weight="400" fill="#335e55">Penerimaan</text>
+      </g>
+    </g>
+  </g>
+</svg>
