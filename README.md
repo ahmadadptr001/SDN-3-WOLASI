@@ -160,10 +160,11 @@ Masuk lewat **Masuk Pengelola** di kaki halaman. Gunakan [menu akun](docs/menu-a
 
 - **[Beranda](http://localhost:3000/dashboard/beranda)** mengatur judul, urutan satu hingga enam foto, jeda 2–30 detik, dan pratinjau. Satu foto tetap diam. Pengaturan pengurangan gerak perangkat menghentikan pergantian otomatis.
 - **[Sambutan](http://localhost:3000/dashboard/sambutan)** mengatur nama, foto, naskah, dan visibilitas sambutan kepala sekolah.
+- **[Fasilitas](http://localhost:3000/dashboard/fasilitas)** menerima foto dari perangkat atau pustaka. Seret foto ke formulir atau pilih **Edit gambar** pada foto yang sudah ada. Di [editor foto fasilitas](docs/editor-fasilitas.png), rasio **Kartu** mengikuti tampilan daftar fasilitas. Geser, perbesar, atau putar gambar, lalu tekan **Gunakan gambar** dan **Simpan perubahan**. Hasil potongan disimpan terpisah agar gambar sumber tetap bisa digunakan di tempat lain.
 - **[Guru dan staf](http://localhost:3000/dashboard/guru)** menerima satu foto JPG, PNG, atau WebP hingga 4 MB. Seret foto ke formulir, pilih dari perangkat, atau tekan **Edit foto** pada foto yang sudah ada. Geser, perbesar atau putar foto di bingkai persegi. Tekan **Gunakan foto** lalu **Simpan perubahan**. Potongan profil disimpan terpisah dari media sumber.
 - **[Galeri dan media](http://localhost:3000/dashboard/galeri)** mengelola unggahan, teks alternatif, kategori, dan urutan gambar. Buka item lalu tekan **Edit gambar** untuk memotongnya. Pilihan rasio mencakup ukuran asli, 1:1, 4:5, 4:3, dan 16:9. Setelah disimpan, gambar berubah di semua halaman yang memakainya. **Edit dari gambar awal** membuka kembali sumber pertama. Lihat [daftar ilustrasi contoh dan prompt](docs/ilustrasi-galeri.md).
 - **[Karya](http://localhost:3000/dashboard/karya)** memuat karya murid atau guru beserta deskripsi, tautan, atau dokumen.
-- **Kotak Pesan** digunakan untuk pertanyaan. Arahkan wali ke formulir resmi saat perlu mengunggah berkas pribadi.
+- **[Kotak pesan](http://localhost:3000/dashboard/pesan)** dapat dibuka dari ikon amplop di sebelah menu akun atau dari sidebar. Titik merah pada amplop menandakan ada pesan yang belum ditangani. Arahkan wali ke formulir resmi saat perlu mengunggah berkas pribadi.
 
 </details>
 
@@ -183,7 +184,7 @@ Masuk lewat **Masuk Pengelola** di kaki halaman. Gunakan [menu akun](docs/menu-a
 <summary><strong>Lupa PIN atau kehilangan nomor pendaftaran</strong></summary>
 
 1. Buka **Lupa PIN?** dari halaman status atau pengumpulan berkas. [Periksa nomor](docs/cek-nomor.png) terlebih dahulu. Setelah nomor ditemukan, [isi email wali](docs/nomor-terverifikasi.png) dalam lima menit. Jika kehilangan nomor, hubungi sekolah untuk memverifikasi identitas.
-2. Admin atau operator membuka [antrean pemulihan](http://localhost:3000/dashboard/ppdb#pemulihan-pin) dari lonceng dan memeriksa identitas melalui kontak terdaftar. Untuk pendaftaran lama tanpa email, gunakan **Tambahkan email wali** sesudah verifikasi.
+2. Admin atau operator membuka [Pemulihan PIN](http://localhost:3000/dashboard/ppdb#pemulihan-pin) di menu **Penerimaan murid** dan memeriksa identitas melalui kontak terdaftar. Untuk pendaftaran lama tanpa email, gunakan **Tambahkan email wali** sesudah verifikasi.
 3. Permintaan yang menunggu berakhir setelah 48 jam. Panitia dapat menyetujui, menolak, mencabut, atau mengirim ulang. Tautan baru menggantikan tautan sebelumnya.
 4. Kirim tautan ke email terdaftar. Tautan hanya dapat digunakan sekali dalam 30 menit sejak persetujuan. Setelah PIN baru dibuat, seluruh sesi lama berakhir. Petugas tidak perlu meminta PIN wali.
 

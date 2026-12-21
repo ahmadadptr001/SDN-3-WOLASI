@@ -7,7 +7,7 @@ import { modify } from '@/lib/dashboard/mutations'
 export async function POST(request: Request, { params }: { params: Promise<{ section: string }> }) {
   const { section } = await params
   if (!isSection(section)) return reply(404, 'Bagian tidak ditemukan.')
-  const blocked = guard(request, ['karya', 'guru', 'galeri'].includes(section))
+  const blocked = guard(request, ['karya', 'guru', 'fasilitas', 'galeri'].includes(section))
   if (blocked) return blocked
   try {
     const viewer = await identify(true)

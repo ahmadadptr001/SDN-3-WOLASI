@@ -1,10 +1,12 @@
 export type Size = { width: number; height: number }
+export type PhotoTarget = 'guru' | 'fasilitas' | 'galeri'
 export type Crop = { x: number; y: number; zoom: number; ratio: number; turns: number }
-export const initialCrop = (square: boolean): Crop => ({
+export const facilityRatio = 1.65
+export const initialCrop = (target: PhotoTarget): Crop => ({
   x: 0.5,
   y: 0.5,
   zoom: 100,
-  ratio: square ? 1 : 0,
+  ratio: target === 'guru' ? 1 : target === 'fasilitas' ? facilityRatio : 0,
   turns: 0,
 })
 

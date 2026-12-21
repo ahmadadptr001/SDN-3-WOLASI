@@ -88,7 +88,10 @@ export function collectionEditor(section: Exclude<Collection, 'pesan'>, create: 
       slug,
       f('metric', 'Jumlah atau keterangan', 'text', { max: 90, placeholder: '1 ruang' }),
       position,
-      image('Foto fasilitas'),
+      {
+        ...image('Foto fasilitas'),
+        hint: 'Rasio Kartu mengikuti tampilan daftar fasilitas. Hasil edit hanya digunakan untuk fasilitas ini.',
+      },
       long('intro', 'Deskripsi singkat', { max: 400 }),
       story('Deskripsi lengkap'),
       published,

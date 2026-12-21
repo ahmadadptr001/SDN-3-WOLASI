@@ -75,12 +75,9 @@ async function DashboardContent({
   searchParams: Props['searchParams']
 }) {
   const [, mode, id] = bagian
-  const [school, unread, admissions, query, edits] = await Promise.all([
+  const [school, unread, query, edits] = await Promise.all([
     schoolData(viewer.db),
     viewer.member.change_password ? 0 : openMessages(viewer.db),
-    viewer.member.change_password
-      ? { pending: 0, recoveries: 0, active: false }
-      : admissionSummary(viewer.db),
     searchParams,
     viewer.member.change_password ? new Map<string, string>() : editedFiles(viewer.db),
   ])
@@ -88,8 +85,6 @@ async function DashboardContent({
   return (
     <MediaProvider files={Object.fromEntries(Array.from(edits, ([id, file]) => [photo(id), photo(file)]))}>
       <DashboardShell
-        pendingAdmissions={admissions.pending}
-        pendingRecoveries={admissions.recoveries}
         section={section}
         detail={!!mode}
         member={viewer.member}
@@ -101,7 +96,6 @@ async function DashboardContent({
         <Suspense fallback={<LoadingSignal />}>
           <SectionBody
             selected={query.periode}
-            admissions={admissions}
             section={section}
             mode={mode}
             id={id}
@@ -116,7 +110,6 @@ async function DashboardContent({
 }
 type SectionProps = {
   selected?: string
-  admissions: { pending: number; recoveries: number; active: boolean }
   section: Section
   mode?: string
   id?: string
@@ -128,16 +121,7 @@ function checkMissing(error: unknown): never {
   if (error instanceof InputError && error.status === 404) notFound()
   throw error
 }
-async function SectionBody({
-  section,
-  mode,
-  id,
-  school,
-  unread,
-  viewer,
-  selected,
-  admissions,
-}: SectionProps) {
+async function SectionBody({ section, mode, id, school, unread, viewer, selected }: SectionProps) {
   const { member, db } = viewer
   if (section === 'ppdb') {
     if (!mode) {
@@ -161,7 +145,11 @@ async function SectionBody({
   }
   if (mode && section !== 'halaman' && section !== 'ppdb' && !isCollection(section)) notFound()
   if (section === 'ringkasan') {
-    const [data, { pages, team }] = await Promise.all([overview(db), getSite()])
+    const [data, { pages, team }, admissions] = await Promise.all([
+      overview(db),
+      getSite(),
+      admissionSummary(db),
+    ])
     const principalName = welcomeContent(
       {
         principal_name: readable(school.principal_name) || null,

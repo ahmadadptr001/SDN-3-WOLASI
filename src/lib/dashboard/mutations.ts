@@ -200,7 +200,13 @@ export async function modify(viewer: Identity, section: Section, action: Action,
   if (section === 'pesan') throw badAction()
   if (section === 'galeri' && !prev && !file)
     throw new InputError('Pilih gambar terlebih dahulu.', 400, 'image')
-  const data = valuesFor(collectionEditor(section, !prev).fields, action.values)
+  const fields = collectionEditor(section, !prev).fields
+  // A new crop supplies its own image key after the remaining fields are valid.
+  const contentPhoto = section === 'guru' || section === 'fasilitas'
+  const data = valuesFor(
+    contentPhoto && file ? fields.filter((field) => field.name !== 'image') : fields,
+    action.values,
+  )
   if (section === 'akreditasi') {
     if (data.issued_on && data.valid_until && data.issued_on > data.valid_until)
       throw new InputError('Masa berlaku tidak boleh mendahului tanggal penetapan.')
@@ -212,9 +218,13 @@ export async function modify(viewer: Identity, section: Section, action: Action,
     upload = await savePhotoFile(db, file)
     data[prev ? 'edited_file' : 'image'] = upload
   }
-  if (section === 'guru' && file) {
-    const portrait = await savePhoto(db, file, String(data.name))
-    upload = String(portrait.image)
+  if (contentPhoto && file) {
+    const picture = await savePhoto(db, file, {
+      section,
+      label: String(section === 'guru' ? data.name : data.title),
+      illustration: action.values.is_illustration === true,
+    })
+    upload = String(picture.image)
     data.image = upload
   }
   if (section === 'karya') {
@@ -232,7 +242,7 @@ export async function modify(viewer: Identity, section: Section, action: Action,
   // On a transport failure the database may already have committed the change.
   const rejected = result.error ? Boolean(result.error.code) : !result.data
   if (rejected && upload) {
-    if (section === 'guru') {
+    if (contentPhoto) {
       // Only discard our new, unused draft. Never remove a shared image on conflict.
       const discarded = await db
         .from('wolasi_gallery')

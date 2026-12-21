@@ -575,6 +575,14 @@ test('akses privat, status publik, dan penolakan mutasi lintas situs', async ({ 
     })
     expect(res.status(), part).toBe(401)
   }
+  const facilityUpload = await request.post('/api/dashboard/fasilitas', {
+    headers: { origin: baseURL! },
+    multipart: {
+      data: JSON.stringify({ action: 'save', values: {} }),
+      image: { name: 'contoh.webp', mimeType: 'image/webp', buffer: Buffer.from('contoh') },
+    },
+  })
+  expect(facilityUpload.status()).toBe(401)
   const foreign = await request.post('/api/akses', {
     headers: { origin: 'https://example.invalid' },
     data: { action: 'keluar' },

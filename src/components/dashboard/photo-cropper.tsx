@@ -1,6 +1,15 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Check, Minus, Move, Plus, RotateCcw, RotateCw, X } from 'lucide-react'
-import { adjust, drawCrop, frame, initialCrop, rotate, type Crop } from '@/lib/dashboard/crop'
+import {
+  adjust,
+  drawCrop,
+  facilityRatio,
+  frame,
+  initialCrop,
+  rotate,
+  type Crop,
+  type PhotoTarget,
+} from '@/lib/dashboard/crop'
 import { Busy } from './common'
 import styles from './photo-editor.module.css'
 
@@ -11,11 +20,13 @@ const ratios = [
   ['4:3', 4 / 3],
   ['16:9', 16 / 9],
 ] as const
+const facilityRatios = [['Kartu', facilityRatio], ...ratios] as const
+const titles = { guru: 'Atur foto guru', fasilitas: 'Atur foto fasilitas', galeri: 'Atur gambar' }
 
 export type Selection = { source: File | string; crop: Crop }
 type Props = {
   selection: Selection
-  teacher: boolean
+  target: PhotoTarget
   onApply: (file: File, selection: Selection) => void
   onCancel: () => void
 }
@@ -30,7 +41,9 @@ async function exportImage(image: HTMLImageElement, { source, crop }: Selection,
   return new File([blob], base + (blob.type === 'image/webp' ? '.webp' : '.png'), { type: blob.type })
 }
 
-export function PhotoCropper({ selection, teacher, onApply, onCancel }: Props) {
+export function PhotoCropper({ selection, target, onApply, onCancel }: Props) {
+  const teacher = target === 'guru'
+  const options = target === 'fasilitas' ? facilityRatios : ratios
   const id = useId()
   const modal = useRef<HTMLDialogElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -131,7 +144,7 @@ export function PhotoCropper({ selection, teacher, onApply, onCancel }: Props) {
     >
       <div className={styles.body}>
         <header className={styles.heading}>
-          <h2 id={id}>{teacher ? 'Atur foto guru' : 'Atur gambar'}</h2>
+          <h2 id={id}>{titles[target]}</h2>
           <button
             type="button"
             className="dash-icon"
@@ -177,7 +190,7 @@ export function PhotoCropper({ selection, teacher, onApply, onCancel }: Props) {
             <fieldset className={styles.tools} disabled={saving}>
               {!teacher && (
                 <div className={styles.ratios} role="group" aria-label="Rasio gambar">
-                  {ratios.map(([label, value]) => (
+                  {options.map(([label, value]) => (
                     <button
                       type="button"
                       key={label}
@@ -223,7 +236,7 @@ export function PhotoCropper({ selection, teacher, onApply, onCancel }: Props) {
                 <button type="button" className="dash-inline" onClick={() => setCrop(rotate(image, crop))}>
                   <RotateCw size={16} /> Putar 90°
                 </button>
-                <button type="button" className="dash-inline" onClick={() => setCrop(initialCrop(teacher))}>
+                <button type="button" className="dash-inline" onClick={() => setCrop(initialCrop(target))}>
                   <RotateCcw size={16} /> Atur ulang
                 </button>
               </div>

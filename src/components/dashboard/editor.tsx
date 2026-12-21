@@ -31,6 +31,7 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
   const [pictures, setPictures] = useState(images)
   const [file, setFile] = useState<File | null>(null)
   const [photoPreview, setPhotoPreview] = useState('')
+  const [illustration, setIllustration] = useState(false)
   const [changed, setDirty] = useState(false)
   const dirty = changed || Boolean(file)
   const [slugEdited, setSlugEdited] = useState(Boolean(data.slug))
@@ -46,7 +47,8 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
   useEffect(() => {
     if (photoPreview) return () => URL.revokeObjectURL(photoPreview)
   }, [photoPreview])
-  function setPhoto(next: File | null) {
+  function setPhoto(next: File | null, fromLibrary = false) {
+    setIllustration(fromLibrary && pictures.some((p) => p.image === values.image && p.is_illustration))
     setPhotoPreview(next ? URL.createObjectURL(next) : '')
     setFile(next)
     if (section === 'galeri' && !id && !values.title && next) {
@@ -124,7 +126,7 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
     const payload: Row = {}
     for (const f of definition.fields) {
       if (f.fixed) continue
-      if (!f.optional && f.kind === 'image' && !values[f.name]) {
+      if (!f.optional && f.kind === 'image' && !values[f.name] && !photoPreview) {
         showIssue('Pilih atau unggah ' + f.label.toLowerCase() + '.', f.name)
         return
       }
@@ -148,6 +150,7 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
       !confirm('Ganti kata sandi dan minta pengguna membuat sandi pribadi saat masuk berikutnya?')
     )
       return
+    if (file && (section === 'guru' || section === 'fasilitas')) payload.is_illustration = illustration
     const body = { action: 'save', values: payload, id, revision: values.revision || undefined }
     let form: FormData | undefined
     if (file) {
@@ -256,7 +259,11 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
           hint={hint}
           optional={optional}
           multiple={kind === 'slides'}
-          portrait={section === 'guru' ? { preview: photoPreview, onFile: setPhoto } : undefined}
+          editor={
+            section === 'guru' || section === 'fasilitas'
+              ? { target: section, preview: photoPreview, onFile: setPhoto }
+              : undefined
+          }
           pictures={pictures}
           selected={Array.isArray(value) ? (value as string[]) : text ? [text] : []}
           onBusy={setUploading}
@@ -405,6 +412,7 @@ export function ContentEditor({ section, definition, data, id, images }: Props) 
                 <div className="dash-field span-2" id="field-image">
                   <div className="dash-label">Gambar</div>
                   <PhotoField
+                    target="galeri"
                     image={id || ''}
                     title={readable(values.title)}
                     preview={photoPreview}

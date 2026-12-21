@@ -58,7 +58,11 @@ type Props = {
   label: string
   hint?: string
   optional?: boolean
-  portrait?: { preview: string; onFile: (file: File | null) => void }
+  editor?: {
+    target: 'guru' | 'fasilitas'
+    preview: string
+    onFile: (file: File | null, fromLibrary?: boolean) => void
+  }
   multiple: boolean
   selected: string[]
   pictures: Picture[]
@@ -72,7 +76,7 @@ export function PictureField({
   hint,
   optional,
   multiple,
-  portrait,
+  editor,
   selected,
   pictures,
   onChange,
@@ -90,7 +94,7 @@ export function PictureField({
     modal.current?.showModal()
   }
   function select(id: string, index = target) {
-    if (portrait) portrait.onFile(null)
+    editor?.onFile(null)
     const next = [...selected]
     if (index === -1 && multiple) next.push(id)
     else next[Math.max(index, 0)] = id
@@ -112,22 +116,25 @@ export function PictureField({
         {optional && <span> (opsional)</span>}
       </div>
       {hint && <small>{hint}</small>}
-      {portrait ? (
+      {editor ? (
         <PhotoField
           key={selected[0] || 'new'}
+          target={editor.target}
           image={selected[0] || ''}
           title={
-            portrait.preview
-              ? 'Foto profil baru'
-              : pictures.find((p) => p.image === selected[0])?.title || label
+            editor.preview ? label + ' baru' : pictures.find((p) => p.image === selected[0])?.title || label
           }
-          preview={portrait.preview}
-          onFile={portrait.onFile}
+          preview={editor.preview}
+          onFile={editor.onFile}
           onLibrary={() => choose(0)}
-          onRemove={() => {
-            portrait.onFile(null)
-            onChange([])
-          }}
+          onRemove={
+            optional
+              ? () => {
+                  editor.onFile(null)
+                  onChange([])
+                }
+              : undefined
+          }
         />
       ) : (
         <>

@@ -2,22 +2,23 @@ import { useRef, useState, type DragEvent } from 'react'
 import { Crop, ImagePlus, Images, Trash2, Undo2, UploadCloud } from 'lucide-react'
 import Image from '@/components/site-image'
 import { photo } from '@/lib/format'
-import { initialCrop } from '@/lib/dashboard/crop'
+import { initialCrop, type PhotoTarget } from '@/lib/dashboard/crop'
 import { PhotoCropper, type Selection } from './photo-cropper'
 import { useMediaSource } from './media-sources'
 import styles from './photo-editor.module.css'
 
 type Props = {
+  target: PhotoTarget
   image: string
   preview: string
   title: string
-  onFile: (file: File | null) => void
+  onFile: (file: File | null, fromLibrary?: boolean) => void
   onLibrary?: () => void
   onRemove?: () => void
 }
 
-export function PhotoField({ image, preview, title, onFile, onLibrary, onRemove }: Props) {
-  const teacher = Boolean(onLibrary)
+export function PhotoField({ target, image, preview, title, onFile, onLibrary, onRemove }: Props) {
+  const teacher = target === 'guru'
   const upload = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
   const [editor, setEditor] = useState<Selection>()
@@ -27,7 +28,7 @@ export function PhotoField({ image, preview, title, onFile, onLibrary, onRemove 
   const current = preview || stored
   function edit() {
     setError('')
-    setEditor(preview && previous ? previous : { source: current, crop: initialCrop(teacher) })
+    setEditor(preview && previous ? previous : { source: current, crop: initialCrop(target) })
   }
   function open(files: FileList) {
     const file = files[0]
@@ -36,7 +37,7 @@ export function PhotoField({ image, preview, title, onFile, onLibrary, onRemove 
       return setError('Pilih gambar JPG, PNG, atau WebP yang dapat dibaca.')
     if (file.size > 4194304) return setError('Ukuran gambar maksimal 4 MB.')
     setError('')
-    setEditor({ source: file, crop: initialCrop(teacher) })
+    setEditor({ source: file, crop: initialCrop(target) })
   }
   function drag(event: DragEvent) {
     event.preventDefault()
@@ -87,11 +88,11 @@ export function PhotoField({ image, preview, title, onFile, onLibrary, onRemove 
               draggable={false}
               unoptimized={!!preview || current.startsWith('/media/')}
               loading="eager"
-              className={teacher ? styles.square : styles.wide}
+              className={teacher ? styles.square : target === 'fasilitas' ? styles.facility : styles.wide}
             />
           </button>
           <div className={styles.details}>
-            <strong>{title || (teacher ? 'Foto profil' : 'Gambar galeri')}</strong>
+            <strong>{title || 'Gambar galeri'}</strong>
             <button type="button" className="dash-inline" onClick={edit}>
               <Crop size={16} /> {teacher ? 'Edit foto' : 'Edit gambar'}
             </button>
@@ -99,7 +100,7 @@ export function PhotoField({ image, preview, title, onFile, onLibrary, onRemove 
               <button
                 type="button"
                 className="dash-inline"
-                onClick={() => setEditor({ source: photo(image), crop: initialCrop(false) })}
+                onClick={() => setEditor({ source: photo(image), crop: initialCrop(target) })}
               >
                 <Undo2 size={15} /> Edit dari gambar awal
               </button>
@@ -128,7 +129,7 @@ export function PhotoField({ image, preview, title, onFile, onLibrary, onRemove 
               <span> atau seret ke sini</span>
             </>
           )}
-          <small>JPG, PNG, atau WebP · Maks. 4 MB</small>
+          <small>JPG, PNG, WebP · Maks. 4&nbsp;MB</small>
         </span>
       </button>
       {onLibrary && (
@@ -143,12 +144,12 @@ export function PhotoField({ image, preview, title, onFile, onLibrary, onRemove 
       )}
       {editor && (
         <PhotoCropper
-          teacher={teacher}
+          target={target}
           selection={editor}
           onCancel={() => setEditor(undefined)}
           onApply={(file, selection) => {
             setPrevious(selection)
-            onFile(file)
+            onFile(file, typeof selection.source === 'string')
             setEditor(undefined)
           }}
         />

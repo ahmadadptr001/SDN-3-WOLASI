@@ -392,8 +392,7 @@
 }
 .dash-nav a:hover,
 .dash-nav-bottom a:hover,
-.dash-user[open] summary,
-.dash-pop > div > :is(a, button):hover {
+.dash-user[open] summary {
   background: var(--surface);
   color: var(--crimson);
 }
@@ -514,7 +513,6 @@
   border-radius: 13px;
   box-shadow: 0 3px 9px #1c2a4210;
 }
-.dash-alerts[open] .dash-icon,
 .dash-icon.dash-unread:hover,
 .dash-icon.open-drawer:hover {
   color: var(--crimson);
@@ -556,42 +554,6 @@
     0 9px 34px #1a284323,
     0 2px 6px #18283b08;
   padding: 6px;
-}
-.dash-pop > div > :is(a, button) {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: 100%;
-  padding: 11px 12px;
-  font-weight: 660;
-  font-size: 13px;
-  border-radius: 9px;
-}
-.dash-alerts > div > a > svg:last-child {
-  margin-left: auto;
-  color: var(--muted);
-}
-.dash-alerts > div {
-  width: 315px;
-  max-height: calc(100dvh - 86px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.dash-alerts > div > strong {
-  display: block;
-  padding: 10px 12px 12px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid var(--border);
-}
-.dash-alerts > div > a > svg:first-child {
-  color: var(--accent);
-}
-.dash-alerts small {
-  display: block;
-  font-weight: 500;
-  margin-top: 3px;
-  font-size: 12px;
-  line-height: 1.45;
 }
 .dash-user {
   padding-left: clamp(12px, 1.15vw, 21px);
@@ -945,10 +907,6 @@
   .dash-icon.open-drawer {
     box-shadow: none;
   }
-  .dash-alerts > div {
-    width: min(315px, 91vw);
-    right: -83px;
-  }
   .dash-head {
     align-items: flex-start;
     flex-direction: column;
@@ -994,9 +952,6 @@
   }
   .dash-user {
     padding-left: 8px;
-  }
-  .dash-alerts > div {
-    right: -53px;
   }
   .dash-icon.dash-unread {
     min-width: 36px;
@@ -1588,6 +1543,9 @@
 .dash-preview[data-section='guru'] img {
   aspect-ratio: 1;
   max-width: 180px;
+}
+.dash-preview[data-section='fasilitas'] img {
+  aspect-ratio: 1.65;
 }
 .dash-rows .dash-row-link img.dash-teacher-thumb {
   height: 62px;

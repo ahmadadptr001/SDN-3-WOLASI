@@ -165,14 +165,9 @@ export async function changeApplication(
 }
 
 export async function admissionSummary(db: Database) {
-  const [pending, period, pinRequests] = await Promise.all([
+  const [pending, period] = await Promise.all([
     db.from('wolasi_applications').select('id', { count: 'exact', head: true }).eq('status', 'submitted'),
     db.from('wolasi_ppdb_periods').select('id').eq('enabled', true).maybeSingle(),
-    db
-      .from('wolasi_ppdb_recoveries')
-      .select('id', { count: 'exact', head: true })
-      .eq('state', 'pending')
-      .gt('expires_at', new Date().toISOString()),
   ])
-  return { pending: pending.count ?? 0, recoveries: pinRequests.count ?? 0, active: Boolean(period.data) }
+  return { pending: pending.count ?? 0, active: Boolean(period.data) }
 }

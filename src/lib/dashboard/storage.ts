@@ -63,9 +63,16 @@ export async function savePhotoFile(db: Database, file: File, teacher = false) {
   }
   return saveFile(db, encoded, false)
 }
-export async function savePhoto(db: Database, file: File, teacherName?: string) {
-  const image = await savePhotoFile(db, file, !!teacherName)
-  const title =
+type ContentPhoto = {
+  section: 'guru' | 'fasilitas'
+  label: string
+  illustration: boolean
+}
+
+export async function savePhoto(db: Database, file: File, content?: ContentPhoto) {
+  const teacher = content?.section === 'guru'
+  const image = await savePhotoFile(db, file, teacher)
+  const filename =
     file.name
       .split(/[\\/]/)
       .pop()
@@ -74,15 +81,16 @@ export async function savePhoto(db: Database, file: File, teacherName?: string) 
       .replace(/[<>\x00-\x1F]/g, '')
       .trim()
       .slice(0, 150) || 'Gambar sekolah'
+  const title = content ? ('Foto ' + content.label).slice(0, 160) : filename
   const result = await db
     .from('wolasi_gallery')
     .insert({
       image,
-      title: teacherName ? 'Foto ' + teacherName : title,
-      category: teacherName ? 'Guru dan staf' : 'Sekolah',
-      alt: teacherName ? 'Potret ' + teacherName : title,
+      title,
+      category: teacher ? 'Guru dan staf' : content ? 'Fasilitas' : 'Sekolah',
+      alt: teacher ? 'Potret ' + content.label : title,
       position: 100,
-      is_illustration: false,
+      is_illustration: content?.illustration ?? false,
       published: false,
     })
     .select('*')

@@ -5,7 +5,6 @@ import Link from '@/components/site-link'
 import Image from './media-sources'
 import { ElasticDrawer, type DrawerControl } from '@/components/elastic-drawer'
 import {
-  Bell,
   BookOpen,
   Building2,
   CalendarCheck2,
@@ -63,8 +62,6 @@ type Props = {
   name: string
   logo: string | null
   unread: number
-  pendingAdmissions?: number
-  pendingRecoveries?: number
   children: ReactNode
   detail?: boolean
 }
@@ -76,67 +73,7 @@ function revealCurrentLink(nav?: HTMLElement | null) {
   if (offset > 0) nav.scrollTop += offset + 16
 }
 
-function Notifications({
-  unread,
-  pendingAdmissions,
-  pendingRecoveries,
-}: Required<Pick<Props, 'unread' | 'pendingAdmissions' | 'pendingRecoveries'>>) {
-  const pending = unread + pendingAdmissions + pendingRecoveries
-  return (
-    <details className="dash-pop dash-alerts">
-      <summary className="dash-icon dash-unread" title="Pemberitahuan">
-        <span className="sr-only">Pemberitahuan, {pending} perlu ditangani</span>
-        <Bell size={21} aria-hidden />
-        {pending > 0 && <i />}
-      </summary>
-      <div>
-        <strong>Pemberitahuan</strong>
-        {pendingRecoveries > 0 && (
-          <Link href="/dashboard/ppdb#pemulihan-pin" prefetch={false}>
-            <KeyRound size={18} />
-            <span>
-              Pemulihan PIN PPDB
-              <small>{pendingRecoveries} permintaan menunggu konfirmasi</small>
-            </span>
-            <ChevronRight size={15} />
-          </Link>
-        )}
-        <Link href="/dashboard/pesan" prefetch={false}>
-          <Mail size={18} />
-          <span>
-            Kotak pesan
-            <small>{unread ? unread + ' pesan perlu ditanggapi' : 'Semua pesan sudah ditangani'}</small>
-          </span>
-          <ChevronRight size={15} />
-        </Link>
-        <Link href="/dashboard/ppdb" prefetch={false}>
-          <CalendarCheck2 size={18} />
-          <span>
-            Penerimaan murid
-            <small>
-              {pendingAdmissions
-                ? pendingAdmissions + ' pengajuan perlu diverifikasi'
-                : 'Tidak ada berkas yang menunggu verifikasi'}
-            </small>
-          </span>
-          <ChevronRight size={15} />
-        </Link>
-      </div>
-    </details>
-  )
-}
-
-export function DashboardShell({
-  section,
-  member,
-  name,
-  logo,
-  unread,
-  pendingAdmissions = 0,
-  pendingRecoveries = 0,
-  children,
-  detail,
-}: Props) {
+export function DashboardShell({ section, member, name, logo, unread, children, detail }: Props) {
   const drawer = useRef<DrawerControl>(null)
   const shell = useRef<HTMLDivElement>(null)
   const [notice, setNotice] = useState('')
@@ -241,8 +178,6 @@ export function DashboardShell({
                 <span className="dash-group-label">{g.label}</span>
                 {available.map((key) => {
                   const Icon = icons[key]
-                  const count =
-                    key === 'pesan' ? unread : key === 'ppdb' ? pendingAdmissions + pendingRecoveries : 0
                   return (
                     <Link
                       key={key}
@@ -252,9 +187,9 @@ export function DashboardShell({
                     >
                       <Icon size={19} aria-hidden />
                       {sections[key]}
-                      {count > 0 && (
-                        <span className="dash-badge" title={count + ' perlu ditangani'}>
-                          {count > 99 ? '99+' : count}
+                      {key === 'pesan' && unread > 0 && (
+                        <span className="dash-badge" title={unread + ' pesan belum ditangani'}>
+                          {unread > 99 ? '99+' : unread}
                         </span>
                       )}
                     </Link>
@@ -325,23 +260,16 @@ export function DashboardShell({
           </nav>
           <div className="dash-controls">
             {!member.change_password && (
-              <>
-                <Link
-                  href="/dashboard/pesan"
-                  prefetch={false}
-                  className="dash-icon dash-unread"
-                  aria-label={'Kotak pesan, ' + unread + ' belum ditangani'}
-                  title="Kotak pesan"
-                >
-                  <Mail size={21} />
-                  {unread > 0 && <i />}
-                </Link>
-                <Notifications
-                  unread={unread}
-                  pendingAdmissions={pendingAdmissions}
-                  pendingRecoveries={pendingRecoveries}
-                />
-              </>
+              <Link
+                href="/dashboard/pesan"
+                prefetch={false}
+                className="dash-icon dash-unread"
+                aria-label={'Kotak pesan, ' + unread + ' belum ditangani'}
+                title="Kotak pesan"
+              >
+                <Mail size={21} />
+                {unread > 0 && <i />}
+              </Link>
             )}
             <details className="dash-pop dash-user">
               <summary aria-controls="menu-akun">
@@ -400,7 +328,7 @@ export function DashboardShell({
           {notice && (
             <div className="dash-flash">
               <Feedback outcome={{ message: notice, status: 200, ok: true }} />
-              <button aria-label="Tutup pemberitahuan" onClick={() => setNotice('')}>
+              <button aria-label="Tutup pesan status" onClick={() => setNotice('')}>
                 <X size={16} />
               </button>
             </div>
