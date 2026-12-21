@@ -105,6 +105,18 @@ test('perayap menerima URL bersih dan identitas halaman yang sama di HTML awal',
   }
 })
 
+test('perayap mendapat 404 tanpa kartu untuk tautan detail yang tidak ditemukan', async ({ request }) => {
+  for (const group of ['berita', 'karya', 'fasilitas']) {
+    const res = await request.get('/' + group + '/tidak-dikenal', {
+      headers: { 'User-Agent': 'WhatsApp/2.24' },
+    })
+    expect(res.status(), group).toBe(404)
+    const html = await res.text()
+    expect(html).toContain('noindex')
+    expect(html).not.toMatch(/(?:property="og:|name="twitter:)/)
+  }
+})
+
 test('pencarian dan halaman privat tidak menjadi sumber gambar atau metadata sosial', async ({
   request,
   page,

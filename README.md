@@ -78,7 +78,7 @@ Kosongkan baris yang belum diperlukan. Jalankan ulang server setelah mengubah ko
 | `WOLASI_ADMIN_EMAIL` | Saat membuat admin pertama, isi email pengelola sekolah yang belum terdaftar di Supabase Auth. |
 | `WOLASI_ADMIN_PASSWORD` | Saat membuat admin pertama, gunakan kata sandi unik. Disarankan minimal 12 karakter dengan batas 72 byte. |
 | `SUPABASE_ACCESS_TOKEN` | Hanya untuk pengelolaan manual melalui Management API. Kosongkan bila mengikuti langkah SQL Editor di bawah. Aplikasi tidak memakai token ini. |
-| `WOLASI_SITE_URL` | Saat situs diterbitkan, isi domain HTTPS tanpa jalur, misalnya `https://sekolah.example.org`. Digunakan untuk tautan pemulihan dan peta situs. Jika kosong, aplikasi dapat memakai domain produksi Vercel. |
+| `WOLASI_SITE_URL` | Sebelum build produksi, isi domain HTTPS tanpa jalur, misalnya `https://sekolah.example.org`. Digunakan untuk tautan pemulihan, peta situs, URL kanonis, dan gambar Open Graph. Jika kosong, aplikasi dapat memakai domain produksi Vercel. |
 | `RESEND_API_KEY` | Kunci pengiriman [Resend](https://resend.com/api-keys) bila panitia ingin mengirim email pemulihan otomatis. |
 | `PPDB_EMAIL_FROM` | Alamat email pengirim dari [domain terverifikasi](https://resend.com/docs/dashboard/domains/introduction). Isi bersama `RESEND_API_KEY`. |
 | `VALHALLA_ROUTE_URL` | Alamat HTTPS layanan perutean sendiri hingga jalur `/route`. Jika kosong, aplikasi memakai server demo Valhalla. |
@@ -140,6 +140,16 @@ Perintah pertama memeriksa NPSN `40402013`, konten publik, dan pembatasan akses 
 | Halaman sekolah | [Beranda](http://localhost:3000) · [Karya](http://localhost:3000/karya) · [Galeri](http://localhost:3000/galeri) · [Petunjuk arah](http://localhost:3000/petunjuk-arah) |
 | Layanan keluarga | [Informasi PPDB](http://localhost:3000/ppdb) · [Daftar online](http://localhost:3000/ppdb/daftar) · [Cek status](http://localhost:3000/ppdb/status) |
 | Pengelola sekolah | [Masuk pengelola](http://localhost:3000/login) · [Dashboard](http://localhost:3000/dashboard) · [Penerimaan murid](http://localhost:3000/dashboard/ppdb) |
+
+## Pratinjau tautan
+
+Ketika tautan publik dibagikan di WhatsApp, Facebook, atau X, situs menyediakan judul, ringkasan, dan gambar JPEG berukuran 1200 × 630 piksel untuk halaman tersebut.
+
+<img src="docs/pratinjau-tautan.jpg" alt="Pratinjau beranda SD Negeri 3 Wolasi dengan ilustrasi upacara bendera dan semboyan Belajar, Berkarya, Berprestasi" width="600">
+
+- **Beranda** memakai gambar pertama di tayangan foto. Ubah urutannya di dashboard untuk mengganti gambar pratinjau.
+- **Berita, Karya, dan Fasilitas** memakai judul dan gambar dari masing-masing konten yang diterbitkan. Halaman pengelola, status pendaftaran, dan pemulihan PIN tidak memiliki kartu publik.
+- **Cek hasilnya** dengan membuka [kartu beranda](http://localhost:3000/og/beranda.jpg) atau [kartu PPDB](http://localhost:3000/og/ppdb.jpg) saat server lokal berjalan. Saat menerbitkan situs, pastikan `WOLASI_SITE_URL` atau `VERCEL_PROJECT_PRODUCTION_URL` mengarah ke domain yang dapat diakses publik.
 
 ## Bantuan untuk pengunjung
 
@@ -214,6 +224,7 @@ Gunakan domain publik HTTPS dan nonaktifkan pelacakan klik email pemulihan. Saat
 | `npm run db:check` | Koneksi baca ke Supabase dan pembatasan akses tabel privat. |
 | `npm run build` | Build produksi dan pembuatan halaman statis. |
 | `npm run test:e2e` | Sesudah build, Playwright menjalankan aplikasi sementara pada port 3214 dan memeriksa tampilan, aksesibilitas, serta interaksi di Chrome. |
+| `npm run test:e2e -- tests/open-graph.spec.ts` | Periksa metadata Open Graph dan X, URL kanonis, gambar pada peta situs, serta pengecualian halaman privat. |
 | `npm start` | Menjalankan hasil build produksi. Hentikan `npm run dev` terlebih dahulu bila menggunakan port yang sama. |
 
 <details>

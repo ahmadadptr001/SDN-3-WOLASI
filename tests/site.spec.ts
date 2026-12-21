@@ -505,6 +505,22 @@ async function holdRequest(page: Page, matches: (url: URL) => boolean) {
   return resume
 }
 
+test('indikator tetap tampil saat tautan berita menunggu hasil pemeriksaan alamat', async ({ page }) => {
+  const resume = await holdRequest(page, (url) => url.pathname.startsWith('/berita/'))
+  const screen = page.locator('body > #page-loading')
+  try {
+    await page.goto('/berita')
+    await expect(screen).toBeHidden()
+    await page.locator('.latest-headline').click()
+    await expect(screen).toBeVisible()
+    await expect(screen).toHaveCSS('opacity', '1')
+  } finally {
+    resume()
+  }
+  await expect(page.locator('.article-page h1')).toBeVisible()
+  await expect(screen).toBeHidden()
+})
+
 test('loading tetap di tengah layar ketika sidebar menutup sampai halaman PPDB siap', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })

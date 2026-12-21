@@ -81,6 +81,12 @@ Gunakan [contoh sampul halaman](docs/sampul-halaman.jpg) sebagai acuan. Pertahan
 - Sediakan pilihan cepat serta masukan teks. Tampilkan pesan pengunjung lebih dulu, indikator mengetik, lalu jawaban singkat dengan tautan ke halaman terkait. Hormati pengaturan pengurangan gerak. Batalkan balasan saat chat dihapus atau ditutup.
 - Gunakan data sekolah yang dipublikasikan dan jadwal PPDB yang aktif. Cocokkan pertanyaan di peramban. Jangan mengirim teks percakapan atau menyimpan riwayat setelah chat ditutup. Arahkan pengajuan pribadi ke **Cek status** dan pertanyaan lain yang belum terjawab ke kontak sekolah.
 
+### Pratinjau tautan publik
+
+- Sediakan judul, ringkasan, URL kanonis, serta gambar Open Graph dan kartu besar X untuk setiap halaman dalam peta situs. Pastikan perayap media sosial dapat membacanya di bagian `<head>` tanpa menjalankan JavaScript.
+- Gunakan gambar JPEG 1200 × 630 piksel dengan identitas sekolah dan teks alternatif. Beranda memakai gambar pertama di tayangan foto. Detail berita, karya, dan fasilitas memakai sampul konten yang diterbitkan. Batasi judul pada gambar hingga empat baris agar keterangan tetap terbaca.
+- Saat identitas sekolah atau isi kartu berubah, perbarui versi URL gambar. Jangan menyertakan parameter pencarian, koordinat pengunjung, atau data pendaftar. Tolak permintaan gambar untuk halaman privat dan konten yang belum terbit.
+
 ## 4. Dasar informasi
 
 - [Referensi satuan pendidikan](https://referensi.data.kemendikdasmen.go.id/satpen/detail/40402013) mengidentifikasi **SD Negeri 3 Wolasi**, NPSN **40402013**, sekolah dasar negeri di bawah pemerintah daerah, Jl. Poros Kendari–Punggaluku, RT 3/RW 3, Desa Aoma, Kec. Wolasi, Kab. Konawe Selatan, Sulawesi Tenggara 93878. Akreditasi B, lahan 7.456 m², listrik PLN, surel sdn3wolasikonsel@gmail.com, dan titik referensi −4.1743, 122.5120.

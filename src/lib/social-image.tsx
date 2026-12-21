@@ -13,7 +13,7 @@ import type { Site } from './schema'
 const { width, height } = cardSize
 // Fokus horizontal foto bawaan. Unggahan sekolah memakai bagian tengah gambar.
 const focalPoint: Record<string, number> = {
-  upacara: 0.445,
+  upacara: 0.47,
   sekolah: 0.58,
   bergabung: 0.69,
   'karya-puisi': 0.34,
@@ -88,10 +88,12 @@ export async function renderSocialImage(site: Site, card: SocialCard) {
   ])
   const home = !!card.home
   const title = clean(card.title) || clean(school.name)
-  const fontSize = title.length <= 18 ? 83 : title.length <= 30 ? 66 : title.length <= 54 ? 55 : 46
+  const longest = Math.max(...title.split(' ').map((word) => word.length))
+  const fontSize =
+    longest > 15 ? 45 : title.length <= 18 ? 83 : title.length <= 30 ? 66 : title.length <= 54 ? 55 : 46
   const caption = clean(card.caption || school.tagline)
   const split = / kelas i$/i.test(title) ? title.length - ' kelas I'.length : title.lastIndexOf(' ')
-  const accent = home ? title.length <= 20 : !card.label
+  const accent = home ? title.length <= 20 && split <= 12 : !card.label
   const layer = new ImageResponse(
     <div
       style={{
@@ -120,7 +122,7 @@ export async function renderSocialImage(site: Site, card: SocialCard) {
                 <stop offset="100%" stopColor="#fffdfb" stopOpacity="0" />
               </linearGradient>
             </defs>
-            <rect width="680" height="630" fill="url(#paper)" />
+            <rect width="654" height="630" fill="url(#paper)" />
             <path d="M0 600 Q410 580 659 630 H0Z" fill="#fffdfb" />
           </g>
         ) : (
@@ -150,6 +152,7 @@ export async function renderSocialImage(site: Site, card: SocialCard) {
               letterSpacing: -1,
               fontWeight: 800,
               width: 435,
+              display: 'block',
               lineClamp: 2,
               wordBreak: 'break-word',
             }}
@@ -183,7 +186,9 @@ export async function renderSocialImage(site: Site, card: SocialCard) {
             }}
           >
             <span style={{ width: 40, height: 5, backgroundColor: red, marginRight: 13 }} />
-            <span style={{ width: 490, lineClamp: 1, wordBreak: 'break-word' }}>{clean(card.label)}</span>
+            <span style={{ width: 490, display: 'block', lineClamp: 1, wordBreak: 'break-word' }}>
+              {clean(card.label)}
+            </span>
           </div>
         )}
         {accent && split > 0 ? (
@@ -207,8 +212,9 @@ export async function renderSocialImage(site: Site, card: SocialCard) {
               fontWeight: 800,
               lineHeight: 1.12,
               letterSpacing: '-0.044em',
+              display: 'block',
               lineClamp: 4,
-              textWrap: 'balance',
+              textWrap: title.length > 30 && title.length < 75 ? 'balance' : 'wrap',
               wordBreak: 'break-word',
             }}
           >
@@ -226,6 +232,7 @@ export async function renderSocialImage(site: Site, card: SocialCard) {
           color: '#425068',
           lineHeight: 1.2,
           letterSpacing: -0.6,
+          display: 'block',
           lineClamp: 2,
           wordBreak: 'break-word',
         }}

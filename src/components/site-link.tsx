@@ -4,7 +4,8 @@ import NextLink, { useLinkStatus } from 'next/link'
 import type { ComponentProps } from 'react'
 import { LoadingSignal } from '@/components/loading-signal'
 
-// Tautan tanpa pramuat bisa menunggu respons sebelum loading.tsx tersedia.
+// Detail berita, karya, dan fasilitas harus memeriksa slug sebelum mengirim status HTTP.
+// Tampilkan indikator lewat tautan agar loading.tsx di induk tidak memulai respons 200 lebih dulu.
 function PendingNavigation() {
   const { pending } = useLinkStatus()
   return pending ? <LoadingSignal /> : null
