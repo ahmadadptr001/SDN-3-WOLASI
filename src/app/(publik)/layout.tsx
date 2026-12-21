@@ -4,6 +4,7 @@ import { CelebrationCursor } from '@/components/celebration-cursor'
 import { Footer } from '@/components/footer'
 import { pageContent } from '@/lib/pages'
 import { getSite } from '@/lib/supabase'
+import './visitor-tools.css'
 
 export const revalidate = 180
 

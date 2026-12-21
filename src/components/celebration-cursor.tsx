@@ -120,7 +120,9 @@ function attachCelebration() {
     e.pointerType === 'mouse' &&
     !(
       e.target instanceof Element &&
-      e.target.closest('form, input, textarea, select, [contenteditable], dialog, .directions')
+      e.target.closest(
+        'form, input, textarea, select, [contenteditable], dialog, .directions, .visitor-dock, .cookie-settings, .footer-chat',
+      )
     )
   const move = (e: PointerEvent) => {
     if (e.buttons || !allowed(e)) {

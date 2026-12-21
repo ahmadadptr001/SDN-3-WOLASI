@@ -3,7 +3,8 @@ import { pageContent } from '@/lib/pages'
 import { getSite } from '@/lib/supabase'
 import { dateText } from '@/lib/format'
 
-import { Eyebrow, More, PageBody, PageHead, Reference } from '@/components/shared'
+import { Eyebrow, More, PageBody, Reference } from '@/components/shared'
+import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
   return publicMetadata('akreditasi', 'Akreditasi Sekolah')
@@ -16,6 +17,7 @@ export default async function Accreditation() {
   return (
     <>
       <PageHead
+        variant="akreditasi"
         accreditation={{ rating: school.accreditation, year: school.accreditation_year }}
         title="Akreditasi"
         accent="Sekolah"

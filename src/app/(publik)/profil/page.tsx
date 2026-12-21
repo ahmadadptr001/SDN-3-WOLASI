@@ -5,7 +5,8 @@ import { ChevronRight } from 'lucide-react'
 import { getSite } from '@/lib/supabase'
 import { grade, sum } from '@/lib/format'
 
-import { ContactCallout, Eyebrow, PageBody, PageHead, Source, Reference } from '@/components/shared'
+import { ContactCallout, Eyebrow, PageBody, Source, Reference } from '@/components/shared'
+import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
   return publicMetadata('profil', 'Profil Sekolah')
@@ -29,7 +30,7 @@ export default async function Profile() {
   ]
   return (
     <>
-      <PageHead title="Profil" accent="Sekolah" lead={s.intro} image={content.image} />
+      <PageHead variant="profil" title="Profil" accent="Sekolah" lead={s.intro} image={content.image} />
       <PageBody>
         <section className="two-col profile-details">
           <div>

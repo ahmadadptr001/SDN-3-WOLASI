@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation'
 import Link from '@/components/site-link'
 import { ChevronRight } from 'lucide-react'
 import { getSite } from '@/lib/supabase'
-import { Eyebrow, PageBody, PageHead, Source, More } from '@/components/shared'
+import { Eyebrow, PageBody, Source, More } from '@/components/shared'
+import { PageHead } from '@/components/page-head'
 
 export async function generateStaticParams() {
   const { facilities } = await getSite()
@@ -26,6 +27,7 @@ export default async function Facility(props: Props) {
   return (
     <>
       <PageHead
+        variant="ruang"
         title={item.title}
         lead={item.intro}
         image={item.image}

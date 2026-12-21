@@ -141,6 +141,17 @@ Perintah pertama memeriksa NPSN `40402013`, konten publik, dan pembatasan akses 
 | Layanan keluarga | [Informasi PPDB](http://localhost:3000/ppdb) · [Daftar online](http://localhost:3000/ppdb/daftar) · [Cek status](http://localhost:3000/ppdb/status) |
 | Pengelola sekolah | [Masuk pengelola](http://localhost:3000/login) · [Dashboard](http://localhost:3000/dashboard) · [Penerimaan murid](http://localhost:3000/dashboard/ppdb) |
 
+## Bantuan untuk pengunjung
+
+[Lihat demo pilihan cookie dan percakapan dengan Wola](docs/wola.mp4) · MP4, 16 detik
+
+Tombol bergambar burung hantu **Wola** tersedia di kanan bawah setelah pengunjung memilih cookie. Di halaman Petunjuk Arah, pendaftaran, status, dan pemulihan PIN, buka chat lewat kaki halaman. Pilih topik atau ketik pertanyaan seperti *Kapan PPDB dibuka?* dan *Apa syarat jalur afirmasi?*
+
+- Wola, asisten virtual sekolah, mencocokkan pertanyaan dengan daftar jawaban di peramban. Saat chat dibuka, `GET /api/bantuan` memuat informasi sekolah yang dipublikasikan dan ketentuan periode PPDB. Fitur ini tidak memerlukan kunci API tambahan.
+- Pertanyaan tidak dikirim ke server. Riwayat hilang saat chat ditutup. Gunakan **Cek status** untuk data pengajuan keluarga. Untuk pertanyaan yang belum terjawab, tersedia tautan ke formulir sekolah.
+- Buka **Pengaturan cookie** di kaki halaman untuk mengubah pilihan. **Terima semua** mengizinkan cookie `wolasi-galeri` untuk mengingat kategori yang Anda pilih di Galeri hingga 30 hari. **Tolak semua** dan **Lewati** menghapus cookie itu. Cookie sesi pengelola dan keluarga tetap berfungsi.
+- Peramban menyimpan persetujuan atau penolakan selama 180 hari dalam penyimpanan lokal. **Lewati** berlaku selama tab terbuka. Galeri tetap bisa difilter jika peramban memblokir penyimpanan.
+
 ## Hak akses
 
 Ada dua peran di dashboard. Wali memakai nomor pendaftaran dan PIN untuk membuka pengajuan miliknya. Pengunjung dapat membaca informasi yang diterbitkan tanpa membuat akun.
@@ -159,6 +170,7 @@ Ada dua peran di dashboard. Wali memakai nomor pendaftaran dan PIN untuk membuka
 Masuk lewat **Masuk Pengelola** di kaki halaman. Gunakan [menu akun](docs/menu-akun.png) di kanan atas untuk mengubah profil, mengganti kata sandi, membuka situs, atau keluar.
 
 - **[Beranda](http://localhost:3000/dashboard/beranda)** mengatur judul, urutan satu hingga enam foto, jeda 2–30 detik, dan pratinjau. Satu foto tetap diam. Pengaturan pengurangan gerak perangkat menghentikan pergantian otomatis.
+- **[Isi halaman](http://localhost:3000/dashboard/halaman)** mengatur foto pembuka dan pengantar tiap menu. [Bandingkan tampilan sampul](docs/sampul-halaman.jpg) untuk memilih foto yang sesuai. Profil memakai panorama lebar. Galeri menyandingkan sampul dengan hingga tiga foto yang sudah terbit. Berita otomatis menautkan publikasi terbaru.
 - **[Sambutan](http://localhost:3000/dashboard/sambutan)** mengatur nama, foto, naskah, dan visibilitas sambutan kepala sekolah.
 - **[Fasilitas](http://localhost:3000/dashboard/fasilitas)** menerima foto dari perangkat atau pustaka. Seret foto ke formulir atau pilih **Edit gambar** pada foto yang sudah ada. Di [editor foto fasilitas](docs/editor-fasilitas.png), rasio **Kartu** mengikuti tampilan daftar fasilitas. Geser, perbesar, atau putar gambar, lalu tekan **Gunakan gambar** dan **Simpan perubahan**. Hasil potongan disimpan terpisah agar gambar sumber tetap bisa digunakan di tempat lain.
 - **[Guru dan staf](http://localhost:3000/dashboard/guru)** menerima satu foto JPG, PNG, atau WebP hingga 4 MB. Seret foto ke formulir, pilih dari perangkat, atau tekan **Edit foto** pada foto yang sudah ada. Geser, perbesar atau putar foto di bingkai persegi. Tekan **Gunakan foto** lalu **Simpan perubahan**. Potongan profil disimpan terpisah dari media sumber.

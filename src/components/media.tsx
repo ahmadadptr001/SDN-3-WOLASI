@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, X, Expand } from 'lucide-react'
 import Image from '@/components/site-image'
 import { photo } from '@/lib/format'
+import { rememberGallery, useSavedGallery } from '@/lib/visitor-preferences'
 import { useSwipe } from './use-swipe'
 import type { Photo } from '@/lib/schema'
 
@@ -61,10 +62,14 @@ export function Dialog({
 }
 
 export function Gallery({ gallery }: { gallery: Photo[] }) {
-  const [category, setCategory] = useState('Semua')
+  const [selection, setSelection] = useState<string>()
   const [current, setCurrent] = useState<number | null>(null)
   const categories = ['Semua', ...new Set(gallery.map((p) => p.category))]
+  const saved = useSavedGallery()
+  const category = selection ?? (categories.includes(saved) ? saved : 'Semua')
   const visible = gallery.filter((p) => category === 'Semua' || category === p.category)
+  // Perkirakan gambar teratas setiap kolom masonry pada layar lebar.
+  const perColumn = Math.ceil(visible.length / 3)
   const item = current === null ? null : visible[current]
   const step = (n: number) =>
     setCurrent((i) => (i === null ? null : (i + n + visible.length) % visible.length))
@@ -72,7 +77,14 @@ export function Gallery({ gallery }: { gallery: Photo[] }) {
     <>
       <div className="pills" role="group" aria-label="Kategori galeri">
         {categories.map((c) => (
-          <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>
+          <button
+            key={c}
+            aria-pressed={category === c}
+            onClick={() => {
+              setSelection(c)
+              rememberGallery(c)
+            }}
+          >
             {c}
           </button>
         ))}
@@ -89,6 +101,7 @@ export function Gallery({ gallery }: { gallery: Photo[] }) {
             <Image
               src={photo(p.image)}
               alt={p.alt}
+              loading={i % perColumn === 0 ? 'eager' : 'lazy'}
               width={portraitSamples.has(p.image) ? 933 : 1400}
               height={portraitSamples.has(p.image) ? 1400 : 933}
               sizes={

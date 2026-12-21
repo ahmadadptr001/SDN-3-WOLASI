@@ -1,7 +1,8 @@
 import { publicMetadata } from '@/lib/metadata'
 import { pageContent } from '@/lib/pages'
 import { getSite } from '@/lib/supabase'
-import { PageHead, PageBody } from '@/components/shared'
+import { PageBody } from '@/components/shared'
+import { PageHead } from '@/components/page-head'
 import { Works } from '@/components/works'
 import './works.css'
 
@@ -13,7 +14,7 @@ export default async function WorksPage() {
   const content = pageContent(pages, 'karya')
   return (
     <>
-      <PageHead title="Ruang" accent="Karya" image={content.image} lead={content.lead} />
+      <PageHead variant="karya" title="Ruang" accent="Karya" image={content.image} lead={content.lead} />
       <PageBody className="work-page">
         <section aria-label="Koleksi karya">
           <Works

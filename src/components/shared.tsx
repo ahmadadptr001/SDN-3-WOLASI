@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import Image from '@/components/site-image'
 import Link from '@/components/site-link'
 import { ExternalLink, ChevronRight } from 'lucide-react'
-import { AccreditationSeal } from './accreditation'
 import { sum, photo } from '@/lib/format'
 import type { School } from '@/lib/schema'
 import { pageContent } from '@/lib/pages'
@@ -86,60 +85,6 @@ export function AdmissionBanner({ image, caption }: { image: string; caption: st
   )
 }
 
-export function PageHead({
-  title,
-  accent,
-  lead,
-  image,
-  parent,
-  children,
-  accreditation,
-}: {
-  title: string
-  accent?: string
-  lead: string
-  image: string
-  parent?: [string, string]
-  children?: ReactNode
-  accreditation?: { rating: string; year: number }
-}) {
-  return (
-    <section className={'page-head page-head-' + image}>
-      <div className="wrap page-banner">
-        <div className="page-image">
-          <Image preload src={photo(image)} alt="" fill quality={85} sizes="(max-width:740px) 100vw, 58vw" />
-        </div>
-        {accreditation && <AccreditationSeal {...accreditation} linked={false} />}
-        <div className="page-intro">
-          <nav className="breadcrumb" aria-label="Jejak halaman">
-            <Link href="/">Beranda</Link>
-            <ChevronRight />
-            {parent && (
-              <>
-                <Link href={parent[1]}>{parent[0]}</Link>
-                <ChevronRight />
-              </>
-            )}
-            <span aria-current="page">
-              {title} {accent}
-            </span>
-          </nav>
-          <h1>
-            {title}
-            {accent && (
-              <>
-                {' '}
-                <span>{accent}</span>
-              </>
-            )}
-          </h1>
-          <p>{lead}</p>
-          {children}
-        </div>
-      </div>
-    </section>
-  )
-}
 export function PageBody({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={'wrap page-body ' + className}>{children}</div>
 }

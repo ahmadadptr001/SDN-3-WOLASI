@@ -6,7 +6,8 @@ import { getSite, getSupabase } from '@/lib/supabase'
 import { SocialLinks } from '@/components/footer'
 import { ContactForm, CopyEmail } from '@/components/contact-form'
 import { tel } from '@/lib/format'
-import { PageBody, PageHead, Reference } from '@/components/shared'
+import { PageBody, Reference } from '@/components/shared'
+import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
   return publicMetadata('kontak', 'Kontak & Lokasi')
@@ -20,14 +21,22 @@ export default async function Contact({
   const { school: s, connected, pages } = await getSite()
   const content = pageContent(pages, 'kontak')
   const sources = pageContent(pages, 'sumber')
-  const ppdb = (await searchParams).topik === 'ppdb'
+  const { topik, status } = await searchParams
+  const ppdb = topik === 'ppdb'
   return (
     <>
-      <PageHead title="Hubungi" accent="Sekolah" image={content.image} lead={content.lead}>
-        <Link className="btn primary" href="/petunjuk-arah">
-          <Navigation size={17} />
-          Petunjuk Arah
-        </Link>
+      <PageHead variant="kontak" title="Hubungi" accent="Sekolah" image={content.image} lead={content.lead}>
+        <div className="contact-shortcuts">
+          <Link className="btn primary" href="/petunjuk-arah">
+            <Navigation size={17} />
+            Petunjuk Arah
+          </Link>
+          {status !== 'diterima' && (
+            <a href="#pesan" className="btn secondary">
+              Kirim pertanyaan
+            </a>
+          )}
+        </div>
       </PageHead>
       <PageBody>
         <div className="contact-grid">
@@ -63,7 +72,7 @@ export default async function Contact({
             <SocialLinks links={content.social} />
             <Reference href={sources.school}>Kontak di Sekolah Kita</Reference>
           </section>
-          {(await searchParams).status === 'diterima' ? (
+          {status === 'diterima' ? (
             <section id="pesan" className="success">
               <h2>Pesan telah diterima</h2>
               <p>Terima kasih sudah menghubungi sekolah.</p>

@@ -75,6 +75,17 @@ for (const width of [320, 360, 768, 1280, 1440]) {
       })
       const data = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - window.innerWidth,
+        clipped: [...document.querySelectorAll('.page-intro, .head-berita .page-art, .latest-headline')]
+          .filter((el) => {
+            const box = el.getBoundingClientRect()
+            const banner = el.closest('.page-banner')!.getBoundingClientRect()
+            return (
+              box.left < banner.left - 1 ||
+              box.right > banner.right + 1 ||
+              el.scrollWidth > el.clientWidth + 1
+            )
+          })
+          .map((el) => el.className),
         links: Array.from(document.links)
           .filter((a) => a.origin === location.origin && !a.getAttribute('href')?.startsWith('#'))
           .map((a) => a.pathname),
@@ -86,6 +97,7 @@ for (const width of [320, 360, 768, 1280, 1440]) {
           .map((i) => i.className),
       }))
       expect(data.overflow, path).toBeLessThanOrEqual(1)
+      expect(data.clipped, path).toEqual([])
       expect(data.broken, path).toEqual([])
       expect(data.missing, path).toEqual([])
       data.links.filter((l) => !paths.includes(l)).forEach((l) => badLinks.add(l))
@@ -151,11 +163,38 @@ test('menu ponsel, filter, galeri keyboard dan pencarian', async ({ page }) => {
   await expect(page.getByText('Kembali ke tautan cepat')).toBeVisible()
 })
 
+test('sampul publik memakai foto berbeda dan tautan langsung yang sesuai isi halaman', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 })
+  await page.goto('/galeri')
+  const album = page.locator('.album-prints img')
+  await expect(album.first()).toBeVisible()
+  const sources = await album.evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src')))
+  expect(sources.length).toBeGreaterThan(1)
+  expect(new Set(sources).size).toBe(sources.length)
+  await page.goto('/guru')
+  const shortcut = page.locator('.page-intro .more')
+  const section = (await page.locator('#direktori').count()) ? '#direktori' : '#peran'
+  await expect(shortcut).toHaveAttribute('href', section)
+  await shortcut.click()
+  await expect(page.locator(section + ' h2')).toBeInViewport()
+  await page.goto('/kontak')
+  await page.getByRole('link', { name: 'Kirim pertanyaan', exact: true }).click()
+  await expect(page.locator('#pesan h2')).toBeInViewport()
+  await page.goto('/kontak?status=diterima')
+  await expect(page.locator('.contact-shortcuts a[href="#pesan"]')).toHaveCount(0)
+  await page.goto('/berita')
+  const latest = page.locator('.latest-headline')
+  const href = await page.locator('.cards .card').first().getAttribute('href')
+  await expect(latest).toHaveAttribute('href', href!)
+  await latest.click()
+  await expect(page).toHaveURL(href!)
+})
+
 test('berita, filter, detail dan navigasi kembali', async ({ page }) => {
   await page.goto('/berita')
   await page.getByRole('button', { name: 'Arsip' }).click()
   await expect(page.locator('.card')).toHaveCount(1)
-  await page.getByRole('button', { name: 'Semua' }).click()
+  await page.getByRole('button', { name: 'Semua', exact: true }).click()
   await page.getByLabel('Cari berita').fill('literasi')
   await expect(page.locator('.card')).toHaveCount(1)
   await page.locator('.card').click()

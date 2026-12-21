@@ -1,6 +1,7 @@
 import { publicMetadata } from '@/lib/metadata'
 import { pageContent } from '@/lib/pages'
-import { ContactCallout, Eyebrow, PageBody, PageHead, More, Reference } from '@/components/shared'
+import { ContactCallout, Eyebrow, PageBody, More, Reference } from '@/components/shared'
+import { PageHead } from '@/components/page-head'
 import { getSite } from '@/lib/supabase'
 
 export function generateMetadata() {
@@ -14,6 +15,7 @@ export default async function History() {
   return (
     <>
       <PageHead
+        variant="sejarah"
         title="Sejarah"
         accent="Sekolah"
         lead={content.lead}

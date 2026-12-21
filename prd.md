@@ -59,6 +59,28 @@ Satu situs publik untuk orang tua, calon murid, warga sekolah, dan masyarakat De
 | `/kebijakan-privasi`, `/syarat-ketentuan` | Mengecek penggunaan data, batasan informasi, dan saluran koreksi. |
 | Halaman tidak ditemukan | Tampilkan kembali ke beranda dan pencarian. Slug tidak dikenal mengembalikan 404. |
 
+### Tampilan pembuka halaman publik
+
+Gunakan [contoh sampul halaman](docs/sampul-halaman.jpg) sebagai acuan. Pertahankan navigasi, jenis huruf, dan aksen merah sekolah. Pilihan tata letak mengikuti halaman sehingga pergantian foto dari dashboard tidak mengubah desain.
+
+| Halaman | Tampilan dan interaksi |
+| --- | --- |
+| Profil, Sejarah, Akreditasi | Profil menampilkan panorama sekolah. Sejarah memakai bingkai foto arsip. Akreditasi memperlihatkan peringkat dan tahun dari data sekolah. |
+| Fasilitas | Sajikan jumlah ruang kelas dan luas lahan. Tampilan detail mengikuti rasio kartu 1,65:1 pada editor foto fasilitas. |
+| Guru | Tautkan ke direktori jika ada profil yang diterbitkan. Jika belum ada, arahkan ke penjelasan peran tim. |
+| Galeri, Karya | Susun album dari sampul dan maksimal tiga gambar berbeda yang telah terbit. Karya memakai ilustrasi tepi kertas. Pertahankan filter dan pencarian koleksi. |
+| Berita | Tautkan tanggal dan judul publikasi terbaru. Sembunyikan baris ini saat daftar kosong. |
+| Kontak | Sediakan pintasan ke formulir dan Petunjuk Arah. Ilustrasi di sampul bersifat dekoratif. Hanya halaman Petunjuk Arah yang meminta lokasi perangkat. |
+| PPDB | Tampilkan Daftar online dan Cek status berdekatan. Jadwal, kuota, dan status penerimaan tetap mengikuti data periode. |
+
+### Pilihan cookie dan bantuan pengunjung
+
+- Tampilkan pilihan cookie selebar layar di bagian bawah. Selama banner terbuka, sembunyikan tombol chat. Beri akses kembali melalui **Pengaturan cookie** di kaki halaman. Sediakan tautan ke `/kebijakan-privasi#cookie`.
+- **Terima semua** mengizinkan penyimpanan kategori Galeri terakhir dengan cookie khusus `/galeri` hingga 30 hari. **Tolak semua** menghapus cookie opsional. Ingat kedua pilihan selama 180 hari. **Lewati** menghapus cookie opsional dan mengingat pilihan hanya untuk tab aktif. Pertahankan akses sesi pengelola dan PPDB pada semua pilihan.
+- Tampilkan tombol bergambar Wola setelah pengunjung membuat pilihan. Saat disorot atau difokuskan, tombol tetap berupa ikon tanpa balon teks. Buka chat hanya ketika pengunjung menekan tombol. Di peta dan formulir keluarga, letakkan kedua kontrol di kaki halaman. Login pengelola dan dashboard tetap terpisah.
+- Sediakan pilihan cepat serta masukan teks. Tampilkan pesan pengunjung lebih dulu, indikator mengetik, lalu jawaban singkat dengan tautan ke halaman terkait. Hormati pengaturan pengurangan gerak. Batalkan balasan saat chat dihapus atau ditutup.
+- Gunakan data sekolah yang dipublikasikan dan jadwal PPDB yang aktif. Cocokkan pertanyaan di peramban. Jangan mengirim teks percakapan atau menyimpan riwayat setelah chat ditutup. Arahkan pengajuan pribadi ke **Cek status** dan pertanyaan lain yang belum terjawab ke kontak sekolah.
+
 ## 4. Dasar informasi
 
 - [Referensi satuan pendidikan](https://referensi.data.kemendikdasmen.go.id/satpen/detail/40402013) mengidentifikasi **SD Negeri 3 Wolasi**, NPSN **40402013**, sekolah dasar negeri di bawah pemerintah daerah, Jl. Poros Kendari–Punggaluku, RT 3/RW 3, Desa Aoma, Kec. Wolasi, Kab. Konawe Selatan, Sulawesi Tenggara 93878. Akreditasi B, lahan 7.456 m², listrik PLN, surel sdn3wolasikonsel@gmail.com, dan titik referensi −4.1743, 122.5120.

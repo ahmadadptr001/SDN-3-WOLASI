@@ -483,11 +483,6 @@ svg {
   right: -1.6%;
   bottom: 6%;
 }
-.page-banner .seal {
-  right: 0;
-  bottom: 8%;
-  width: clamp(115px, 9.3vw, 146px);
-}
 .seal-magnet,
 .seal-graphic,
 .seal-tilt,
@@ -1306,11 +1301,6 @@ svg {
     width: clamp(94px, 23vw, 127px);
     right: 4%;
     bottom: -10px;
-  }
-  .page-banner .seal {
-    width: clamp(89px, 23vw, 116px);
-    right: 0;
-    bottom: 2.4vw;
   }
   .shortcuts {
     padding-block: 33px 24px;

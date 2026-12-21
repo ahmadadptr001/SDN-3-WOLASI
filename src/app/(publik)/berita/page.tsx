@@ -1,6 +1,7 @@
 import { publicMetadata } from '@/lib/metadata'
 import { pageContent } from '@/lib/pages'
-import { PageBody, PageHead, ContactCallout } from '@/components/shared'
+import { PageBody, ContactCallout } from '@/components/shared'
+import { PageHead } from '@/components/page-head'
 import { getSite } from '@/lib/supabase'
 import { NewsList } from '@/components/news'
 
@@ -12,7 +13,14 @@ export default async function NewsPage() {
   const content = pageContent(pages, 'berita')
   return (
     <>
-      <PageHead title="Berita &" accent="Pengumuman" image={content.image} lead={content.lead} />
+      <PageHead
+        variant="berita"
+        latest={posts[0]}
+        title="Berita &"
+        accent="Pengumuman"
+        image={content.image}
+        lead={content.lead}
+      />
       <PageBody>
         <section>
           <h2 className="sr-only">Daftar publikasi</h2>

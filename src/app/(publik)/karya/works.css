@@ -1,7 +1,3 @@
-.page-head-karya-kolase .page-image img {
-  object-position: center 47%;
-  filter: saturate(0.92);
-}
 .work-page {
   padding-top: clamp(35px, 4.3vw, 74px);
 }

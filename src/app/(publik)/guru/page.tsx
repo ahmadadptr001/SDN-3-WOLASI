@@ -3,7 +3,8 @@ import { pageContent } from '@/lib/pages'
 import Image from '@/components/site-image'
 import { getSite } from '@/lib/supabase'
 import { photo } from '@/lib/format'
-import { ContactCallout, Eyebrow, More, PageBody, PageHead, Source } from '@/components/shared'
+import { ContactCallout, Eyebrow, More, PageBody, Source } from '@/components/shared'
+import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
   return publicMetadata('guru', 'Guru & Tenaga Kependidikan')
@@ -13,7 +14,17 @@ export default async function Teachers() {
   const content = pageContent(pages, 'guru')
   return (
     <>
-      <PageHead title="Guru & Tenaga" accent="Kependidikan" image={content.image} lead={content.lead} />
+      <PageHead
+        variant="guru"
+        title="Guru & Tenaga"
+        accent="Kependidikan"
+        image={content.image}
+        lead={content.lead}
+      >
+        <More href={team.length ? '#direktori' : '#peran'} plain>
+          {team.length ? 'Lihat direktori' : 'Lihat peran tim'}
+        </More>
+      </PageHead>
       <PageBody>
         <section>
           <Eyebrow>Semester {s.semester}</Eyebrow>
@@ -34,7 +45,7 @@ export default async function Teachers() {
           <Source school={s} />
         </section>
         {team.length > 0 && (
-          <section className="section-rule">
+          <section id="direktori" className="section-rule">
             <h2>Direktori guru dan staf</h2>
             <div className="staff-list">
               {team.map((person, i) => (
@@ -49,7 +60,7 @@ export default async function Teachers() {
             </div>
           </section>
         )}
-        <section className="roles section-rule">
+        <section id="peran" className="roles section-rule">
           <h2>Siapa yang perlu dihubungi?</h2>
           <div className="role-grid">
             {content.sections.map(([title, body], i) => (

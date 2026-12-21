@@ -9,7 +9,8 @@ import { ExternalLink, ChevronDown, CalendarDays, FilePenLine, FileSearch } from
 import { getSite } from '@/lib/supabase'
 
 import { Checklist } from '@/components/checklist'
-import { ContactCallout, PageBody, PageHead, Reference } from '@/components/shared'
+import { ContactCallout, PageBody, Reference } from '@/components/shared'
+import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
   return publicMetadata('ppdb', 'PPDB dan SPMB Kelas I')
@@ -41,7 +42,13 @@ export default async function Admissions() {
   const sources = pageContent(pages, 'sumber')
   return (
     <>
-      <PageHead title="Penerimaan" accent="Murid Baru" image={content.image} lead={content.lead}>
+      <PageHead
+        variant="ppdb"
+        title="Penerimaan"
+        accent="Murid Baru"
+        image={content.image}
+        lead={content.lead}
+      >
         <div className="spmb-actions">
           <Link href="/ppdb/daftar" prefetch={false} className="btn primary">
             <FilePenLine size={18} />

@@ -12,6 +12,7 @@ import {
 import type { School } from '@/lib/schema'
 import { tel } from '@/lib/format'
 import { Brand } from './navigation'
+import { VisitorTools } from './visitor-tools'
 
 export function SocialLinks({ links }: { links: [string, string][] }) {
   if (!links.length) return null
@@ -44,6 +45,7 @@ export function Footer({ school, social }: { school: School; social: [string, st
         <div className="footer-identity">
           <Brand name={school.name} tagline={school.tagline} logo={school.logo} />
           <SocialLinks links={social} />
+          <VisitorTools school={school.name} />
         </div>
         <div className="footer-contact">
           <h2>Kontak Kami</h2>
