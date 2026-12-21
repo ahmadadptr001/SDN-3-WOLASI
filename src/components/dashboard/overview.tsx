@@ -136,24 +136,26 @@ function Publications({ items }: { items: OverviewData['publications'] }) {
                   {state}
                 </span>
               </Link>
-              <details className="dash-pop dash-post-menu">
+              <details className="dash-pop dash-post-menu" name="opsi-publikasi">
                 <summary className="dash-icon" title="Opsi publikasi">
-                  <EllipsisVertical size={21} />
+                  <EllipsisVertical size={21} aria-hidden />
                   <span className="sr-only">Opsi untuk {item.title}</span>
                 </summary>
-                <div>
+                <div className="dash-post-actions">
                   <Link prefetch={false} href={edit}>
-                    <PencilLine size={16} />
+                    <PencilLine size={18} aria-hidden />
                     Edit {item.type}
                   </Link>
                   {state === 'Terbit' && (
                     <a href={'/' + item.type + '/' + item.slug} target="_blank" rel="noreferrer">
-                      <ExternalLink size={16} />
+                      <ExternalLink size={18} aria-hidden />
                       Lihat di situs
+                      <span className="sr-only"> (tab baru)</span>
                     </a>
                   )}
+                  <hr />
                   <Link prefetch={false} href={route}>
-                    <List size={16} />
+                    <List size={18} aria-hidden />
                     Semua {item.type}
                   </Link>
                 </div>

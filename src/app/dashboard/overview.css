@@ -341,22 +341,82 @@
   font-size: clamp(12px, 0.86vw, 14px);
 }
 .dash-post-menu {
+  flex: none;
   margin-right: -10px;
 }
 .dash-post-menu .dash-icon {
   color: var(--muted);
-  min-width: 36px;
+  width: 40px;
+  height: 40px;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.16s,
+    color 0.16s;
 }
-.dash-post-menu svg {
-  stroke-width: 2.2;
-}
+.dash-post-menu .dash-icon:is(:hover, :active, :focus-visible),
 .dash-post-menu[open] .dash-icon {
   background: var(--soft);
   color: var(--accent);
 }
-.dash-recent li:nth-last-child(-n + 2) .dash-post-menu > div {
+.dash-post-menu > .dash-post-actions {
+  display: grid;
+  gap: 2px;
+  width: min(200px, calc(100vw - 40px));
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform-origin: right center;
+}
+.dash-post-actions a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.dash-post-actions a svg {
+  color: var(--muted);
+}
+.dash-post-actions a:is(:hover, :focus-visible) {
+  color: var(--crimson);
+  background: var(--soft);
+}
+.dash-post-actions a:is(:hover, :focus-visible) svg {
+  color: inherit;
+}
+.dash-post-actions hr {
+  margin: 3px 8px;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+/* Tanpa CSS Anchor Positioning, buka menu dua baris terakhir ke atas. */
+.dash-recent :where(li:nth-last-child(-n + 2)) .dash-post-actions {
   top: auto;
   bottom: calc(100% + 6px);
+}
+@supports (anchor-scope: --post) and (position-try-fallbacks: flip-block) {
+  @position-try --post-side {
+    position-area: left span-all;
+    margin: 6px 8px;
+    align-self: anchor-center;
+  }
+  .dash-post-menu {
+    anchor-scope: --post;
+    anchor-name: --post;
+  }
+  .dash-post-menu > .dash-post-actions {
+    position: fixed;
+    inset: auto;
+    position-anchor: --post;
+    position-area: bottom span-left;
+    position-try-fallbacks: flip-block, --post-side;
+    margin-block: 6px;
+  }
 }
 .dash-tasks > a {
   gap: clamp(12px, 1vw, 18px);
@@ -710,8 +770,15 @@
   .dash-recent li > a .dash-status[data-state='Terjadwal'] {
     padding-inline: 5px;
   }
+  .dash-post-menu {
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    margin-block: 12px;
+  }
   .dash-post-menu .dash-icon {
-    min-width: 32px;
+    width: 44px;
+    height: 44px;
   }
   .dash-incoming {
     align-items: flex-start;
@@ -814,8 +881,5 @@
   }
   .dash-recent li > a strong {
     font-size: 13px;
-  }
-  .dash-post-menu .dash-icon {
-    min-width: 28px;
   }
 }
