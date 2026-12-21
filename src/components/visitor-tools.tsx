@@ -149,6 +149,7 @@ function Controls({ school, standalone }: { school: string; standalone: boolean 
       className={standalone ? 'footer-chat' : 'chat-launcher'}
       aria-label="Buka chat dengan Wola"
       aria-haspopup="dialog"
+      disabled={!choice || visible}
       ref={launcher}
       onClick={() => setChat(true)}
     >
@@ -178,26 +179,31 @@ function Controls({ school, standalone }: { school: string; standalone: boolean 
 
   return (
     <>
-      <button
-        ref={trigger}
-        className="cookie-settings"
-        type="button"
-        disabled={!choice}
-        onClick={() => {
-          if (visible) notice.current?.focus()
-          else setSettings(true)
-        }}
-      >
-        <Cookie size={17} aria-hidden />
-        Pengaturan cookie
-      </button>
-      {choice && standalone && !visible && chatButton}
+      <div className="footer-actions">
+        <button
+          ref={trigger}
+          className="cookie-settings"
+          type="button"
+          disabled={!choice}
+          aria-expanded={visible}
+          aria-controls={visible ? 'cookie-notice' : undefined}
+          onClick={() => {
+            if (visible) notice.current?.focus()
+            else setSettings(true)
+          }}
+        >
+          <Cookie size={18} aria-hidden />
+          Pengaturan cookie
+        </button>
+        {standalone && chatButton}
+      </div>
       {choice &&
         createPortal(
           <>
             <div className="visitor-dock">
               {visible && (
                 <section
+                  id="cookie-notice"
                   tabIndex={-1}
                   ref={notice}
                   aria-labelledby="cookie-title"

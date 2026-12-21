@@ -291,6 +291,44 @@ test('banner selebar layar, animasi Wola, batal mengetik, dan kembali ke pengatu
   await expect(launcher(page)).toBeVisible()
 })
 
+test('pengaturan cookie sejajar di bawah identitas sekolah dan tidak menggeser tombol lain', async ({
+  page,
+}) => {
+  await page.goto('/ppdb/status')
+  const button = settings(page)
+  const wola = launcher(page)
+  await expect(wola).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [1536, 1366, 1024, 768, 740, 430, 390, 375, 320]) {
+    await page.setViewportSize({ width, height: 840 })
+    const [brand, cookie, chatButton] = await Promise.all(
+      [page.locator('.footer .brand'), button, wola].map((item) => item.boundingBox()),
+    )
+    expect(cookie!.x).toBeCloseTo(brand!.x, 0)
+    expect(cookie!.y).toBeGreaterThanOrEqual(brand!.y + brand!.height + 12)
+    expect(cookie!.height).toBeGreaterThanOrEqual(44)
+    expect(chatButton!.height).toBe(cookie!.height)
+    expect(chatButton!.x + chatButton!.width).toBeLessThanOrEqual(width)
+    if (chatButton!.y === cookie!.y) {
+      expect(chatButton!.x).toBeGreaterThanOrEqual(cookie!.x + cookie!.width + 8)
+    } else {
+      expect(chatButton!.x).toBeCloseTo(cookie!.x, 0)
+      expect(chatButton!.y).toBeGreaterThanOrEqual(cookie!.y + cookie!.height + 8)
+    }
+  }
+  const footerHeight = () => page.locator('.footer-main').evaluate((el) => el.clientHeight)
+  const height = await footerHeight()
+  await button.press('Enter')
+  await expect(button).toHaveAttribute('aria-expanded', 'true')
+  await expect(cookiePanel(page)).toBeFocused()
+  await expect(wola).toBeHidden()
+  expect(await footerHeight()).toBe(height)
+  await page.keyboard.press('Escape')
+  await expect(button).toHaveAttribute('aria-expanded', 'false')
+  await expect(button).toBeFocused()
+  await expect(wola).toBeVisible()
+})
+
 test('tautan footer tidak tertutup tombol chat dan gerakan mengikuti pengaturan perangkat', async ({
   page,
 }) => {

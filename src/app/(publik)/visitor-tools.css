@@ -13,20 +13,40 @@
   justify-content: center;
   gap: 8px;
 }
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+}
 .cookie-settings,
 .footer-chat {
-  min-height: 38px;
-  margin-top: 14px;
-  color: var(--text);
+  min-width: min(100%, 170px);
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--paper);
+  border: 1px solid #d8dee6;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px #17243a08;
+  color: var(--ink);
   font-size: 13px;
-  font-weight: 590;
+  font-weight: 600;
+  line-height: 1.35;
 }
-.footer-chat {
-  margin-left: 16px;
-}
-.cookie-settings:hover,
-.footer-chat:hover {
+.footer-actions svg {
   color: var(--accent);
+}
+.footer-actions button:enabled:hover,
+.cookie-settings[aria-expanded='true'] {
+  color: var(--crimson);
+  background: var(--soft);
+  border-color: #efbbc3;
+}
+/* Pertahankan tinggi footer ketika pilihan cookie menyembunyikan tombol chat. */
+.footer-chat:disabled {
+  visibility: hidden;
 }
 .visitor-dock,
 .school-chat {
@@ -672,8 +692,7 @@ body:has(.chat-launcher) .copyright > .wrap {
 @media print {
   .visitor-dock,
   .school-chat,
-  .cookie-settings,
-  .footer-chat {
+  .footer-actions {
     display: none;
   }
 }
