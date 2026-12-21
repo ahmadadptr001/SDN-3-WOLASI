@@ -7,7 +7,7 @@ import { Works } from '@/components/works'
 import './works.css'
 
 export function generateMetadata() {
-  return publicMetadata('karya', 'Ruang Karya')
+  return publicMetadata('/karya')
 }
 export default async function WorksPage() {
   const { works, pages } = await getSite()

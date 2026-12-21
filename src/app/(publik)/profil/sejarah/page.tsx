@@ -5,7 +5,7 @@ import { PageHead } from '@/components/page-head'
 import { getSite } from '@/lib/supabase'
 
 export function generateMetadata() {
-  return publicMetadata('sejarah', 'Sejarah Sekolah')
+  return publicMetadata('/profil/sejarah')
 }
 
 export default async function History() {

@@ -21,7 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: school.name + ' | ' + school.tagline, template: '%s | ' + school.name },
     description: pageContent(pages, 'beranda').lead,
-    openGraph: { locale: 'id_ID', type: 'website', siteName: school.name },
   }
 }
 

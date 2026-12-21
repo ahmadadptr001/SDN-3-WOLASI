@@ -2,23 +2,8 @@ import type { Site } from './schema'
 import { pageContent } from './pages'
 import { sum } from './format'
 
-export const staticPaths = [
-  '/',
-  '/profil',
-  '/profil/sejarah',
-  '/profil/akreditasi',
-  '/fasilitas',
-  '/guru',
-  '/galeri',
-  '/karya',
-  '/berita',
-  '/kontak',
-  '/petunjuk-arah',
-  '/ppdb',
-  '/ppdb/daftar',
-  '/kebijakan-privasi',
-  '/syarat-ketentuan',
-]
+export { staticPaths } from './social-card'
+
 export function searchIndex({ school: s, facilities, posts, team, works, pages: content }: Site) {
   const pages = [
     [

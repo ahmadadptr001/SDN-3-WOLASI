@@ -5,7 +5,7 @@ import 'leaflet/dist/leaflet.css'
 import './map.css'
 
 export function generateMetadata() {
-  return publicMetadata('petunjuk-arah', 'Petunjuk Arah')
+  return publicMetadata('/petunjuk-arah')
 }
 
 export default async function DirectionsPage() {

@@ -1,28 +1,62 @@
 import 'server-only'
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { createHash } from 'node:crypto'
+import { library } from '@/data/content.json'
 import { getSite } from './supabase'
-import { pageContent, type PageKey } from './pages'
+import { siteOrigin } from './origin'
+import { cardSize, socialCard, type PublicPath } from './social-card'
 
-export async function publicMetadata(
-  key: Exclude<PageKey, 'sumber'> | 'petunjuk-arah',
-  title: string,
-): Promise<Metadata> {
-  const { pages, school } = await getSite()
-  let description = school.intro
-  if (key === 'petunjuk-arah')
-    description = 'Peta dan rute menuju ' + school.name + ' di ' + school.address + ', ' + school.region + '.'
-  else if (key === 'akreditasi')
-    description =
-      'Akreditasi ' +
-      school.name +
-      ' peringkat ' +
-      school.accreditation +
-      ' tahun ' +
-      school.accreditation_year +
-      '. Lihat riwayat dan nomor keputusan.'
-  else {
-    const content = pageContent(pages, key)
-    if ('lead' in content) description = content.lead
+function concise(text: string) {
+  const value = text.replace(/\s+/g, ' ').trim()
+  if (value.length <= 220) return value
+  return (
+    Array.from(value)
+      .slice(0, 219)
+      .join('')
+      .replace(/\s+\S*$/, '') + '…'
+  )
+}
+
+export async function publicMetadata(path: PublicPath): Promise<Metadata> {
+  const site = await getSite()
+  const card = socialCard(site, path)
+  if (!card) notFound()
+
+  const { school } = site
+  const origin = await siteOrigin()
+  const url = new URL(path, origin).href
+  const title =
+    path === '/'
+      ? school.name + ' | ' + school.tagline
+      : card.title.includes(school.name)
+        ? card.title
+        : card.title + ' | ' + school.name
+  const description = concise(card.description)
+  const photo =
+    site.gallery.find((p) => p.image === card.image) ?? library.find((p) => p.image === card.image)
+  const alt = photo
+    ? concise(card.title + ' — ' + (photo.is_illustration ? 'Ilustrasi. ' : '') + photo.alt)
+    : title
+  // Versi baru saat judul, logo, atau foto yang diterbitkan berubah.
+  const revision = createHash('sha256')
+    .update(JSON.stringify([school.name, school.tagline, school.logo, card]))
+    .digest('hex')
+    .slice(0, 12)
+  const image = new URL('/og' + (path === '/' ? '/beranda' : path) + '.jpg?v=' + revision, origin).href
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      ...(card.article ? { type: 'article' as const, ...card.article } : { type: 'website' as const }),
+      title,
+      description,
+      url,
+      locale: 'id_ID',
+      siteName: school.name,
+      images: [{ url: image, ...cardSize, type: 'image/jpeg', alt }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [{ url: image, alt }] },
   }
-  return { title, description: description.replace(/\s+/g, ' ').slice(0, 240) }
 }

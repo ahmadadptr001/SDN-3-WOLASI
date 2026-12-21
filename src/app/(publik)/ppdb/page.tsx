@@ -13,7 +13,7 @@ import { ContactCallout, PageBody, Reference } from '@/components/shared'
 import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
-  return publicMetadata('ppdb', 'PPDB dan SPMB Kelas I')
+  return publicMetadata('/ppdb')
 }
 
 export const dynamic = 'force-dynamic'

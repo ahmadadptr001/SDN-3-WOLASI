@@ -7,7 +7,7 @@ import { Eyebrow, More, PageBody, Reference } from '@/components/shared'
 import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
-  return publicMetadata('akreditasi', 'Akreditasi Sekolah')
+  return publicMetadata('/profil/akreditasi')
 }
 
 export default async function Accreditation() {

@@ -9,7 +9,7 @@ import { ContactCallout, Eyebrow, PageBody, Source, Reference } from '@/componen
 import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
-  return publicMetadata('profil', 'Profil Sekolah')
+  return publicMetadata('/profil')
 }
 
 export default async function Profile() {

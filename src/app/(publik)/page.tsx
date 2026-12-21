@@ -1,3 +1,4 @@
+import { publicMetadata } from '@/lib/metadata'
 import { pageContent } from '@/lib/pages'
 import Link from '@/components/site-link'
 import Image from '@/components/site-image'
@@ -17,6 +18,10 @@ const shortcuts = [
   { icon: Images, href: '/galeri', title: 'Galeri' },
   { icon: Newspaper, href: '/berita', title: 'Berita' },
 ]
+
+export function generateMetadata() {
+  return publicMetadata('/')
+}
 
 export default async function Home() {
   const { school, posts, facilities, team, pages, gallery } = await getSite()

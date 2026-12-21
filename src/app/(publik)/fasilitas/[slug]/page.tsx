@@ -1,3 +1,4 @@
+import { publicMetadata } from '@/lib/metadata'
 import { notFound } from 'next/navigation'
 import Link from '@/components/site-link'
 import { ChevronRight } from 'lucide-react'
@@ -18,9 +19,8 @@ async function findFacility({ params }: Props) {
   if (!item) notFound()
   return { school, item, others: facilities.filter((i) => i.slug !== slug) }
 }
-export async function generateMetadata(props: Props) {
-  const { item } = await findFacility(props)
-  return { title: item.title, description: item.intro }
+export async function generateMetadata({params}: Props) {
+  return publicMetadata(`/fasilitas/${(await params).slug}`)
 }
 export default async function Facility(props: Props) {
   const { school, item, others } = await findFacility(props)

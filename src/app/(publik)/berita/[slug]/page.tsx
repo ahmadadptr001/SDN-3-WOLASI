@@ -1,3 +1,4 @@
+import { publicMetadata } from '@/lib/metadata'
 import { ViewTransition } from 'react'
 import { notFound } from 'next/navigation'
 import Link from '@/components/site-link'
@@ -24,13 +25,8 @@ async function findPost({ params }: Props) {
     others: posts.filter((p) => p.slug !== slug).slice(0, 3),
   }
 }
-export async function generateMetadata(props: Props) {
-  const { post } = await findPost(props)
-  return {
-    title: post.title,
-    description: post.excerpt,
-    openGraph: { type: 'article', publishedTime: post.date },
-  }
+export async function generateMetadata({params}: Props) {
+  return publicMetadata(`/berita/${(await params).slug}`)
 }
 export default async function ArticlePage(props: Props) {
   const { post: p, image, others } = await findPost(props)

@@ -10,7 +10,7 @@ import { PageBody, Reference } from '@/components/shared'
 import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
-  return publicMetadata('kontak', 'Kontak & Lokasi')
+  return publicMetadata('/kontak')
 }
 
 export default async function Contact({

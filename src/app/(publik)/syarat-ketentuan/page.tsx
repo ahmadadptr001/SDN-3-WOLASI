@@ -5,7 +5,7 @@ import { pageContent } from '@/lib/pages'
 import { getSite } from '@/lib/supabase'
 
 export function generateMetadata() {
-  return publicMetadata('syarat-ketentuan', 'Syarat dan Ketentuan')
+  return publicMetadata('/syarat-ketentuan')
 }
 export default async function Terms() {
   const { pages } = await getSite()

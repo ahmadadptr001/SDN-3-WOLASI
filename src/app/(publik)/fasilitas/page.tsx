@@ -9,7 +9,7 @@ import { PageBody, Source, ContactCallout } from '@/components/shared'
 import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
-  return publicMetadata('fasilitas', 'Fasilitas Sekolah')
+  return publicMetadata('/fasilitas')
 }
 
 export default async function Facilities() {

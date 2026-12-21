@@ -7,7 +7,7 @@ import { ContactCallout, Eyebrow, More, PageBody, Source } from '@/components/sh
 import { PageHead } from '@/components/page-head'
 
 export function generateMetadata() {
-  return publicMetadata('guru', 'Guru & Tenaga Kependidikan')
+  return publicMetadata('/guru')
 }
 export default async function Teachers() {
   const { school: s, team, pages } = await getSite()

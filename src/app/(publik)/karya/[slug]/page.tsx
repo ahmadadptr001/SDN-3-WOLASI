@@ -1,3 +1,4 @@
+import { publicMetadata } from '@/lib/metadata'
 import { ViewTransition } from 'react'
 import { notFound } from 'next/navigation'
 import Link from '@/components/site-link'
@@ -23,9 +24,8 @@ async function current(props: Props) {
     alt: gallery.find((p) => p.image === w.image)?.alt || w.title,
   }
 }
-export async function generateMetadata(props: Props) {
-  const { w } = await current(props)
-  return { title: w.title, description: w.excerpt }
+export async function generateMetadata({params}: Props) {
+  return publicMetadata(`/karya/${(await params).slug}`)
 }
 export default async function WorkPage(props: Props) {
   const { w, next, alt } = await current(props)

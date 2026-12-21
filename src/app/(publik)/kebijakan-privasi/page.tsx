@@ -5,7 +5,7 @@ import { getSite } from '@/lib/supabase'
 import { More } from '@/components/shared'
 
 export function generateMetadata() {
-  return publicMetadata('kebijakan-privasi', 'Kebijakan Privasi')
+  return publicMetadata('/kebijakan-privasi')
 }
 export default async function Privacy() {
   const { school, pages } = await getSite()

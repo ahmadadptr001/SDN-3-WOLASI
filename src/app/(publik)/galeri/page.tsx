@@ -6,7 +6,7 @@ import { getSite } from '@/lib/supabase'
 import { Gallery } from '@/components/media'
 
 export function generateMetadata() {
-  return publicMetadata('galeri', 'Galeri Sekolah')
+  return publicMetadata('/galeri')
 }
 
 export default async function GalleryPage() {

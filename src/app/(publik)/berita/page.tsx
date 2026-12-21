@@ -6,7 +6,7 @@ import { getSite } from '@/lib/supabase'
 import { NewsList } from '@/components/news'
 
 export function generateMetadata() {
-  return publicMetadata('berita', 'Berita & Pengumuman')
+  return publicMetadata('/berita')
 }
 export default async function NewsPage() {
   const { posts, pages } = await getSite()

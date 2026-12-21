@@ -1,3 +1,4 @@
+import { publicMetadata } from '@/lib/metadata'
 import Link from '@/components/site-link'
 import { CalendarClock, FileSearch, ChevronLeft } from 'lucide-react'
 import { getSite } from '@/lib/supabase'
@@ -8,7 +9,10 @@ import { Registration } from '@/components/ppdb/registration'
 import { Requirements } from '@/components/ppdb/requirements'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Daftar online kelas I' }
+export function generateMetadata() {
+  return publicMetadata('/ppdb/daftar')
+}
+
 export default async function RegisterPage() {
   const [{ period, online }, { school }] = await Promise.all([activePeriod(), getSite()])
   const state = availability(period)

@@ -1,8 +1,11 @@
 import type { NextConfig } from 'next'
+import { HTML_LIMITED_BOT_UA_RE } from 'next/dist/shared/lib/router/utils/html-bots'
 
 const config: NextConfig = {
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
   poweredByHeader: false,
+  // Pertahankan daftar bawaan Next dan kirim metadata di <head> untuk pratinjau Telegram.
+  htmlLimitedBots: new RegExp(HTML_LIMITED_BOT_UA_RE.source + '|TelegramBot', 'i'),
   devIndicators: false,
   images: {
     formats: ['image/webp'],
